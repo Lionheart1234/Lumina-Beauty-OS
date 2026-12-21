@@ -3,6 +3,8 @@ import { Scissors, Plus, Clock, Shield, Trash2, X } from 'lucide-react';
 import { Service } from '../../types';
 
 interface Props {
+  businessId: string;
+  defaultProviderIds?: string[];
   services: Service[];
   onAddService: (service: Service) => void;
   onUpdateService?: (service: Service) => void;
@@ -10,6 +12,8 @@ interface Props {
 }
 
 export const ServiceCatalog: React.FC<Props> = ({
+  businessId,
+  defaultProviderIds = [],
   services,
   onAddService,
   onDeleteService
@@ -34,15 +38,15 @@ export const ServiceCatalog: React.FC<Props> = ({
 
     const newSrv: Service = {
       id: `srv_${Date.now()}`,
-      businessId: services[0]?.businessId || 'biz_glow_skin',
-      name: name,
-      category: category,
-      durationMinutes: duration,
-      bufferMinutes: buffer,
-      price: price,
-      depositAmount: deposit,
-      description: description || 'Custom service tailored to your needs.',
-      providerIds: ['prov_sarah']
+      businessId,
+      name: name.trim(),
+      category: category.trim() || 'General',
+      durationMinutes: Number(duration) || 60,
+      bufferMinutes: Number(buffer) || 0,
+      price: Number(price) || 0,
+      depositAmount: Number(deposit) || 0,
+      description: description.trim() || 'Custom service tailored to your needs.',
+      providerIds: defaultProviderIds
     };
 
     onAddService(newSrv);
@@ -211,7 +215,7 @@ export const ServiceCatalog: React.FC<Props> = ({
                   <input
                     type="number"
                     min="0"
-                    step="5"
+                    step="0.01"
                     value={price}
                     onChange={(e) => handlePriceChange(Number(e.target.value))}
                     className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
@@ -223,7 +227,7 @@ export const ServiceCatalog: React.FC<Props> = ({
                   <input
                     type="number"
                     min="0"
-                    step="1"
+                    step="0.01"
                     value={deposit}
                     onChange={(e) => setDeposit(Number(e.target.value))}
                     className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"

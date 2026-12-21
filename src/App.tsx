@@ -639,6 +639,8 @@ export function App() {
 
           {dashboardTab === 'services' && (
             <ServiceCatalog
+              businessId={currentBusiness.id}
+              defaultProviderIds={currentProviders.map((p) => p.id)}
               services={currentServices}
               onAddService={(srv) => {
                 if (dataMode === 'cloud') {
