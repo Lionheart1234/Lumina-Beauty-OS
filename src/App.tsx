@@ -448,6 +448,7 @@ export function App() {
 
           {dashboardTab === 'clients' && (
             <ClientManager
+              businessId={currentBusiness.id}
               clients={currentClients}
               onSaveClient={(cl) => {
                 if (dataMode === 'cloud') {

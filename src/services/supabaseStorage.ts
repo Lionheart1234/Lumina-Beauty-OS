@@ -172,6 +172,17 @@ function mapServiceToDb(s: Service) {
 }
 
 function mapClientFromDb(row: any): Client {
+  const rawTags = row.tags;
+  const tags = Array.isArray(rawTags)
+    ? rawTags
+    : Array.isArray(rawTags?.tags)
+    ? rawTags.tags
+    : [];
+  const treatmentRecords =
+    !Array.isArray(rawTags) && Array.isArray(rawTags?.treatmentRecords)
+      ? rawTags.treatmentRecords
+      : [];
+
   return {
     id: row.id,
     businessId: row.business_id,
@@ -179,13 +190,14 @@ function mapClientFromDb(row: any): Client {
     email: row.email ?? '',
     phone: row.phone ?? '',
     avatar: row.avatar ?? undefined,
-    tags: Array.isArray(row.tags) ? row.tags : [],
+    tags,
     formulaNotes: row.formula_notes ?? '',
     allergies: row.allergies ?? undefined,
     totalSpend: Number(row.total_spend ?? 0),
     totalVisits: Number(row.total_visits ?? 0),
     lastVisitDate: row.last_visit_date ?? '',
     intakeFormCompleted: Boolean(row.intake_form_completed),
+    treatmentRecords,
   };
 }
 
@@ -197,7 +209,10 @@ function mapClientToDb(c: Client) {
     email: c.email,
     phone: c.phone,
     avatar: c.avatar ?? null,
-    tags: c.tags,
+    tags:
+      c.treatmentRecords && c.treatmentRecords.length > 0
+        ? { tags: c.tags, treatmentRecords: c.treatmentRecords }
+        : c.tags,
     formula_notes: c.formulaNotes,
     allergies: c.allergies ?? null,
     total_spend: c.totalSpend,

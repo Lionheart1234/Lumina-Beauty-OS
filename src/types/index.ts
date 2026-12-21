@@ -124,6 +124,26 @@ export interface Appointment {
   createdAt: string;
 }
 
+export interface TreatmentPhoto {
+  id: string;
+  url: string;
+  label: 'before' | 'after' | 'healed' | 'reference';
+  caption?: string;
+  takenAt: string;
+}
+
+export interface TreatmentRecord {
+  id: string;
+  date: string;
+  serviceName: string;
+  providerName?: string;
+  productsUsed: string;
+  technicalNotes: string;
+  aftercareNotes?: string;
+  followUpDate?: string;
+  photos: TreatmentPhoto[];
+}
+
 export interface Client {
   id: string;
   businessId: string;
@@ -138,6 +158,7 @@ export interface Client {
   totalVisits: number;
   lastVisitDate: string;
   intakeFormCompleted: boolean;
+  treatmentRecords?: TreatmentRecord[];
 }
 
 export interface RetailProduct {
