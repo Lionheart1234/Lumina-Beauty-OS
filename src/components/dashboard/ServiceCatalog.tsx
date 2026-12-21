@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Scissors, Plus, Clock, Shield, Trash2, X } from 'lucide-react';
+import { Scissors, Plus, Clock, Shield, Trash2, X, Edit3 } from 'lucide-react';
 import { Service } from '../../types';
 
 interface Props {
@@ -16,9 +16,11 @@ export const ServiceCatalog: React.FC<Props> = ({
   defaultProviderIds = [],
   services,
   onAddService,
+  onUpdateService,
   onDeleteService
 }) => {
   const [showAddModal, setShowAddModal] = useState(false);
+  const [editingService, setEditingService] = useState<Service | null>(null);
   const [name, setName] = useState('');
   const [category, setCategory] = useState('Facial Treatments');
   const [duration, setDuration] = useState(60);
@@ -32,25 +34,64 @@ export const ServiceCatalog: React.FC<Props> = ({
     setDeposit(Math.round(val * 0.25 * 100) / 100);
   };
 
-  const handleCreateService = (e: React.FormEvent) => {
+  const handleOpenCreateModal = () => {
+    setEditingService(null);
+    setName('');
+    setCategory(services[0]?.category || 'Facial Treatments');
+    setDuration(60);
+    setBuffer(15);
+    setPrice(150);
+    setDeposit(37.5);
+    setDescription('');
+    setShowAddModal(true);
+  };
+
+  const handleOpenEditModal = (srv: Service) => {
+    setEditingService(srv);
+    setName(srv.name);
+    setCategory(srv.category);
+    setDuration(srv.durationMinutes);
+    setBuffer(srv.bufferMinutes);
+    setPrice(srv.price);
+    setDeposit(srv.depositAmount);
+    setDescription(srv.description);
+    setShowAddModal(true);
+  };
+
+  const handleSaveService = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
 
-    const newSrv: Service = {
-      id: `srv_${Date.now()}`,
-      businessId,
-      name: name.trim(),
-      category: category.trim() || 'General',
-      durationMinutes: Number(duration) || 60,
-      bufferMinutes: Number(buffer) || 0,
-      price: Number(price) || 0,
-      depositAmount: Number(deposit) || 0,
-      description: description.trim() || 'Custom service tailored to your needs.',
-      providerIds: defaultProviderIds
-    };
+    if (editingService && onUpdateService) {
+      const updatedSrv: Service = {
+        ...editingService,
+        name: name.trim(),
+        category: category.trim() || 'General',
+        durationMinutes: Number(duration) || 60,
+        bufferMinutes: Number(buffer) || 0,
+        price: Number(price) || 0,
+        depositAmount: Number(deposit) || 0,
+        description: description.trim() || 'Custom service tailored to your needs.'
+      };
+      onUpdateService(updatedSrv);
+    } else {
+      const newSrv: Service = {
+        id: `srv_${Date.now()}`,
+        businessId,
+        name: name.trim(),
+        category: category.trim() || 'General',
+        durationMinutes: Number(duration) || 60,
+        bufferMinutes: Number(buffer) || 0,
+        price: Number(price) || 0,
+        depositAmount: Number(deposit) || 0,
+        description: description.trim() || 'Custom service tailored to your needs.',
+        providerIds: defaultProviderIds
+      };
+      onAddService(newSrv);
+    }
 
-    onAddService(newSrv);
     setShowAddModal(false);
+    setEditingService(null);
     setName('');
     setDescription('');
   };
@@ -73,7 +114,7 @@ export const ServiceCatalog: React.FC<Props> = ({
         </div>
 
         <button
-          onClick={() => setShowAddModal(true)}
+          onClick={handleOpenCreateModal}
           className="px-4 py-2 rounded-xl gold-gradient-bg text-[#07130E] font-bold text-xs flex items-center gap-1.5 shadow-md cursor-pointer hover:brightness-105"
         >
           <Plus className="w-4 h-4" />
@@ -127,13 +168,22 @@ export const ServiceCatalog: React.FC<Props> = ({
                         Deposit: ${service.depositAmount}
                       </span>
 
-                      <button
-                        onClick={() => onDeleteService(service.id)}
-                        className="text-slate-400 hover:text-rose-400 p-1 cursor-pointer"
-                        title="Delete service"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => handleOpenEditModal(service)}
+                          className="text-slate-400 hover:text-[#C9A86A] p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                          title="Edit service"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => onDeleteService(service.id)}
+                          className="text-slate-400 hover:text-rose-400 p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                          title="Delete service"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -148,18 +198,25 @@ export const ServiceCatalog: React.FC<Props> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in">
           <div className="relative w-full max-w-md rounded-3xl bg-[#0D221A] border border-white/20 p-6 shadow-2xl text-white space-y-4">
             <button
-              onClick={() => setShowAddModal(false)}
-              className="absolute top-4 right-4 text-[#D5DFDA] hover:text-white p-1"
+              onClick={() => {
+                setShowAddModal(false);
+                setEditingService(null);
+              }}
+              className="absolute top-4 right-4 text-[#D5DFDA] hover:text-white p-1 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <Plus className="w-5 h-5 text-[#C9A86A]" />
-              <span>Create New Service</span>
+              {editingService ? (
+                <Edit3 className="w-5 h-5 text-[#C9A86A]" />
+              ) : (
+                <Plus className="w-5 h-5 text-[#C9A86A]" />
+              )}
+              <span>{editingService ? 'Edit Service' : 'Create New Service'}</span>
             </h3>
 
-            <form onSubmit={handleCreateService} className="space-y-3 text-xs">
+            <form onSubmit={handleSaveService} className="space-y-3 text-xs">
               <div>
                 <label className="block text-white font-medium mb-1">Service Title *</label>
                 <input
@@ -251,7 +308,7 @@ export const ServiceCatalog: React.FC<Props> = ({
                   type="submit"
                   className="w-full py-3 rounded-xl gold-gradient-bg text-[#07130E] font-bold text-xs transition-all shadow-md hover:brightness-105"
                 >
-                  Publish Service to Booking Menu
+                  {editingService ? 'Save Service Changes' : 'Publish Service to Booking Menu'}
                 </button>
               </div>
             </form>
