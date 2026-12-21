@@ -30,13 +30,13 @@ export const MICROSITE_PRESETS: Record<
   },
   trendy: {
     label: 'Trendy',
-    description: 'Warm oat cream, linen cards & terracotta clay',
+    description: 'Warm blush-sand, creamy rose-linen & terracotta',
     theme: {
       preset: 'trendy',
-      backgroundColor: '#F4EDE4',
-      cardColor: '#FFFDF9',
-      textColor: '#241E1A',
-      accentColor: '#C86D4A',
+      backgroundColor: '#EBD5CC',
+      cardColor: '#FDF6F2',
+      textColor: '#2A1A17',
+      accentColor: '#C85A44',
       fontStyle: 'luxury_serif',
     },
   },
