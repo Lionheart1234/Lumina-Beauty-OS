@@ -15,14 +15,14 @@ export const FeaturesShowcase: React.FC = () => {
 
   const features = {
     busy: {
-      title: 'Full Book Mode™: Demand Accelerator & Slot Masking',
-      badge: 'Exclusive to nextkept. (Not on Legacy Platforms)',
-      desc: 'Legacy beauty apps display your wide-open calendar to the public, inadvertently making new or growing professionals look slow. Full Book Mode™ intelligently masks a configurable percentage of open slots from your public booking microsite—engineering high-demand perception, scarcity, and instant client urgency.',
+      title: 'Full Book Mode™: Strategic Scheduling & Slot Pacing',
+      badge: 'Exclusive to nextkept. — Built for Real Artist Workflows',
+      desc: 'Wide-open calendars lead to scattered bookings and wasted two-hour midday gaps. Full Book Mode™ uses strategic scheduling—not artificial popularity—to release curated appointment blocks so your day stays tightly clustered, predictable, and protected for setup, walk-ins, and creative prep.',
       bullets: [
-        'Configurable Look-Busy Modes: Conservative (30% masked), Moderate (50% masked), or High-Demand Exclusive (2-3 coveted slots/day)',
-        'Optional "Only 2 slots remaining today!" FOMO banner on your client booking microsite',
-        'Your internal professional calendar always shows 100% of your real availability for manual and walk-in bookings',
-        'Helps solo estheticians, barbers, and stylists command premium rates and fill schedules faster'
+        'Configurable Pacing Modes: Balanced (70% released), Clustered Blocks (50% released), or Curated VIP (2–3 dedicated sessions/day)',
+        'Optional live remaining-slots indicator on your booking page so clients know which windows are open today',
+        'Your internal calendar always shows 100% of your real availability for manual, referral, and walk-in bookings',
+        'Eliminates dead gaps between appointments so solo pros and artists maximize every studio hour'
       ],
       previewImg: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80'
     },
@@ -65,7 +65,7 @@ export const FeaturesShowcase: React.FC = () => {
     microsite: {
       title: 'Your Own Personalized Booking Website',
       badge: 'Personalized Web Presence',
-      desc: 'Every subscriber receives a mobile-optimized, luxury booking microsite featuring their branding, portfolio photos, customizable service menu, custom intake waivers, and Full Book Mode™ scarcity controls.',
+      desc: 'Every subscriber receives a mobile-optimized, luxury booking microsite featuring their branding, portfolio photos, customizable service menu, custom intake waivers, and Full Book Mode™ strategic scheduling.',
       bullets: [
         'Custom vanity handle (e.g. nextkept.app/glow-skin)',
         'Customizable pre-service intake waivers & signature pad',
@@ -117,7 +117,7 @@ export const FeaturesShowcase: React.FC = () => {
             }`}
           >
             <Flame className="w-4 h-4 text-[#C9A86A]" />
-            <span>Full Book Mode™ (Look Busy)</span>
+            <span>Full Book Mode™ (Strategic Scheduling)</span>
           </button>
 
           <button

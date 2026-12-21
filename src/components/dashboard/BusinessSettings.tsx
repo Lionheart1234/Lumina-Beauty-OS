@@ -29,7 +29,7 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
             <span>Booking Policies, Full Book Mode™ & Settings</span>
           </h3>
           <p className="text-xs text-[#D5DFDA]">
-            Configure Full Book Mode slot masking, appointment acceptance workflows, and deposit rules.
+            Configure Full Book Mode™ strategic scheduling, appointment acceptance workflows, and deposit rules.
           </p>
         </div>
 
@@ -42,20 +42,20 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
 
       <form onSubmit={handleSave} className="space-y-6">
         
-        {/* 1. Full Book Mode™ "Look Busy" Demand Accelerator Control */}
+        {/* 1. Full Book Mode™ Strategic Scheduling Control */}
         <div className="bg-[#0D221A] rounded-3xl border border-white/20 shadow-xl p-6 space-y-4 shadow-xl relative overflow-hidden">
           <div className="flex items-center justify-between">
             <div>
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
                 <Flame className="w-5 h-5 text-[#C9A86A]" />
-                <span>Full Book Mode™: Demand Accelerator & Slot Masking</span>
+                <span>Full Book Mode™: Strategic Scheduling & Slot Pacing</span>
               </h4>
               <p className="text-xs text-[#D5DFDA] mt-1">
-                Mask open slots off your public booking microsite to make your schedule appear booked-and-busy and drive consumer urgency.
+                Strategically pace open slots on your public booking page to cluster appointments, eliminate dead midday gaps, and protect prep time—without artificial popularity tricks.
               </p>
             </div>
             <span className="text-[10px] uppercase font-bold text-[#07130E] gold-gradient-bg px-2.5 py-1 rounded-md shadow-sm">
-              Exclusive Feature
+              Strategic Scheduling
             </span>
           </div>
 
@@ -86,11 +86,11 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="font-bold text-xs text-white">Conservative (Hide 30%)</span>
+                <span className="font-bold text-xs text-white">Balanced Pacing (Release 70%)</span>
                 {profile.lookBusyMode === 'conservative' && <Check className="w-4 h-4 text-[#C9A86A]" />}
               </div>
               <p className="text-[11px] text-[#D5DFDA]/70">
-                Randomly hides ~30% of open slots to give a steady, filled calendar appearance.
+                Holds ~30% of slots in reserve for walk-ins, setup, and sanitation buffers.
               </p>
             </div>
 
@@ -103,11 +103,11 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="font-bold text-xs text-white">Moderate (Hide 50% - Recommended)</span>
+                <span className="font-bold text-xs text-white">Clustered Blocks (Release 50% - Recommended)</span>
                 {profile.lookBusyMode === 'moderate' && <Check className="w-4 h-4 text-[#C9A86A]" />}
               </div>
               <p className="text-[11px] text-[#D5DFDA]/70">
-                Masks half of open slots. Gives the perception of a popular, highly-demanded specialist.
+                Groups bookable windows cleanly so you avoid scattered appointments and wasted midday gaps.
               </p>
             </div>
 
@@ -120,11 +120,11 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="font-bold text-xs text-white">Aggressive VIP (2-3 Slots Only)</span>
+                <span className="font-bold text-xs text-white">Curated VIP (2–3 Windows Only)</span>
                 {profile.lookBusyMode === 'aggressive' && <Check className="w-4 h-4 text-[#C9A86A]" />}
               </div>
               <p className="text-[11px] text-[#D5DFDA]/70">
-                Only shows 2-3 exclusive slots per day to trigger maximum booking urgency.
+                Releases 2–3 dedicated session windows per day—ideal for long-form tattoo, PMU, or bespoke work.
               </p>
             </div>
           </div>
@@ -138,7 +138,7 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
               className="w-4 h-4 accent-[#C9A86A] cursor-pointer"
             />
             <label htmlFor="scarcity_badge" className="text-xs font-medium text-white cursor-pointer">
-              Show "High Demand: Only 2 slots remaining today!" scarcity banner on my booking microsite
+              Show open-slots remaining indicator on my public booking page
             </label>
           </div>
         </div>

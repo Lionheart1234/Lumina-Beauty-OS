@@ -71,7 +71,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
-                  <span><strong>Full Book Mode™ Demand Engine:</strong> Mask open slots to appear booked-out & busy</span>
+                  <span><strong>Full Book Mode™ Strategic Scheduling:</strong> Cluster bookings & eliminate dead midday gaps</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
@@ -146,7 +146,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
-                  <span><strong>Full Book Mode™ for All Chairs:</strong> Individual or salon-wide look-busy buffers</span>
+                  <span><strong>Full Book Mode™ for All Chairs:</strong> Individual or salon-wide strategic slot pacing</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />

@@ -106,7 +106,10 @@ export function App() {
   const [products, setProducts] = useState<RetailProduct[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
 
-  // Support direct public booking links like ?book=my-studio
+  // Support direct public booking links like ?book=my-studio (hides top switcher bar for guests)
+  const isDirectGuestBooking =
+    typeof window !== 'undefined' && Boolean(new URLSearchParams(window.location.search).get('book'));
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const bookHandle = params.get('book');
@@ -322,23 +325,25 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#07130E] text-slate-100 flex flex-col font-sans selection:bg-[#C9A86A]/30 selection:text-white">
-      {/* 1. Top Role Switcher & Cloud Status Bar */}
-      <RoleSwitcherBar
-        activeRole={activeRole}
-        onSelectRole={handleSelectRole}
-        pendingApprovalsCount={pendingCount}
-        onResetData={handleResetData}
-        currentHandle={currentHandle}
-        onSelectHandle={(h) => setCurrentHandle(h)}
-        handles={businesses.map((b) => ({ handle: b.handle, name: b.name }))}
-        dataMode={dataMode}
-        userEmail={user?.email}
-        onOpenAuth={() => setShowAuthModal(true)}
-        onSignOut={() => {
-          void signOut();
-        }}
-        onToggleMode={(mode) => setDataMode(mode)}
-      />
+      {/* 1. Top Navigation & Cloud Status Bar (hidden for direct guest booking links) */}
+      {!isDirectGuestBooking && (
+        <RoleSwitcherBar
+          activeRole={activeRole}
+          onSelectRole={handleSelectRole}
+          pendingApprovalsCount={pendingCount}
+          onResetData={handleResetData}
+          currentHandle={currentHandle}
+          onSelectHandle={(h) => setCurrentHandle(h)}
+          handles={businesses.map((b) => ({ handle: b.handle, name: b.name }))}
+          dataMode={dataMode}
+          userEmail={user?.email}
+          onOpenAuth={() => setShowAuthModal(true)}
+          onSignOut={() => {
+            void signOut();
+          }}
+          onToggleMode={(mode) => setDataMode(mode)}
+        />
+      )}
 
       {/* Cloud Sync Error Banner */}
       {syncError && (
@@ -392,7 +397,7 @@ export function App() {
               wellness industry.
             </p>
             <p className="text-[#C9A86A] font-mono font-semibold">
-              Solo $39.99/mo • Salon & Teams $59.99/mo • Full Book Mode™ Demand Engine
+              Solo $39.99/mo • Salon & Teams $59.99/mo • Full Book Mode™ Strategic Scheduling
             </p>
           </footer>
         </div>

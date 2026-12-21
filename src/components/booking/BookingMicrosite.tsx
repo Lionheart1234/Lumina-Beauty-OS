@@ -349,15 +349,15 @@ END:VCALENDAR`;
               </div>
             </div>
 
-            {/* Full Book Mode Scarcity Notice */}
+            {/* Full Book Mode Open Slots Notice */}
             {business.showScarcityBadge && (
               <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-between text-xs text-amber-200">
                 <div className="flex items-center gap-2">
                   <Flame className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>High Demand Notice: Only <strong>{visibleSlots.length} appointment slots</strong> remaining for this date.</span>
+                  <span>Curated Availability: <strong>{visibleSlots.length} open windows</strong> available for this date.</span>
                 </div>
                 <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 hidden sm:inline">
-                  Limited
+                  Open
                 </span>
               </div>
             )}

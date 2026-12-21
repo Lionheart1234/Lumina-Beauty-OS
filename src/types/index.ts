@@ -39,7 +39,7 @@ export interface BusinessProfile {
   website?: string;
   amenities: string[];
 
-  // Full Book Mode™ / Look Busy Slot Masking
+  // Full Book Mode™ / Strategic Scheduling Slot Pacing
   lookBusyMode: LookBusyMode;
   showScarcityBadge: boolean; // e.g. "Only 2 slots remaining today!"
 

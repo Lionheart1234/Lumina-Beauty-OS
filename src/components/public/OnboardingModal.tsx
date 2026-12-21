@@ -221,21 +221,21 @@ export const OnboardingModal: React.FC<Props> = ({
               </div>
             </div>
 
-            {/* Full Book Mode™ Look Busy Option */}
+            {/* Full Book Mode™ Strategic Scheduling Option */}
             <div>
               <label className="block text-xs font-medium text-white mb-1 flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-[#C9A86A]" />
-                <span>Full Book Mode™ (Mask Open Slots)</span>
+                <span>Full Book Mode™ — Strategic Scheduling</span>
               </label>
               <select
                 value={lookBusyMode}
                 onChange={(e) => setLookBusyMode(e.target.value as LookBusyMode)}
                 className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-white/30"
               >
-                <option value="moderate">Moderate: Mask 50% of slots (Recommended to look booked & busy)</option>
-                <option value="conservative">Conservative: Mask 30% of slots</option>
-                <option value="aggressive">Aggressive: Show only 2-3 exclusive slots/day</option>
-                <option value="off">Off: Show 100% of open availability</option>
+                <option value="moderate">Clustered Blocks: Release 50% of slots to prevent midday gaps (Recommended)</option>
+                <option value="conservative">Balanced Pacing: Release 70% of slots with built-in prep buffers</option>
+                <option value="aggressive">Curated VIP: Show only 2–3 dedicated session windows/day</option>
+                <option value="off">Open Calendar: Show 100% of available slots</option>
               </select>
             </div>
           </div>

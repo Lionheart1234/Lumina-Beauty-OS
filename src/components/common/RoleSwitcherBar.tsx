@@ -35,12 +35,8 @@ export const RoleSwitcherBar: React.FC<Props> = ({
   return (
     <div className="sticky top-0 z-50 bg-[#07130E]/95 backdrop-blur-md border-b border-[#C9A86A]/30 text-xs text-[#D5DFDA] px-3 py-2">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        {/* Left: Role Switcher Buttons */}
+        {/* Left: View Navigation Buttons */}
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-[10px] uppercase tracking-wider font-bold text-[#C9A86A] mr-1 hidden sm:inline-flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C9A86A] animate-pulse"></span>
-            Role Simulator:
-          </span>
 
           <button
             onClick={() => onSelectRole('public_marketing')}
