@@ -21,10 +21,10 @@ export interface ServiceConsentForm {
 }
 
 export type MicrositePreset =
-  | 'obsidian_gold'
-  | 'ivory_editorial'
-  | 'espresso_linen'
-  | 'noir_alabaster'
+  | 'upscale'
+  | 'funky'
+  | 'trendy'
+  | 'basic'
   | 'custom';
 
 export type MicrositeFont =

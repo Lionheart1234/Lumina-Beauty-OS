@@ -4,11 +4,11 @@ export const MICROSITE_PRESETS: Record<
   Exclude<MicrositePreset, 'custom'>,
   { label: string; description: string; theme: MicrositeTheme }
 > = {
-  ivory_editorial: {
-    label: 'Ivory Editorial',
-    description: 'Warm alabaster canvas, jet black type & brushed gold',
+  upscale: {
+    label: 'Upscale',
+    description: 'Ivory editorial, jet black type & brushed gold',
     theme: {
-      preset: 'ivory_editorial',
+      preset: 'upscale',
       backgroundColor: '#F6F2EA',
       cardColor: '#FFFFFF',
       textColor: '#121214',
@@ -16,40 +16,40 @@ export const MICROSITE_PRESETS: Record<
       fontStyle: 'editorial',
     },
   },
-  obsidian_gold: {
-    label: 'Obsidian & Gold',
-    description: 'Deep matte black, warm ivory type & champagne gold',
+  funky: {
+    label: 'Funky',
+    description: 'Deep electric violet, cream & bold hot magenta',
     theme: {
-      preset: 'obsidian_gold',
-      backgroundColor: '#0A0A0B',
-      cardColor: '#151519',
-      textColor: '#F5F1E8',
-      accentColor: '#C9A86A',
-      fontStyle: 'editorial',
+      preset: 'funky',
+      backgroundColor: '#140B29',
+      cardColor: '#211342',
+      textColor: '#FFF9F0',
+      accentColor: '#FF4D8D',
+      fontStyle: 'architectural',
     },
   },
-  espresso_linen: {
-    label: 'Espresso & Linen',
-    description: 'Rich espresso studio tones with warm cream & bronze',
+  trendy: {
+    label: 'Trendy',
+    description: 'Warm oat cream, linen cards & terracotta clay',
     theme: {
-      preset: 'espresso_linen',
-      backgroundColor: '#17120F',
-      cardColor: '#221B16',
-      textColor: '#F4ECE1',
-      accentColor: '#CFA36A',
+      preset: 'trendy',
+      backgroundColor: '#F4EDE4',
+      cardColor: '#FFFDF9',
+      textColor: '#241E1A',
+      accentColor: '#C86D4A',
       fontStyle: 'luxury_serif',
     },
   },
-  noir_alabaster: {
-    label: 'Noir & Alabaster',
-    description: 'Ultra-minimal pure black & crisp architectural porcelain',
+  basic: {
+    label: 'Basic',
+    description: 'Clean pure white, soft gray & crisp black',
     theme: {
-      preset: 'noir_alabaster',
-      backgroundColor: '#08080A',
-      cardColor: '#121215',
-      textColor: '#FAF9F6',
-      accentColor: '#D8BC83',
-      fontStyle: 'architectural',
+      preset: 'basic',
+      backgroundColor: '#FFFFFF',
+      cardColor: '#F4F4F5',
+      textColor: '#18181B',
+      accentColor: '#18181B',
+      fontStyle: 'modern',
     },
   },
 };
@@ -77,7 +77,7 @@ export const MICROSITE_FONTS: Record<
     bodyFamily: "'Plus Jakarta Sans', sans-serif",
   },
   architectural: {
-    label: 'Studio Architectural',
+    label: 'Bold Funky',
     subtitle: 'Space Grotesk + Plus Jakarta Sans',
     headingFamily: "'Space Grotesk', sans-serif",
     bodyFamily: "'Plus Jakarta Sans', sans-serif",
@@ -87,8 +87,8 @@ export const MICROSITE_FONTS: Record<
 export function resolveMicrositeTheme(theme?: MicrositeTheme, fallbackAccent?: string): MicrositeTheme {
   if (theme) return theme;
   return {
-    ...MICROSITE_PRESETS.ivory_editorial.theme,
-    accentColor: fallbackAccent || MICROSITE_PRESETS.ivory_editorial.theme.accentColor,
+    ...MICROSITE_PRESETS.upscale.theme,
+    accentColor: fallbackAccent || MICROSITE_PRESETS.upscale.theme.accentColor,
   };
 }
 
