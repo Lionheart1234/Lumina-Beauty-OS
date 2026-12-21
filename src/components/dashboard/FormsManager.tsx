@@ -304,7 +304,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
 
         <div className="flex items-center gap-2">
           {savedSuccess && (
-            <span className="text-xs text-emerald-400 bg-emerald-950/60 border border-emerald-700/50 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
+            <span className="text-xs text-[#C9A86A] bg-[#C9A86A]/15 border border-[#C9A86A]/40 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
               <Check className="w-4 h-4" /> Saved to Booking Site
             </span>
           )}
@@ -425,7 +425,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                     <button
                       onClick={() => handleDeleteServiceForm(form.id)}
                       title="Delete consent form"
-                      className="p-2 rounded-xl bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 text-rose-300 cursor-pointer mt-5"
+                      className="p-2 rounded-xl bg-[#1B1B20] hover:bg-[#272522] border border-[#F5F1E8]/20 text-[#D8D1C5] cursor-pointer mt-5"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -524,7 +524,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                             <button
                               type="button"
                               onClick={() => handleDeleteServiceFormQuestion(form.id, q.id)}
-                              className="text-[#D8D1C5]/50 hover:text-rose-400 p-1 cursor-pointer"
+                              className="text-[#D8D1C5]/50 hover:text-[#F5F1E8] p-1 cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -604,7 +604,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                         {field.type}
                       </span>
                       {field.required && (
-                        <span className="text-[10px] font-bold text-rose-400 bg-rose-950/40 px-1.5 py-0.2 rounded">
+                        <span className="text-[10px] font-bold text-[#C9A86A] bg-[#1B1B20] px-1.5 py-0.2 rounded">
                           Required
                         </span>
                       )}
@@ -621,7 +621,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                       onClick={() => handleToggleField(field.id)}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
                         field.enabled
-                          ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60'
+                          ? 'bg-[#C9A86A]/15 text-[#E7D0A1] border border-[#C9A86A]/40'
                           : 'bg-slate-800 text-slate-400'
                       }`}
                     >
@@ -630,7 +630,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
 
                     <button
                       onClick={() => handleDeleteField(field.id)}
-                      className="text-[#D8D1C5]/60 hover:text-rose-400 p-1 cursor-pointer"
+                      className="text-[#D8D1C5]/60 hover:text-[#F5F1E8] p-1 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -727,7 +727,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
             {previewFields.map((field) => (
               <div key={field.id} className="space-y-1">
                 <label className="block font-medium text-[#D8D1C5]">
-                  {field.label} {field.required && <span className="text-rose-400">*</span>}
+                  {field.label} {field.required && <span className="text-[#C9A86A]">*</span>}
                 </label>
                 {field.type === 'select' ? (
                   <select className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white">

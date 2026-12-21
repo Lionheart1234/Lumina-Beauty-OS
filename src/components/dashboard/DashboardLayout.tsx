@@ -129,7 +129,7 @@ export const DashboardLayout: React.FC<Props> = ({
             {isCloudWorkspace && (
               <div className="space-y-1.5 pt-2 border-t border-white/10">
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                  <span className="text-[#C9A86A] font-semibold flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
                     Private Workspace
                   </span>
@@ -260,7 +260,7 @@ export const DashboardLayout: React.FC<Props> = ({
               <span>
                 Viewing as <strong className="text-white">{activeMember.name}</strong> ({ROLE_PERMISSIONS[activeMember.role].label})
                 {activeMember.role === 'booth_renter' && (
-                  <span className="ml-1.5 text-sky-300 font-semibold">
+                  <span className="ml-1.5 text-[#C9A86A] font-semibold">
                     • Private Book Isolation Active
                   </span>
                 )}

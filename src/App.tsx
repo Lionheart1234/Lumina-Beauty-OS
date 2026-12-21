@@ -492,13 +492,13 @@ export function App() {
 
       {/* Cloud Sync Error Banner */}
       {syncError && (
-        <div className="bg-red-950/90 border-b border-red-500/40 px-4 py-2 text-xs text-red-200 flex items-center justify-between">
+        <div className="bg-[#1B1B20] border-b border-[#C9A86A]/40 px-4 py-2 text-xs text-[#F5F1E8] flex items-center justify-between">
           <span>
             <strong>Cloud Sync Notice:</strong> {syncError}
           </span>
           <button
             onClick={() => setSyncError(null)}
-            className="text-red-300 hover:text-white underline ml-4 cursor-pointer"
+            className="text-[#E7D0A1] hover:text-white underline ml-4 cursor-pointer"
           >
             Dismiss
           </button>

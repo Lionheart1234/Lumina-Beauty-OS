@@ -117,14 +117,14 @@ export const AuthModal: React.FC<Props> = ({
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs flex items-start gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-[#1B1B20] border border-[#C9A86A]/40 text-[#F5F1E8] text-xs flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {infoMessage && (
-          <div className="mb-4 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-xs flex items-start gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#F5F1E8] text-xs flex items-start gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{infoMessage}</span>
           </div>

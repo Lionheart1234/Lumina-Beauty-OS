@@ -135,15 +135,15 @@ export const TeamManager: React.FC<Props> = ({
               <td className="py-2.5 px-2">All salon slots</td>
               <td className="py-2.5 px-2">Salon clients (renter books hidden)</td>
               <td className="py-2.5 px-2">Salon revenue (excludes renters)</td>
-              <td className="py-2.5 px-2 text-emerald-400">Full edit</td>
-              <td className="py-2.5 pl-2 text-emerald-400">Full admin</td>
+              <td className="py-2.5 px-2 text-[#C9A86A]">Full edit</td>
+              <td className="py-2.5 pl-2 text-[#C9A86A]">Full admin</td>
             </tr>
             <tr>
-              <td className="py-2.5 pr-3 font-bold text-emerald-300">Manager</td>
+              <td className="py-2.5 pr-3 font-bold text-[#E7D0A1]">Manager</td>
               <td className="py-2.5 px-2">All salon slots</td>
               <td className="py-2.5 px-2">Salon clients (renter books hidden)</td>
               <td className="py-2.5 px-2">Salon revenue</td>
-              <td className="py-2.5 px-2 text-emerald-400">Full edit</td>
+              <td className="py-2.5 px-2 text-[#C9A86A]">Full edit</td>
               <td className="py-2.5 pl-2 text-white/50">View team only</td>
             </tr>
             <tr>
@@ -151,16 +151,16 @@ export const TeamManager: React.FC<Props> = ({
               <td className="py-2.5 px-2">Own schedule only</td>
               <td className="py-2.5 px-2">Assigned clients only</td>
               <td className="py-2.5 px-2">Own POS checkout only</td>
-              <td className="py-2.5 px-2 text-rose-300/80">Restricted</td>
-              <td className="py-2.5 pl-2 text-rose-300/80">Restricted</td>
+              <td className="py-2.5 px-2 text-[#B8AFA0]">Restricted</td>
+              <td className="py-2.5 pl-2 text-[#B8AFA0]">Restricted</td>
             </tr>
             <tr>
-              <td className="py-2.5 pr-3 font-bold text-sky-300">Booth Renter</td>
+              <td className="py-2.5 pr-3 font-bold text-[#F5F1E8]">Booth Renter</td>
               <td className="py-2.5 px-2">Own schedule only</td>
-              <td className="py-2.5 px-2 text-sky-300 font-semibold">100% Private Isolated Book</td>
-              <td className="py-2.5 px-2 text-sky-300 font-semibold">Own Private Earnings Only</td>
-              <td className="py-2.5 px-2 text-rose-300/80">Restricted</td>
-              <td className="py-2.5 pl-2 text-rose-300/80">Restricted</td>
+              <td className="py-2.5 px-2 text-[#C9A86A] font-semibold">100% Private Isolated Book</td>
+              <td className="py-2.5 px-2 text-[#C9A86A] font-semibold">Own Private Earnings Only</td>
+              <td className="py-2.5 px-2 text-[#B8AFA0]">Restricted</td>
+              <td className="py-2.5 pl-2 text-[#B8AFA0]">Restricted</td>
             </tr>
           </tbody>
         </table>
@@ -203,8 +203,8 @@ export const TeamManager: React.FC<Props> = ({
                       isOwner
                         ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
                         : isBoothRenter
-                        ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
-                        : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                        ? 'bg-[#F5F1E8]/15 text-[#F5F1E8] border border-[#F5F1E8]/30'
+                        : 'bg-[#C9A86A]/15 text-[#E7D0A1] border border-[#C9A86A]/35'
                     }`}
                   >
                     {prov.role.replace('_', ' ')}
@@ -240,7 +240,7 @@ export const TeamManager: React.FC<Props> = ({
 
                     {isBoothRenter && (
                       <label className="flex items-center justify-between pt-2 border-t border-white/10 cursor-pointer">
-                        <span className="text-sky-300 font-medium flex items-center gap-1.5">
+                        <span className="text-[#F5F1E8] font-medium flex items-center gap-1.5">
                           <Lock className="w-3.5 h-3.5" />
                           Isolate Renter Client Book & Earnings
                         </span>
@@ -276,7 +276,7 @@ export const TeamManager: React.FC<Props> = ({
                   onClick={() => onImpersonateMember(isPreviewingThis ? null : prov)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
                     isPreviewingThis
-                      ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300'
+                      ? 'bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#E7D0A1]'
                       : 'bg-[#151519] hover:bg-[#1E1D21] border border-white/15 text-[#C9A86A]'
                   }`}
                 >

@@ -28,9 +28,9 @@ interface Props {
 
 const PHOTO_LABELS: { value: TreatmentPhoto['label']; label: string; color: string }[] = [
   { value: 'before', label: 'Before', color: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
-  { value: 'after', label: 'After', color: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
-  { value: 'healed', label: 'Healed', color: 'bg-sky-500/20 text-sky-300 border-sky-500/40' },
-  { value: 'reference', label: 'Reference', color: 'bg-purple-500/20 text-purple-300 border-purple-500/40' }
+  { value: 'after', label: 'After', color: 'bg-[#C9A86A]/15 text-[#E7D0A1] border-[#C9A86A]/40' },
+  { value: 'healed', label: 'Healed', color: 'bg-[#F5F1E8]/15 text-[#F5F1E8] border-[#F5F1E8]/35' },
+  { value: 'reference', label: 'Reference', color: 'bg-[#1E1D21] text-[#D8D1C5] border-white/20' }
 ];
 
 async function compressImageFile(file: File, maxDim = 1000, quality = 0.78): Promise<string> {
@@ -490,7 +490,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                         <div className="flex items-center gap-2">
                           <button
                             onClick={handleSaveFormula}
-                            className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+                            className="px-3 py-1 rounded-lg bg-[#C9A86A] hover:bg-[#D9BC84] text-[#0A0A0B] text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                           >
                             <Check className="w-3 h-3" /> Save
                           </button>
@@ -528,15 +528,15 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div className="bg-[#111114] p-4 rounded-xl border border-white/5 space-y-1">
                       <p className="text-white/50 font-medium">Recorded Allergies:</p>
-                      <p className="text-rose-300 font-medium">
+                      <p className="text-[#D8D1C5] font-medium">
                         {selectedClient.allergies || 'None reported'}
                       </p>
                     </div>
 
                     <div className="bg-[#111114] p-4 rounded-xl border border-white/5 space-y-1">
                       <p className="text-white/50 font-medium">Intake & Liability Waiver:</p>
-                      <p className="text-emerald-400 font-medium flex items-center gap-1.5">
-                        <FileCheck2 className="w-4 h-4 text-emerald-400" /> Signed & Verified
+                      <p className="text-[#C9A86A] font-medium flex items-center gap-1.5">
+                        <FileCheck2 className="w-4 h-4 text-[#C9A86A]" /> Signed & Verified
                       </p>
                     </div>
                   </div>
@@ -588,7 +588,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                               <h4 className="text-sm font-bold text-white">{rec.serviceName}</h4>
                             </div>
                             {rec.followUpDate && (
-                              <p className="text-[11px] text-emerald-300 mt-1">
+                              <p className="text-[11px] text-[#E7D0A1] mt-1">
                                 Follow-up / Touch-up target: <span className="font-mono">{rec.followUpDate}</span>
                               </p>
                             )}
@@ -596,7 +596,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                           <button
                             onClick={() => handleDeleteRecord(rec.id)}
                             title="Delete treatment record"
-                            className="text-white/40 hover:text-rose-400 p-1 cursor-pointer"
+                            className="text-white/40 hover:text-[#F5F1E8] p-1 cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -622,7 +622,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
 
                         {rec.aftercareNotes && (
                           <div className="p-3 rounded-xl bg-[#151519] border border-white/5 text-xs">
-                            <span className="text-[10px] uppercase tracking-wider font-bold text-emerald-400 block mb-1">
+                            <span className="text-[10px] uppercase tracking-wider font-bold text-[#C9A86A] block mb-1">
                               Aftercare Instructions Given
                             </span>
                             <p className="text-[#D8D1C5]">{rec.aftercareNotes}</p>
@@ -681,7 +681,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                                     <button
                                       type="button"
                                       onClick={() => handleDeletePhoto(rec.id, photo.id)}
-                                      className="absolute top-1.5 right-1.5 p-1 rounded-md bg-black/70 text-white/70 hover:text-rose-400 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                                      className="absolute top-1.5 right-1.5 p-1 rounded-md bg-black/70 text-white/70 hover:text-[#F5F1E8] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                                     >
                                       <Trash2 className="w-3 h-3" />
                                     </button>
@@ -729,7 +729,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                             onClick={() => setLightboxPhoto(latestAfter)}
                             className="w-full h-full object-cover cursor-pointer"
                           />
-                          <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-400/90 text-black uppercase">
+                          <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-[#C9A86A] text-[#0A0A0B] uppercase">
                             {latestAfter.label} • {latestAfter.date}
                           </span>
                         </div>
@@ -955,7 +955,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                         <button
                           type="button"
                           onClick={() => setTxPhotos((prev) => prev.filter((x) => x.id !== p.id))}
-                          className="absolute top-1 right-1 p-0.5 rounded bg-black/75 text-white hover:text-rose-400 cursor-pointer"
+                          className="absolute top-1 right-1 p-0.5 rounded bg-black/75 text-white hover:text-[#F5F1E8] cursor-pointer"
                         >
                           <X className="w-3 h-3" />
                         </button>

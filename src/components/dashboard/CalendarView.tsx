@@ -352,8 +352,8 @@ export const CalendarView: React.FC<Props> = ({
                   <p><strong className="text-white">Requested:</strong> {req.date} at {req.startTime} ({req.durationMinutes} mins)</p>
                   {req.notes && <p className="italic text-white/70">"{req.notes}"</p>}
                   {req.intakeFormAnswers && (
-                    <p className="text-emerald-400 flex items-center gap-1 font-medium mt-1">
-                      <FileCheck2 className="w-3.5 h-3.5 text-emerald-400" /> Intake Questionnaire & Waiver Completed
+                    <p className="text-[#C9A86A] flex items-center gap-1 font-medium mt-1">
+                      <FileCheck2 className="w-3.5 h-3.5 text-[#C9A86A]" /> Intake Questionnaire & Waiver Completed
                     </p>
                   )}
                 </div>
@@ -362,7 +362,7 @@ export const CalendarView: React.FC<Props> = ({
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <button
                     onClick={() => handleAccept(req.id)}
-                    className="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+                    className="py-2.5 px-3 rounded-xl bg-[#C9A86A] hover:bg-[#D9BC84] text-[#0A0A0B] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-sm"
                   >
                     <Check className="w-4 h-4" />
                     <span>Accept & Confirm</span>
@@ -370,7 +370,7 @@ export const CalendarView: React.FC<Props> = ({
 
                   <button
                     onClick={() => setDeclineModalApt(req)}
-                    className="py-2.5 px-3 rounded-xl bg-rose-950/60 hover:bg-rose-900/60 border border-rose-800/60 text-rose-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="py-2.5 px-3 rounded-xl bg-[#1B1B20] hover:bg-[#272522] border border-[#F5F1E8]/25 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                     <span>Decline Request</span>
@@ -551,8 +551,8 @@ export const CalendarView: React.FC<Props> = ({
                                 {apt.startTime}
                               </span>
                               <span className={`text-[9px] uppercase font-bold px-1.5 py-0.2 rounded ${
-                                apt.status === 'confirmed' ? 'bg-emerald-500/20 text-emerald-300' :
-                                apt.status === 'in_service' ? 'bg-blue-500/20 text-blue-300' :
+                                apt.status === 'confirmed' ? 'bg-[#C9A86A]/15 text-[#E7D0A1]' :
+                                apt.status === 'in_service' ? 'bg-[#F5F1E8]/15 text-[#F5F1E8]' :
                                 apt.status === 'completed' ? 'bg-white/10 text-white/60' :
                                 'bg-amber-500/20 text-amber-300'
                               }`}>
@@ -715,8 +715,8 @@ export const CalendarView: React.FC<Props> = ({
                           <div className="flex justify-between items-start">
                             <span className="text-[10px] font-mono text-white font-bold">{apt.startTime}</span>
                             <span className={`text-[9px] uppercase font-bold px-1.5 py-0.2 rounded ${
-                              apt.status === 'confirmed' ? 'bg-emerald-500/20 text-emerald-300' :
-                              apt.status === 'in_service' ? 'bg-blue-500/20 text-blue-300' :
+                              apt.status === 'confirmed' ? 'bg-[#C9A86A]/15 text-[#E7D0A1]' :
+                              apt.status === 'in_service' ? 'bg-[#F5F1E8]/15 text-[#F5F1E8]' :
                               'bg-white/10 text-white/60'
                             }`}>
                               {apt.status.replace('_', ' ')}
@@ -756,8 +756,8 @@ export const CalendarView: React.FC<Props> = ({
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-sm text-white">{slotApt.clientName}</span>
                           <span className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded ${
-                            slotApt.status === 'confirmed' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
-                            slotApt.status === 'in_service' ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30' :
+                            slotApt.status === 'confirmed' ? 'bg-[#C9A86A]/15 text-[#E7D0A1] border border-[#C9A86A]/35' :
+                            slotApt.status === 'in_service' ? 'bg-[#F5F1E8]/15 text-[#F5F1E8] border border-[#F5F1E8]/30' :
                             'bg-white/10 text-white/70'
                           }`}>
                             {slotApt.status.replace('_', ' ')}
@@ -832,8 +832,8 @@ export const CalendarView: React.FC<Props> = ({
                 <p><strong className="text-white">Provider:</strong> {selectedApt.providerName}</p>
                 <div className="flex items-center justify-between pt-2 mt-2 border-t border-white/10">
                   <span>
-                    <strong className="text-emerald-400">Deposit Paid:</strong>{' '}
-                    <span className="font-mono font-bold text-emerald-300">${selectedApt.depositPaid.toFixed(2)}</span>
+                    <strong className="text-[#C9A86A]">Deposit Paid:</strong>{' '}
+                    <span className="font-mono font-bold text-[#E7D0A1]">${selectedApt.depositPaid.toFixed(2)}</span>
                   </span>
                   <span>
                     <strong className="text-white">Remaining Balance:</strong>{' '}
@@ -853,10 +853,10 @@ export const CalendarView: React.FC<Props> = ({
 
               {/* Cancellation & Deposit Disposition Panel */}
               {showCancelFlow && (
-                <div className="bg-rose-950/30 border border-rose-500/40 rounded-xl p-4 space-y-3">
+                <div className="bg-[#1B1B20] border border-[#F5F1E8]/25 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <p className="font-bold text-rose-200 flex items-center gap-1.5">
-                      <AlertCircle className="w-4 h-4 text-rose-400" />
+                    <p className="font-bold text-[#F5F1E8] flex items-center gap-1.5">
+                      <AlertCircle className="w-4 h-4 text-[#C9A86A]" />
                       <span>Cancel Appointment & Deposit Disposition</span>
                     </p>
                     <span className="text-[10px] text-white/60">
@@ -881,7 +881,7 @@ export const CalendarView: React.FC<Props> = ({
                         }}
                         className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border cursor-pointer ${
                           cancelType === opt.id
-                            ? 'bg-rose-500/30 border-rose-400 text-white'
+                            ? 'bg-[#F5F1E8]/15 border-[#C9A86A] text-white'
                             : 'bg-[#111114] border-white/10 text-white/70'
                         }`}
                       >
@@ -900,7 +900,7 @@ export const CalendarView: React.FC<Props> = ({
                         onChange={(e) =>
                           setDepositAction(e.target.value as 'refund' | 'transfer_credit' | 'forfeit')
                         }
-                        className="w-full bg-[#111114] border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-rose-400"
+                        className="w-full bg-[#111114] border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#C9A86A]"
                       >
                         <option value="refund">
                           Refund ${selectedApt.depositPaid.toFixed(2)} Deposit to Client
@@ -944,7 +944,7 @@ export const CalendarView: React.FC<Props> = ({
                         setShowCancelFlow(false);
                         setSelectedApt(null);
                       }}
-                      className="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer"
+                      className="px-4 py-1.5 rounded-lg bg-[#F5F1E8] hover:bg-[#E6DEC8] text-[#0A0A0B] font-bold text-xs cursor-pointer"
                     >
                       Confirm Cancellation & Free Slot
                     </button>
@@ -984,7 +984,7 @@ export const CalendarView: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => setShowCancelFlow(true)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 text-rose-200 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#1B1B20] hover:bg-[#272522] border border-[#F5F1E8]/20 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <AlertCircle className="w-3.5 h-3.5" />
                     <span>Cancel / Mark No-Show & Manage Deposit</span>
@@ -999,9 +999,9 @@ export const CalendarView: React.FC<Props> = ({
       {/* 5. Decline Reason Dialog Modal */}
       {declineModalApt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-md rounded-2xl bg-[#151519] border border-rose-800/60 p-6 shadow-2xl text-white space-y-4">
+          <div className="relative w-full max-w-md rounded-2xl bg-[#151519] border border-[#F5F1E8]/25 p-6 shadow-2xl text-white space-y-4">
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-rose-400" />
+              <AlertCircle className="w-5 h-5 text-[#C9A86A]" />
               <span>Decline Appointment Request</span>
             </h3>
 
@@ -1036,7 +1036,7 @@ export const CalendarView: React.FC<Props> = ({
               </button>
               <button
                 onClick={handleConfirmDecline}
-                className="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center justify-center gap-1"
+                className="py-2.5 px-3 rounded-xl bg-[#F5F1E8] hover:bg-[#E6DEC8] text-[#0A0A0B] font-bold text-xs flex items-center justify-center gap-1"
               >
                 <X className="w-4 h-4" />
                 <span>Confirm Decline</span>

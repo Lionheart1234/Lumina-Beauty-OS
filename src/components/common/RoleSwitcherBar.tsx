@@ -131,7 +131,7 @@ export const RoleSwitcherBar: React.FC<Props> = ({
 
           {dataMode === 'cloud' && userEmail ? (
             <div className="flex items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#E7D0A1] text-[11px] font-semibold">
                 <Cloud className="w-3 h-3" />
                 <span className="hidden md:inline max-w-[140px] truncate">{userEmail}</span>
                 <span className="md:hidden">Live Cloud</span>
@@ -157,7 +157,7 @@ export const RoleSwitcherBar: React.FC<Props> = ({
               {userEmail ? (
                 <button
                   onClick={() => onToggleMode('cloud')}
-                  className="text-[11px] px-2.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
+                  className="text-[11px] px-2.5 py-0.5 rounded bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#E7D0A1] hover:bg-[#C9A86A]/25 font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
                 >
                   <Cloud className="w-3 h-3" />
                   <span>Live Cloud</span>

@@ -48,7 +48,7 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
             <DollarSign className="w-4 h-4 text-[#C9A86A]" />
           </div>
           <p className="text-2xl font-bold text-white font-mono">${(totalGross + 3840).toLocaleString()}</p>
-          <p className="text-[11px] text-emerald-400 font-medium">↑ +14% vs last month</p>
+          <p className="text-[11px] text-[#C9A86A] font-medium">↑ +14% vs last month</p>
         </div>
 
         <div className="p-5 rounded-3xl bg-[#151519] border border-white/10 shadow-xl space-y-2">
@@ -66,15 +66,15 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
             <Users className="w-4 h-4 text-[#C9A86A]" />
           </div>
           <p className="text-2xl font-bold text-white font-mono">82%</p>
-          <p className="text-[11px] text-emerald-400 font-medium">Top 5% of industry benchmark</p>
+          <p className="text-[11px] text-[#C9A86A] font-medium">Top 5% of industry benchmark</p>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#151519] border border-emerald-700/50 bg-emerald-950/20 shadow-xl space-y-2">
-          <div className="flex items-center justify-between text-emerald-400 text-xs">
+        <div className="p-5 rounded-3xl bg-[#151519] border border-[#C9A86A]/40 bg-[#C9A86A]/15/20 shadow-xl space-y-2">
+          <div className="flex items-center justify-between text-[#C9A86A] text-xs">
             <span>Commission Fees Saved</span>
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
+            <TrendingUp className="w-4 h-4 text-[#C9A86A]" />
           </div>
-          <p className="text-2xl font-bold text-emerald-300 font-mono">+${feeSaved + 450}</p>
+          <p className="text-2xl font-bold text-[#E7D0A1] font-mono">+${feeSaved + 450}</p>
           <p className="text-[11px] text-[#D8D1C5]/70">Zero % commission penalty fees</p>
         </div>
       </div>
@@ -107,7 +107,7 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
                   <span className="font-mono font-bold text-white text-sm">${tx.total.toFixed(2)}</span>
                   <p className="text-[10px] text-[#C9A86A] font-mono font-bold">+${tx.tipAmount.toFixed(2)} tip</p>
                 </div>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded font-bold">
+                <span className="text-[10px] bg-[#C9A86A]/15 text-[#E7D0A1] border border-[#C9A86A]/35 px-2 py-0.5 rounded font-bold">
                   Paid
                 </span>
               </div>

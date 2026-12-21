@@ -250,7 +250,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
                   <p className="font-semibold text-white">Platforms charging 20% commission</p>
                   <p className="text-[#D8D1C5]/70">20% fee on all first-time new clients</p>
                 </div>
-                <span className="font-mono font-bold text-rose-400 text-sm">~${Math.round(monthlyRevenue * 0.05 * 12).toLocaleString()} / yr</span>
+                <span className="font-mono font-bold text-[#C9A86A] text-sm">~${Math.round(monthlyRevenue * 0.05 * 12).toLocaleString()} / yr</span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#0A0A0B] border border-white/10 flex justify-between items-center">
@@ -258,7 +258,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
                   <p className="font-semibold text-white">Add-on Tier Platforms</p>
                   <p className="text-[#D8D1C5]/70">$30 base + per-staff fee + forms add-ons</p>
                 </div>
-                <span className="font-mono font-bold text-rose-400 text-sm">~$960 - $1,400 / yr</span>
+                <span className="font-mono font-bold text-[#C9A86A] text-sm">~$960 - $1,400 / yr</span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#0A0A0B] border border-white/10 flex justify-between items-center">
@@ -266,7 +266,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
                   <p className="font-semibold text-white">Tier-Gated Booking Apps</p>
                   <p className="text-[#D8D1C5]/70">Higher monthly tiers required to unlock basic features</p>
                 </div>
-                <span className="font-mono font-bold text-rose-400 text-sm">~$600 - $840 / yr</span>
+                <span className="font-mono font-bold text-[#C9A86A] text-sm">~$600 - $840 / yr</span>
               </div>
             </div>
           </div>

@@ -320,7 +320,7 @@ export const OnboardingModal: React.FC<Props> = ({
           </div>
 
           {error && (
-            <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs flex items-start gap-2">
+            <div className="p-3 rounded-xl bg-[#1B1B20] border border-[#C9A86A]/40 text-[#F5F1E8] text-xs flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -336,7 +336,7 @@ export const OnboardingModal: React.FC<Props> = ({
               <ArrowRight className="w-4 h-4" />
             </button>
             <p className="text-[11px] text-center text-[#D8D1C5]/70 mt-2 flex items-center justify-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C9A86A]" />
               14 days free, then {tier === 'solo' ? '$39.99' : '$89.99'}/month. No contracts.
             </p>
           </div>

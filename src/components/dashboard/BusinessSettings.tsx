@@ -42,7 +42,7 @@ export const BusinessSettings: React.FC<Props> = ({
         </div>
 
         {savedSuccess && (
-          <span className="text-xs text-emerald-400 bg-emerald-950/60 border border-emerald-700/50 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
+          <span className="text-xs text-[#C9A86A] bg-[#C9A86A]/15 border border-[#C9A86A]/40 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
             <Check className="w-4 h-4" /> Policies Saved
           </span>
         )}
@@ -300,7 +300,7 @@ export const BusinessSettings: React.FC<Props> = ({
                     : 'Currently in Demo Mode. Sign in to Live Cloud to persist records to Supabase PostgreSQL.'}
                 </p>
               </div>
-              <span className="text-[10px] uppercase font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+              <span className="text-[10px] uppercase font-bold px-2.5 py-1 rounded-full bg-[#C9A86A]/15 border border-[#C9A86A]/35 text-[#E7D0A1]">
                 {isCloudMode ? 'Cloud Persistent' : 'Demo Local'}
               </span>
             </div>
@@ -331,7 +331,7 @@ export const BusinessSettings: React.FC<Props> = ({
               </button>
 
               {lastBackupTime && (
-                <span className="text-[11px] text-emerald-400 font-medium">
+                <span className="text-[11px] text-[#C9A86A] font-medium">
                   Exported at {lastBackupTime}
                 </span>
               )}

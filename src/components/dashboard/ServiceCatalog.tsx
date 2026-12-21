@@ -163,7 +163,7 @@ export const ServiceCatalog: React.FC<Props> = ({
                     </div>
 
                     <div className="flex items-center justify-between pt-4 mt-4 border-t border-[#272522] text-xs text-[#D8D1C5]/70">
-                      <span className="flex items-center gap-1 text-emerald-400 font-medium">
+                      <span className="flex items-center gap-1 text-[#C9A86A] font-medium">
                         <Shield className="w-3.5 h-3.5" />
                         Deposit: ${service.depositAmount}
                       </span>
@@ -178,7 +178,7 @@ export const ServiceCatalog: React.FC<Props> = ({
                         </button>
                         <button
                           onClick={() => onDeleteService(service.id)}
-                          className="text-slate-400 hover:text-rose-400 p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                          className="text-slate-400 hover:text-[#F5F1E8] p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
                           title="Delete service"
                         >
                           <Trash2 className="w-4 h-4" />

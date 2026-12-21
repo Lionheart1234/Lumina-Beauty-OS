@@ -27,7 +27,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
               <span className="text-[#272522]">•</span>
               <span className="text-white">Salon & Teams $89.99/mo</span>
               <span className="text-[#272522]">•</span>
-              <span className="text-emerald-400 font-medium">Zero Feature Paywalls</span>
+              <span className="text-[#C9A86A] font-medium">Zero Feature Paywalls</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F1E8] leading-[1.1]">
@@ -86,7 +86,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
 
             <div className="flex items-center justify-center lg:justify-start gap-6 text-xs text-[#D8D1C5]/80 pt-2">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-[#C9A86A]" />
                 No credit card required to start
               </span>
               <span>•</span>
@@ -162,7 +162,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#D8D1C5]/70">Custom Waiver:</span>
-                        <span className="text-emerald-400 font-medium flex items-center gap-1">
+                        <span className="text-[#C9A86A] font-medium flex items-center gap-1">
                           <Check className="w-3 h-3" /> Signed & Completed
                         </span>
                       </div>
@@ -178,14 +178,14 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
                           <div className="grid grid-cols-2 gap-2">
                             <button
                               onClick={() => setDemoActionState('accepted')}
-                              className="py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                              className="py-2 px-3 rounded-lg bg-[#C9A86A] hover:bg-[#D9BC84] text-[#0A0A0B] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                             >
                               <Check className="w-3.5 h-3.5" />
                               <span>Accept Request</span>
                             </button>
                             <button
                               onClick={() => setDemoActionState('declined')}
-                              className="py-2 px-3 rounded-lg bg-rose-950/60 hover:bg-rose-900/60 border border-rose-800/60 text-rose-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                              className="py-2 px-3 rounded-lg bg-[#1B1B20] hover:bg-[#272522] border border-[#F5F1E8]/25 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                             >
                               <X className="w-3.5 h-3.5" />
                               <span>Decline</span>
@@ -193,8 +193,8 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
                           </div>
                         </div>
                       ) : demoActionState === 'accepted' ? (
-                        <div className="bg-emerald-950/40 border border-emerald-700/50 rounded-lg p-2.5 text-center">
-                          <p className="text-xs font-semibold text-emerald-300 flex items-center justify-center gap-1.5">
+                        <div className="bg-[#C9A86A]/15 border border-[#C9A86A]/40 rounded-lg p-2.5 text-center">
+                          <p className="text-xs font-semibold text-[#E7D0A1] flex items-center justify-center gap-1.5">
                             <Check className="w-4 h-4" /> Appointment Confirmed!
                           </p>
                           <p className="text-[11px] text-[#D8D1C5] mt-1">
@@ -208,8 +208,8 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
                           </button>
                         </div>
                       ) : (
-                        <div className="bg-rose-950/40 border border-rose-800/50 rounded-lg p-2.5 text-center">
-                          <p className="text-xs font-semibold text-rose-300 flex items-center justify-center gap-1.5">
+                        <div className="bg-[#1B1B20] border border-[#F5F1E8]/25 rounded-lg p-2.5 text-center">
+                          <p className="text-xs font-semibold text-[#D8D1C5] flex items-center justify-center gap-1.5">
                             <X className="w-4 h-4" /> Request Declined
                           </p>
                           <p className="text-[11px] text-[#D8D1C5] mt-1">

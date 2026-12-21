@@ -135,7 +135,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                   <div className="space-y-0.5">
                     <p className="font-semibold text-white">{item.name}</p>
                     <span className={`text-[10px] uppercase font-bold px-2 py-0.2 rounded-md ${
-                      item.type === 'service' ? 'bg-[#C9A86A]/15 text-[#C9A86A]' : 'bg-emerald-500/20 text-emerald-300'
+                      item.type === 'service' ? 'bg-[#C9A86A]/15 text-[#C9A86A]' : 'bg-[#C9A86A]/15 text-[#E7D0A1]'
                     }`}>
                       {item.type}
                     </span>
@@ -147,7 +147,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                     </span>
                     <button
                       onClick={() => handleRemoveItem(idx)}
-                      className="text-slate-400 hover:text-rose-400 p-1"
+                      className="text-slate-400 hover:text-[#F5F1E8] p-1"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -307,7 +307,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                       : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
                   }`}
                 >
-                  <CreditCard className="w-4 h-4 text-emerald-400" />
+                  <CreditCard className="w-4 h-4 text-[#C9A86A]" />
                   <span>Card on File</span>
                 </button>
               </div>
@@ -328,7 +328,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                 <span className="font-mono text-white">${tax.toFixed(2)}</span>
               </div>
               {depositAlreadyPaid > 0 && (
-                <div className="flex justify-between text-emerald-400 font-semibold">
+                <div className="flex justify-between text-[#C9A86A] font-semibold">
                   <span>Less Deposit Already Paid:</span>
                   <span className="font-mono">-${depositAlreadyPaid.toFixed(2)}</span>
                 </div>
@@ -358,7 +358,7 @@ export const CheckoutPOS: React.FC<Props> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in">
           <div className="relative w-full max-w-sm rounded-3xl bg-[#151519] border border-white/20 p-6 shadow-2xl text-white space-y-4">
             <div className="text-center space-y-1">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-[#C9A86A]/15 text-[#C9A86A] mx-auto flex items-center justify-center">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-white">Payment Successful!</h3>

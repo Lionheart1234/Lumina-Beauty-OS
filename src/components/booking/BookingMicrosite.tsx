@@ -485,7 +485,7 @@ END:VCALENDAR`;
                     isActive
                       ? 'bg-white text-[#0A0A0B]'
                       : isDone
-                      ? 'bg-emerald-500/20 text-emerald-400'
+                      ? 'bg-[#C9A86A]/15 text-[#C9A86A]'
                       : 'bg-white/10 text-white/40'
                   }`}>
                     {isDone ? '✓' : s.num}
@@ -729,7 +729,7 @@ END:VCALENDAR`;
                             <span
                               className={`text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
                                 workingToday
-                                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                                  ? 'bg-[#C9A86A]/15 text-[#E7D0A1] border border-[#C9A86A]/35'
                                   : 'bg-white/5 text-white/50 border border-white/10'
                               }`}
                             >
@@ -872,7 +872,7 @@ END:VCALENDAR`;
             <div className="bg-[#111114] rounded-xl p-5 border border-white/5 space-y-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="font-semibold text-white flex items-center gap-2">
-                  <FileCheck2 className="w-4 h-4 text-emerald-400" />
+                  <FileCheck2 className="w-4 h-4 text-[#C9A86A]" />
                   <span>
                     {activeServiceConsent
                       ? `${selectedService.name} — Digital Consent & Screening`
@@ -890,7 +890,7 @@ END:VCALENDAR`;
                 activeIntakeFields.map((field) => (
                     <div key={field.id} className="space-y-1">
                       <label className="block font-medium text-white/80">
-                        {field.label} {field.required && <span className="text-rose-400">*</span>}
+                        {field.label} {field.required && <span className="text-[#C9A86A]">*</span>}
                       </label>
 
                       {field.type === 'select' ? (
@@ -981,7 +981,7 @@ END:VCALENDAR`;
                 required
                 checked={agreePolicy}
                 onChange={(e) => setAgreePolicy(e.target.checked)}
-                className="mt-0.5 rounded cursor-pointer accent-emerald-500"
+                className="mt-0.5 rounded cursor-pointer accent-[#C9A86A]"
               />
               <label htmlFor="policy" className="text-white/80 cursor-pointer leading-normal">
                 I agree to the cancellation terms and verify that all health disclosures provided are true and accurate.
@@ -1006,7 +1006,7 @@ END:VCALENDAR`;
         {/* STEP 4: SUCCESS CONFIRMATION */}
         {step === 4 && submittedApt && (
           <div className="bg-[#151519] rounded-2xl border border-white/15 p-8 md:p-12 text-center space-y-6 shadow-xl animate-in zoom-in-95">
-            <div className="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/20">
+            <div className="w-14 h-14 rounded-full bg-[#C9A86A]/15 text-[#C9A86A] mx-auto flex items-center justify-center border border-[#C9A86A]/40">
               <CheckCircle2 className="w-7 h-7" />
             </div>
 
@@ -1044,7 +1044,7 @@ END:VCALENDAR`;
               <div className="flex justify-between text-white/60 pt-2 border-t border-white/5">
                 <span>Status:</span>
                 <span className={`font-semibold uppercase text-[10px] px-2 py-0.5 rounded ${
-                  submittedApt.status === 'confirmed' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-300'
+                  submittedApt.status === 'confirmed' ? 'bg-[#C9A86A]/15 text-[#C9A86A]' : 'bg-amber-500/20 text-amber-300'
                 }`}>
                   {submittedApt.status.replace('_', ' ')}
                 </span>
