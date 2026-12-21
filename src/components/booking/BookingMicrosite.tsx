@@ -222,6 +222,28 @@ export const BookingMicrosite: React.FC<Props> = ({
     }
   }, [visibleSlots, selectedTime]);
 
+  // Resolve service-specific digital consent form (falls back to studio default)
+  const activeServiceConsent = useMemo(() => {
+    if (!selectedService || !business.serviceConsentForms) return undefined;
+    return business.serviceConsentForms.find((f) => f.serviceIds.includes(selectedService.id));
+  }, [business.serviceConsentForms, selectedService]);
+
+  const activeIntakeFields = activeServiceConsent
+    ? activeServiceConsent.questions.filter((q) => q.enabled)
+    : (business.intakeFields || []).filter((f) => f.enabled);
+
+  const activeWaiverTitle =
+    activeServiceConsent?.title || business.customWaiverTitle || 'Service & Liability Acknowledgment';
+
+  const activeWaiverText =
+    activeServiceConsent?.waiverText ||
+    business.customWaiverText ||
+    'I confirm that I have disclosed all active medical conditions, medications, and allergies truthfully.';
+
+  const activeRequireSignature = activeServiceConsent
+    ? activeServiceConsent.requireSignature
+    : business.requireSignature !== false;
+
   const handleAnswerChange = (fieldId: string, value: any) => {
     setDynamicAnswers((prev) => ({ ...prev, [fieldId]: value }));
   };
@@ -251,6 +273,8 @@ export const BookingMicrosite: React.FC<Props> = ({
       notes: clientNotes.trim() || undefined,
       intakeFormAnswers: {
         ...dynamicAnswers,
+        consentFormId: activeServiceConsent?.id || 'studio_default',
+        consentFormTitle: activeWaiverTitle,
         digitalSignature: signature.trim() || clientName.trim(),
         signedAt: new Date().toISOString()
       },
@@ -756,17 +780,26 @@ END:VCALENDAR`;
               </div>
             </div>
 
-            {/* DYNAMIC CUSTOM INTAKE FIELDS */}
+            {/* DYNAMIC CUSTOM INTAKE & SERVICE-SPECIFIC CONSENT FORM */}
             <div className="bg-[#091712] rounded-xl p-5 border border-white/5 space-y-4 text-xs">
-              <h4 className="font-semibold text-white flex items-center gap-2">
-                <FileCheck2 className="w-4 h-4 text-emerald-400" />
-                <span>Pre-Service Safety & Consultation Questionnaire</span>
-              </h4>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="font-semibold text-white flex items-center gap-2">
+                  <FileCheck2 className="w-4 h-4 text-emerald-400" />
+                  <span>
+                    {activeServiceConsent
+                      ? `${selectedService.name} — Digital Consent & Screening`
+                      : 'Pre-Service Safety & Consultation Questionnaire'}
+                  </span>
+                </h4>
+                {activeServiceConsent && (
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#C9A86A]">
+                    Service-Specific Consent
+                  </span>
+                )}
+              </div>
 
-              {business.intakeFields && business.intakeFields.filter((f) => f.enabled).length > 0 ? (
-                business.intakeFields
-                  .filter((f) => f.enabled)
-                  .map((field) => (
+              {activeIntakeFields.length > 0 ? (
+                activeIntakeFields.map((field) => (
                     <div key={field.id} className="space-y-1">
                       <label className="block font-medium text-white/80">
                         {field.label} {field.required && <span className="text-rose-400">*</span>}
@@ -811,15 +844,14 @@ END:VCALENDAR`;
 
               {/* DYNAMIC CUSTOM WAIVER TEXT */}
               <div className="p-4 bg-[#11281F] rounded-xl border border-white/5 space-y-1.5">
-                <p className="font-semibold text-white">{business.customWaiverTitle || 'Service & Liability Acknowledgment'}</p>
+                <p className="font-semibold text-white">{activeWaiverTitle}</p>
                 <p className="text-[#C5D2CB] leading-relaxed text-[11px]">
-                  {business.customWaiverText ||
-                    'I confirm that I have disclosed all active medical conditions, medications, and allergies truthfully.'}
+                  {activeWaiverText}
                 </p>
               </div>
 
               {/* DIGITAL SIGNATURE */}
-              {business.requireSignature !== false && (
+              {activeRequireSignature && (
                 <div className="pt-2 border-t border-white/10 space-y-2">
                   <label className="block text-white/90 font-medium flex items-center gap-1.5">
                     <FileSignature className="w-3.5 h-3.5 text-white/70" />

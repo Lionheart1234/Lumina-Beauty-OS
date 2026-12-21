@@ -503,6 +503,7 @@ export function App() {
           {dashboardTab === 'forms' && (
             <FormsManager
               business={currentBusiness}
+              services={currentServices}
               onUpdateBusiness={handleUpdateBusinessProfile}
             />
           )}

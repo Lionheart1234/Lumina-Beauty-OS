@@ -16,6 +16,17 @@ import {
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function mapBusinessFromDb(row: any): BusinessProfile {
+  const rawIntake = row.intake_fields;
+  const intakeFields = Array.isArray(rawIntake)
+    ? rawIntake
+    : Array.isArray(rawIntake?.fields)
+    ? rawIntake.fields
+    : [];
+  const serviceConsentForms =
+    !Array.isArray(rawIntake) && Array.isArray(rawIntake?.serviceConsentForms)
+      ? rawIntake.serviceConsentForms
+      : [];
+
   return {
     id: row.id,
     name: row.name,
@@ -48,7 +59,8 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     customWaiverTitle: row.custom_waiver_title ?? '',
     customWaiverText: row.custom_waiver_text ?? '',
     requireSignature: Boolean(row.require_signature),
-    intakeFields: Array.isArray(row.intake_fields) ? row.intake_fields : [],
+    intakeFields,
+    serviceConsentForms,
   };
 }
 
@@ -86,7 +98,10 @@ function mapBusinessToDb(b: BusinessProfile, ownerId: string) {
     custom_waiver_title: b.customWaiverTitle,
     custom_waiver_text: b.customWaiverText,
     require_signature: b.requireSignature,
-    intake_fields: b.intakeFields,
+    intake_fields:
+      b.serviceConsentForms && b.serviceConsentForms.length > 0
+        ? { fields: b.intakeFields, serviceConsentForms: b.serviceConsentForms }
+        : b.intakeFields,
   };
 }
 

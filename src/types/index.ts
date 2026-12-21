@@ -11,6 +11,15 @@ export interface IntakeFormField {
   enabled: boolean;
 }
 
+export interface ServiceConsentForm {
+  id: string;
+  title: string;
+  serviceIds: string[];
+  waiverText: string;
+  requireSignature: boolean;
+  questions: IntakeFormField[];
+}
+
 export interface BusinessProfile {
   id: string;
   name: string;
@@ -48,6 +57,7 @@ export interface BusinessProfile {
   customWaiverText: string;
   requireSignature: boolean;
   intakeFields: IntakeFormField[];
+  serviceConsentForms?: ServiceConsentForm[];
 }
 
 export type ProviderRole = 'owner' | 'manager' | 'staff' | 'booth_renter';
