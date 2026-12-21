@@ -35,7 +35,7 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
 
         <div className="flex items-center gap-2">
           <span className="text-xs text-[#C9A86A] font-bold bg-[#C9A86A]/15 border border-white/20/40 px-3.5 py-1.5 rounded-xl font-mono">
-            Subscription: {business.tier === 'solo' ? '$39.99/mo' : '$59.99/mo'}
+            Subscription: {business.tier === 'solo' ? '$39.99/mo' : '$89.99/mo'}
           </span>
         </div>
       </div>

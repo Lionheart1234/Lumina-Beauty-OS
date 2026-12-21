@@ -397,7 +397,7 @@ export function App() {
               wellness industry.
             </p>
             <p className="text-[#C9A86A] font-mono font-semibold">
-              Solo $39.99/mo • Salon & Teams $59.99/mo • Full Book Mode™ Strategic Scheduling
+              Solo $39.99/mo • Salon & Teams $89.99/mo • Full Book Mode™ Strategic Scheduling
             </p>
           </footer>
         </div>

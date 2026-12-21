@@ -82,7 +82,7 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             }`}
           >
             <Users className="w-3.5 h-3.5" />
-            <span>Salon & Teams ($59.99/mo)</span>
+            <span>Salon & Teams ($89.99/mo)</span>
           </button>
 
           <button

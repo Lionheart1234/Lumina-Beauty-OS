@@ -25,7 +25,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
               <span className="w-2 h-2 rounded-full bg-[#C9A86A] animate-pulse"></span>
               <span className="text-[#C9A86A] font-semibold">Solo $39.99/mo</span>
               <span className="text-[#1B362A]">•</span>
-              <span className="text-white">Salon & Teams $59.99/mo</span>
+              <span className="text-white">Salon & Teams $89.99/mo</span>
               <span className="text-[#1B362A]">•</span>
               <span className="text-emerald-400 font-medium">Zero Feature Paywalls</span>
             </div>

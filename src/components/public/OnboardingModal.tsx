@@ -44,7 +44,7 @@ export const OnboardingModal: React.FC<Props> = ({
       name: businessName,
       handle: handle,
       tier: tier,
-      planPrice: tier === 'solo' ? 39.99 : 59.99,
+      planPrice: tier === 'solo' ? 39.99 : 89.99,
       category: category,
       tagline: `Premier ${category} services tailored for you.`,
       bio: `Welcome to ${businessName}. We specialize in precision service, personalized care, and tailored treatments.`,
@@ -158,7 +158,7 @@ export const OnboardingModal: React.FC<Props> = ({
               >
                 <div className="flex items-center justify-between mb-2">
                   <Building2 className="w-5 h-5 text-[#C9A86A]" />
-                  <span className="text-xs font-bold text-[#C9A86A] font-mono">$59.99/mo</span>
+                  <span className="text-xs font-bold text-[#C9A86A] font-mono">$89.99/mo</span>
                 </div>
                 <h4 className="font-bold text-sm">Salon & Teams</h4>
                 <p className="text-xs text-[#D5DFDA]/70 mt-1">Up to 10 Pros • Shared Calendar</p>
@@ -258,7 +258,7 @@ export const OnboardingModal: React.FC<Props> = ({
             </button>
             <p className="text-[11px] text-center text-[#D5DFDA]/70 mt-2 flex items-center justify-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              14 days free, then {tier === 'solo' ? '$39.99' : '$59.99'}/month. No contracts.
+              14 days free, then {tier === 'solo' ? '$39.99' : '$89.99'}/month. No contracts.
             </p>
           </div>
         </form>

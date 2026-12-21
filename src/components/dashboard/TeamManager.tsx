@@ -21,7 +21,7 @@ export const TeamManager: React.FC<Props> = ({ business, providers }) => {
           <p className="text-xs text-[#D5DFDA]">
             {business.tier === 'salon'
               ? 'Manage shared front-desk schedules, commission splits, and independent booth renters.'
-              : 'Solo plan supports 1 professional. Upgrade to Salon & Teams ($59.99/mo) to unlock up to 10 professionals.'}
+              : 'Solo plan supports 1 professional. Upgrade to Salon & Teams ($89.99/mo) to unlock up to 10 professionals.'}
           </p>
         </div>
 

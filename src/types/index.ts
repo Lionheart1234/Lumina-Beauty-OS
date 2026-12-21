@@ -16,7 +16,7 @@ export interface BusinessProfile {
   name: string;
   handle: string;
   tier: PlanTier;
-  planPrice: number; // 39.99 or 59.99
+  planPrice: number; // 39.99 or 89.99
   category: string;
   tagline: string;
   bio: string;

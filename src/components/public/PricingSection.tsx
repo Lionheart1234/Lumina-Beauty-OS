@@ -123,7 +123,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-bold text-white tracking-tight">$59.99</span>
+                <span className="text-5xl font-bold text-white tracking-tight">$89.99</span>
                 <span className="text-[#D5DFDA]/70 text-sm font-medium">/ month</span>
               </div>
 

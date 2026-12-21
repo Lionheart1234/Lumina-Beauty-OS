@@ -76,7 +76,7 @@ export const FeaturesShowcase: React.FC = () => {
     },
     teams: {
       title: 'Multi-Provider Scheduling & Booth Renter Isolation',
-      badge: 'Salon & Teams ($59.99/mo)',
+      badge: 'Salon & Teams ($89.99/mo)',
       desc: 'Run a 10-chair salon or wellness collective smoothly. Independent booth renters can manage their own private books while connecting to the salon’s front-desk directory.',
       bullets: [
         'Side-by-side multi-provider column scheduling',
@@ -177,7 +177,7 @@ export const FeaturesShowcase: React.FC = () => {
             }`}
           >
             <Layers className="w-4 h-4" />
-            <span>Salon & Teams ($59.99)</span>
+            <span>Salon & Teams ($89.99)</span>
           </button>
         </div>
 

@@ -72,7 +72,7 @@ export const initialBusinesses: BusinessProfile[] = [
     name: 'The Crown Salon & Spa',
     handle: 'the-crown',
     tier: 'salon',
-    planPrice: 59.99,
+    planPrice: 89.99,
     category: 'Full-Service Luxury Salon & Spa',
     tagline: 'Multi-specialist collective for hair transformations, lashes, and wellness.',
     bio: 'An architectural studio sanctuary featuring master colorists, precision stylists, lash artisans, and massage therapy. Operating with shared front-desk scheduling and independent provider suites.',

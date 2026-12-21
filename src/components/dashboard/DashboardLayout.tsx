@@ -102,7 +102,7 @@ export const DashboardLayout: React.FC<Props> = ({
                 <h3 className="font-bold text-sm text-white truncate">{business.name}</h3>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="text-[10px] font-bold text-[#C9A86A] uppercase tracking-wider bg-[#C9A86A]/15 px-2 py-0.2 rounded border border-white/10">
-                    {business.tier === 'solo' ? 'Solo $39.99' : 'Salon $59.99'}
+                    {business.tier === 'solo' ? 'Solo $39.99' : 'Salon $89.99'}
                   </span>
                 </div>
               </div>
