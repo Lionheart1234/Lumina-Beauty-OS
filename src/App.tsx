@@ -720,6 +720,8 @@ export function App() {
           providers={currentProviders}
           existingAppointments={rawBusinessAppointments}
           isCloudMode={dataMode === 'cloud'}
+          canCustomizeTheme={!isDirectGuestBooking}
+          onUpdateBusiness={handleUpdateBusinessProfile}
           onBookAppointment={handleClientBooking}
           onBackToDirectory={() => setActiveRole('marketplace')}
         />

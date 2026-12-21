@@ -20,6 +20,28 @@ export interface ServiceConsentForm {
   questions: IntakeFormField[];
 }
 
+export type MicrositePreset =
+  | 'obsidian_gold'
+  | 'ivory_editorial'
+  | 'espresso_linen'
+  | 'noir_alabaster'
+  | 'custom';
+
+export type MicrositeFont =
+  | 'editorial'
+  | 'modern'
+  | 'luxury_serif'
+  | 'architectural';
+
+export interface MicrositeTheme {
+  preset: MicrositePreset;
+  backgroundColor: string;
+  cardColor: string;
+  textColor: string;
+  accentColor: string;
+  fontStyle: MicrositeFont;
+}
+
 export interface BusinessProfile {
   id: string;
   name: string;
@@ -58,6 +80,9 @@ export interface BusinessProfile {
   requireSignature: boolean;
   intakeFields: IntakeFormField[];
   serviceConsentForms?: ServiceConsentForm[];
+
+  // Customizable Booking Microsite Theme & Typography
+  micrositeTheme?: MicrositeTheme;
 }
 
 export type ProviderRole = 'owner' | 'manager' | 'staff' | 'booth_renter';

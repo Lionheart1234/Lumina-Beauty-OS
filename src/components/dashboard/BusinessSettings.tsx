@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Settings, ShieldCheck, Check, Flame, DollarSign, Globe, Download, Database } from 'lucide-react';
-import { BusinessProfile } from '../../types';
+import { Settings, ShieldCheck, Check, Flame, DollarSign, Globe, Download, Database, Palette, Type } from 'lucide-react';
+import { BusinessProfile, MicrositeFont, MicrositeTheme } from '../../types';
+import { MICROSITE_FONTS, MICROSITE_PRESETS, resolveMicrositeTheme, isLightHex } from '../../lib/micrositeThemes';
 
 interface Props {
   business: BusinessProfile;
@@ -18,6 +19,15 @@ export const BusinessSettings: React.FC<Props> = ({
   const [profile, setProfile] = useState<BusinessProfile>({ ...business });
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [lastBackupTime, setLastBackupTime] = useState<string | null>(null);
+
+  const currentTheme: MicrositeTheme = resolveMicrositeTheme(profile.micrositeTheme, profile.accentColor);
+  const updateTheme = (patch: Partial<MicrositeTheme>) => {
+    setProfile({
+      ...profile,
+      accentColor: patch.accentColor || currentTheme.accentColor,
+      micrositeTheme: { ...currentTheme, ...patch },
+    });
+  };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -264,7 +274,184 @@ export const BusinessSettings: React.FC<Props> = ({
           </div>
         </div>
 
-        {/* 4. Booking URL Handle */}
+        {/* 4. Booking Microsite Design Studio (Colors & Fonts) */}
+        <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 space-y-5 shadow-xl">
+          <div className="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                <Palette className="w-4 h-4 text-[#C9A86A]" />
+                <span>Booking Microsite Design Studio (Colors &amp; Typography)</span>
+              </h4>
+              <p className="text-xs text-[#D8D1C5]/80 mt-1">
+                Customize your public booking website with editorial color palettes, custom brand hex codes, and luxury typography.
+              </p>
+            </div>
+            <span className="text-[10px] uppercase font-bold px-2.5 py-1 rounded-full bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#C9A86A]">
+              Live Brand Theme
+            </span>
+          </div>
+
+          {/* 1-Click Luxury Presets */}
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-white block">Curated Editorial Presets</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {(Object.keys(MICROSITE_PRESETS) as (keyof typeof MICROSITE_PRESETS)[]).map((key) => {
+                const preset = MICROSITE_PRESETS[key];
+                const isSelected = currentTheme.preset === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => updateTheme({ ...preset.theme })}
+                    className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                      isSelected
+                        ? 'border-[#C9A86A] bg-[#C9A86A]/15'
+                        : 'border-[#272522] bg-[#0A0A0B] hover:border-white/25'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-white">{preset.label}</p>
+                      <p className="text-[10px] text-[#D8D1C5]/70 truncate mt-0.5">{preset.description}</p>
+                    </div>
+                    <div className="flex items-center -space-x-1.5 shrink-0">
+                      <span
+                        className="w-5 h-5 rounded-full border border-white/25"
+                        style={{ backgroundColor: preset.theme.backgroundColor }}
+                      />
+                      <span
+                        className="w-5 h-5 rounded-full border border-white/25"
+                        style={{ backgroundColor: preset.theme.cardColor }}
+                      />
+                      <span
+                        className="w-5 h-5 rounded-full border border-white/25"
+                        style={{ backgroundColor: preset.theme.accentColor }}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Custom Color Pickers */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            {(
+              [
+                { key: 'backgroundColor', label: 'Page Background' },
+                { key: 'cardColor', label: 'Card Surface' },
+                { key: 'textColor', label: 'Text Color' },
+                { key: 'accentColor', label: 'Accent / Gold' },
+              ] as const
+            ).map((item) => (
+              <label
+                key={item.key}
+                className="p-3 rounded-xl bg-[#0A0A0B] border border-white/10 flex flex-col gap-1.5 cursor-pointer"
+              >
+                <span className="text-[10px] uppercase tracking-wider text-[#D8D1C5]/70 font-semibold">
+                  {item.label}
+                </span>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={currentTheme[item.key]}
+                    onChange={(e) => updateTheme({ preset: 'custom', [item.key]: e.target.value })}
+                    className="w-7 h-7 rounded-md bg-transparent border border-white/20 cursor-pointer"
+                  />
+                  <span className="font-mono text-[11px] text-white uppercase">
+                    {currentTheme[item.key]}
+                  </span>
+                </div>
+              </label>
+            ))}
+          </div>
+
+          {/* Font Pairing Picker */}
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-white flex items-center gap-1.5">
+              <Type className="w-3.5 h-3.5 text-[#C9A86A]" />
+              <span>Typography Pairing</span>
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {(Object.keys(MICROSITE_FONTS) as MicrositeFont[]).map((fontKey) => {
+                const f = MICROSITE_FONTS[fontKey];
+                const isSelected = currentTheme.fontStyle === fontKey;
+                return (
+                  <button
+                    key={fontKey}
+                    type="button"
+                    onClick={() => updateTheme({ fontStyle: fontKey })}
+                    className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                      isSelected
+                        ? 'border-[#C9A86A] bg-[#C9A86A]/15'
+                        : 'border-[#272522] bg-[#0A0A0B] hover:border-white/25'
+                    }`}
+                  >
+                    <p
+                      className="text-base font-semibold text-white"
+                      style={{ fontFamily: f.headingFamily }}
+                    >
+                      {profile.name || 'Studio Atelier'} — {f.label}
+                    </p>
+                    <p className="text-[10px] text-[#D8D1C5]/70 mt-0.5">{f.subtitle}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Live Mini Preview */}
+          <div
+            className="rounded-2xl p-5 border transition-all"
+            style={{
+              backgroundColor: currentTheme.backgroundColor,
+              color: currentTheme.textColor,
+              borderColor: isLightHex(currentTheme.backgroundColor)
+                ? 'rgba(0,0,0,0.12)'
+                : 'rgba(255,255,255,0.12)',
+              fontFamily: MICROSITE_FONTS[currentTheme.fontStyle].bodyFamily,
+            }}
+          >
+            <div
+              className="rounded-xl p-4 border flex items-center justify-between gap-4"
+              style={{
+                backgroundColor: currentTheme.cardColor,
+                borderColor: isLightHex(currentTheme.cardColor)
+                  ? 'rgba(0,0,0,0.08)'
+                  : 'rgba(255,255,255,0.10)',
+              }}
+            >
+              <div>
+                <p
+                  className="text-[10px] uppercase tracking-widest font-semibold"
+                  style={{ color: currentTheme.accentColor }}
+                >
+                  Live Microsite Preview
+                </p>
+                <h5
+                  className="text-xl font-semibold mt-0.5"
+                  style={{
+                    fontFamily: MICROSITE_FONTS[currentTheme.fontStyle].headingFamily,
+                    color: currentTheme.textColor,
+                  }}
+                >
+                  {profile.name}
+                </h5>
+                <p className="text-xs opacity-70 mt-0.5">{profile.tagline}</p>
+              </div>
+              <span
+                className="px-4 py-2 rounded-xl text-xs font-bold shrink-0"
+                style={{
+                  backgroundColor: currentTheme.accentColor,
+                  color: isLightHex(currentTheme.accentColor) ? '#0A0A0B' : '#FFFFFF',
+                }}
+              >
+                Book Now
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* 5. Booking URL Handle */}
         <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
           <h4 className="text-sm font-bold text-white flex items-center gap-2">
             <Globe className="w-4 h-4 text-[#C9A86A]" />

@@ -14,10 +14,14 @@ import {
   Flame,
   User,
   ShieldCheck,
-  Filter
+  Filter,
+  Palette,
+  Type,
+  X
 } from 'lucide-react';
-import { BusinessProfile, Service, Provider, Appointment } from '../../types';
+import { BusinessProfile, Service, Provider, Appointment, MicrositeFont, MicrositeTheme } from '../../types';
 import { computeEndTime, findConflictingSlot, BookedSlotWindow } from '../../lib/scheduling';
+import { MICROSITE_FONTS, MICROSITE_PRESETS, resolveMicrositeTheme, isLightHex } from '../../lib/micrositeThemes';
 import { supabaseStorageService } from '../../services/supabaseStorage';
 
 interface Props {
@@ -26,6 +30,8 @@ interface Props {
   providers: Provider[];
   existingAppointments?: Appointment[];
   isCloudMode?: boolean;
+  canCustomizeTheme?: boolean;
+  onUpdateBusiness?: (updated: BusinessProfile) => void;
   onBookAppointment: (appointment: Appointment) => void;
   onBackToDirectory?: () => void;
 }
@@ -36,9 +42,39 @@ export const BookingMicrosite: React.FC<Props> = ({
   providers,
   existingAppointments = [],
   isCloudMode = false,
+  canCustomizeTheme = false,
+  onUpdateBusiness,
   onBookAppointment,
   onBackToDirectory
 }) => {
+  const [showThemeDrawer, setShowThemeDrawer] = useState(false);
+  const [liveTheme, setLiveTheme] = useState<MicrositeTheme>(() =>
+    resolveMicrositeTheme(business.micrositeTheme, business.accentColor)
+  );
+
+  useEffect(() => {
+    setLiveTheme(resolveMicrositeTheme(business.micrositeTheme, business.accentColor));
+  }, [business.id, business.micrositeTheme, business.accentColor]);
+
+  const applyThemePatch = (patch: Partial<MicrositeTheme>) => {
+    const next: MicrositeTheme = { ...liveTheme, ...patch };
+    setLiveTheme(next);
+    if (onUpdateBusiness) {
+      onUpdateBusiness({
+        ...business,
+        accentColor: next.accentColor,
+        micrositeTheme: next,
+      });
+    }
+  };
+
+  const activeFont = MICROSITE_FONTS[liveTheme.fontStyle] || MICROSITE_FONTS.editorial;
+  const lightBg = isLightHex(liveTheme.backgroundColor);
+  const lightCard = isLightHex(liveTheme.cardColor);
+  const lightAccent = isLightHex(liveTheme.accentColor);
+  const subtleBorder = lightCard ? 'rgba(18, 18, 20, 0.10)' : 'rgba(245, 241, 232, 0.12)';
+  const recessedBg = lightCard ? 'rgba(18, 18, 20, 0.04)' : 'rgba(255, 255, 255, 0.04)';
+  const accentTextColor = lightAccent ? '#0A0A0B' : '#FFFFFF';
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [selectedService, setSelectedService] = useState<Service>(services[0]);
   const [selectedProvider, setSelectedProvider] = useState<Provider | undefined>(providers[0]);
@@ -390,81 +426,224 @@ END:VCALENDAR`;
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-[#FFFFFF] pb-24 font-sans selection:bg-[#C9A86A]/20">
-      
-      {/* Top Banner & Pro Cover Hero */}
-      <div className="relative h-60 md:h-72 w-full overflow-hidden bg-[#0A0A0B]">
+    <div
+      className="min-h-screen pb-24 transition-colors duration-300"
+      style={{
+        backgroundColor: liveTheme.backgroundColor,
+        color: liveTheme.textColor,
+        fontFamily: activeFont.bodyFamily,
+      }}
+    >
+      {/* Editorial Full-Bleed Cover Hero */}
+      <div className="relative h-72 md:h-88 w-full overflow-hidden">
         <img
           src={business.coverImage}
           alt={business.name}
-          className="w-full h-full object-cover opacity-60"
+          className="w-full h-full object-cover scale-[1.01]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-[#0A0A0B]/70 to-transparent"></div>
+        <div
+          className="absolute inset-0"
+          style={{
+            background: `linear-gradient(to top, ${liveTheme.backgroundColor} 4%, ${liveTheme.backgroundColor}99 42%, rgba(0,0,0,0.35) 100%)`,
+          }}
+        />
 
-        {onBackToDirectory && (
-          <button
-            onClick={onBackToDirectory}
-            className="absolute top-5 left-5 z-10 px-3.5 py-1.5 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-xs font-medium text-white/90 border border-white/10 flex items-center gap-1.5 transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 text-white/70" />
-            <span>Marketplace Directory</span>
-          </button>
-        )}
+        {/* Top Floating Controls */}
+        <div className="absolute top-5 left-5 right-5 z-20 flex items-center justify-between gap-2">
+          {onBackToDirectory ? (
+            <button
+              onClick={onBackToDirectory}
+              className="px-3.5 py-1.5 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md text-xs font-medium text-[#F5F1E8] border border-white/15 flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Directory</span>
+            </button>
+          ) : (
+            <div />
+          )}
+
+          {canCustomizeTheme && (
+            <button
+              type="button"
+              onClick={() => setShowThemeDrawer((v) => !v)}
+              className="px-4 py-1.5 rounded-full bg-black/75 hover:bg-black backdrop-blur-md text-xs font-bold text-[#F5F1E8] border border-[#C9A86A]/60 flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
+            >
+              <Palette className="w-3.5 h-3.5 text-[#C9A86A]" />
+              <span>Customize Colors &amp; Fonts</span>
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Main Container */}
-      <div className="max-w-3xl mx-auto px-4 -mt-20 relative z-10 space-y-6">
-        
-        {/* Business Profile Header Card */}
-        <div className="bg-[#151519] rounded-2xl border border-white/10 p-6 md:p-7 shadow-xl flex flex-col md:flex-row items-center md:items-start gap-5 text-center md:text-left">
-          
-          <img
-            src={business.avatar}
-            alt={business.name}
-            className="w-24 h-24 rounded-2xl object-cover border-2 border-white/15 shadow-xl shrink-0 -mt-12 md:-mt-14"
-          />
-
-          <div className="flex-1 space-y-2">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
-              <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                {business.name}
-              </h1>
-              
-              <div className="inline-flex items-center justify-center gap-1.5 text-xs text-white/90 font-medium bg-white/5 border border-white/10 px-3 py-1 rounded-full self-center md:self-auto">
-                <Star className="w-3.5 h-3.5 fill-[#C9A86A] text-[#C9A86A]" />
-                <span className="font-semibold text-white">{business.rating}</span>
-                <span className="text-white/50">({business.reviewCount})</span>
+      {/* Live Inline Microsite Theme & Font Studio Drawer */}
+      {canCustomizeTheme && showThemeDrawer && (
+        <div className="max-w-3xl mx-auto px-4 -mt-32 mb-6 relative z-30">
+          <div className="rounded-2xl bg-[#151519]/95 backdrop-blur-xl border border-[#C9A86A]/50 p-5 shadow-2xl text-[#F5F1E8] space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Palette className="w-4 h-4 text-[#C9A86A]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C9A86A]">
+                  Microsite Style Studio (Auto-Saves)
+                </span>
               </div>
+              <button
+                type="button"
+                onClick={() => setShowThemeDrawer(false)}
+                className="text-white/60 hover:text-white p-1 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
-            <p className="text-[11px] font-semibold text-[#B8AFA0] uppercase tracking-widest">
-              {business.category}
-            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {(Object.keys(MICROSITE_PRESETS) as (keyof typeof MICROSITE_PRESETS)[]).map((key) => {
+                const p = MICROSITE_PRESETS[key];
+                const active = liveTheme.preset === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => applyThemePatch({ ...p.theme })}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      active ? 'border-[#C9A86A] bg-[#C9A86A]/15' : 'border-white/10 bg-[#0A0A0B]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1 mb-1.5">
+                      <span className="w-3.5 h-3.5 rounded-full border border-white/25" style={{ backgroundColor: p.theme.backgroundColor }} />
+                      <span className="w-3.5 h-3.5 rounded-full border border-white/25" style={{ backgroundColor: p.theme.cardColor }} />
+                      <span className="w-3.5 h-3.5 rounded-full border border-white/25" style={{ backgroundColor: p.theme.accentColor }} />
+                    </div>
+                    <p className="text-[11px] font-bold text-white">{p.label}</p>
+                  </button>
+                );
+              })}
+            </div>
 
-            <p className="text-xs sm:text-sm text-[#D8D1C5] leading-relaxed max-w-xl">
-              {business.bio}
-            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+              {(
+                [
+                  { key: 'backgroundColor', label: 'Background' },
+                  { key: 'cardColor', label: 'Cards' },
+                  { key: 'textColor', label: 'Text' },
+                  { key: 'accentColor', label: 'Accent' },
+                ] as const
+              ).map((c) => (
+                <label key={c.key} className="flex items-center gap-2 bg-[#0A0A0B] border border-white/10 rounded-xl px-2.5 py-1.5 cursor-pointer">
+                  <input
+                    type="color"
+                    value={liveTheme[c.key]}
+                    onChange={(e) => applyThemePatch({ preset: 'custom', [c.key]: e.target.value })}
+                    className="w-5 h-5 rounded bg-transparent cursor-pointer"
+                  />
+                  <span className="text-[#D8D1C5]">{c.label}</span>
+                </label>
+              ))}
+            </div>
 
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs text-white/60 pt-1">
-              <span className="flex items-center gap-1 text-white/80">
-                <MapPin className="w-3.5 h-3.5 text-white/50" />
-                {business.address}, {business.city}
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1 text-white/80">
-                <Phone className="w-3.5 h-3.5 text-white/50" />
-                {business.phone}
-              </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Type className="w-3.5 h-3.5 text-[#C9A86A] mr-1" />
+              {(Object.keys(MICROSITE_FONTS) as MicrositeFont[]).map((fk) => (
+                <button
+                  key={fk}
+                  type="button"
+                  onClick={() => applyThemePatch({ fontStyle: fk })}
+                  className={`px-3 py-1.5 rounded-xl text-xs border transition-all cursor-pointer ${
+                    liveTheme.fontStyle === fk
+                      ? 'bg-[#C9A86A] text-[#0A0A0B] border-[#C9A86A] font-bold'
+                      : 'bg-[#0A0A0B] text-[#D8D1C5] border-white/10 hover:border-white/30'
+                  }`}
+                  style={{ fontFamily: MICROSITE_FONTS[fk].headingFamily }}
+                >
+                  {MICROSITE_FONTS[fk].label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
+      )}
 
-        {/* Minimal Quiet-Luxury Step Indicator */}
+      {/* Main Container */}
+      <div className={`max-w-3xl mx-auto px-4 ${showThemeDrawer ? 'mt-2' : '-mt-28'} relative z-10 space-y-6`}>
+        {/* Editorial Studio Profile Header Card */}
+        <div
+          className="rounded-3xl p-6 md:p-8 shadow-2xl border flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left transition-colors"
+          style={{
+            backgroundColor: liveTheme.cardColor,
+            borderColor: subtleBorder,
+          }}
+        >
+          <img
+            src={business.avatar}
+            alt={business.name}
+            className="w-24 h-24 md:w-28 md:h-28 rounded-2xl object-cover shadow-xl shrink-0 -mt-14 md:-mt-16"
+            style={{ border: `2px solid ${liveTheme.accentColor}` }}
+          />
+
+          <div className="flex-1 space-y-2.5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
+              <div>
+                <p
+                  className="text-[10px] font-bold uppercase tracking-[0.22em]"
+                  style={{ color: liveTheme.accentColor }}
+                >
+                  {business.category}
+                </p>
+                <h1
+                  className="text-3xl sm:text-4xl font-semibold tracking-tight mt-0.5"
+                  style={{ fontFamily: activeFont.headingFamily, color: liveTheme.textColor }}
+                >
+                  {business.name}
+                </h1>
+              </div>
+
+              <div
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full self-center md:self-auto border"
+                style={{ backgroundColor: recessedBg, borderColor: subtleBorder }}
+              >
+                <Star className="w-3.5 h-3.5" style={{ fill: liveTheme.accentColor, color: liveTheme.accentColor }} />
+                <span className="font-semibold">{business.rating}</span>
+                <span className="opacity-60">({business.reviewCount})</span>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm opacity-80 leading-relaxed max-w-xl">
+              {business.bio}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs opacity-75 pt-1">
+              <span className="flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5" style={{ color: liveTheme.accentColor }} />
+                {business.address}, {business.city}
+              </span>
+              <span>•</span>
+              <span className="flex items-center gap-1">
+                <Phone className="w-3.5 h-3.5" style={{ color: liveTheme.accentColor }} />
+                {business.phone}
+              </span>
+            </div>
+
+            {business.amenities && business.amenities.length > 0 && (
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5 pt-2">
+                {business.amenities.map((amenity) => (
+                  <span
+                    key={amenity}
+                    className="text-[10px] font-medium px-2.5 py-0.5 rounded-full border opacity-80"
+                    style={{ backgroundColor: recessedBg, borderColor: subtleBorder }}
+                  >
+                    {amenity}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Editorial 4-Step Progress Bar */}
         <div className="grid grid-cols-4 gap-2 text-center text-xs">
           {[
             { num: 1, label: 'Service' },
             { num: 2, label: 'Time' },
-            { num: 3, label: 'Intake' },
+            { num: 3, label: 'Consent' },
             { num: 4, label: 'Confirmed' }
           ].map((s) => {
             const isActive = step === s.num;
@@ -472,25 +651,24 @@ END:VCALENDAR`;
             return (
               <div
                 key={s.num}
-                className={`py-2 px-1 rounded-xl transition-all border ${
-                  isActive
-                    ? 'bg-[#153428] border-white/20 text-white font-semibold'
-                    : isDone
-                    ? 'bg-transparent border-transparent text-[#B8AFA0]'
-                    : 'bg-transparent border-transparent text-white/30'
-                }`}
+                className="py-2.5 px-2 rounded-2xl transition-all border"
+                style={{
+                  backgroundColor: isActive ? liveTheme.cardColor : 'transparent',
+                  borderColor: isActive ? liveTheme.accentColor : subtleBorder,
+                  opacity: isActive || isDone ? 1 : 0.45,
+                }}
               >
                 <div className="flex items-center justify-center gap-1.5">
-                  <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                    isActive
-                      ? 'bg-white text-[#0A0A0B]'
-                      : isDone
-                      ? 'bg-[#C9A86A]/15 text-[#C9A86A]'
-                      : 'bg-white/10 text-white/40'
-                  }`}>
-                    {isDone ? '✓' : s.num}
+                  <span
+                    className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold"
+                    style={{
+                      backgroundColor: isActive || isDone ? liveTheme.accentColor : recessedBg,
+                      color: isActive || isDone ? accentTextColor : liveTheme.textColor,
+                    }}
+                  >
+                    {isDone ? '✓' : `0${s.num}`}
                   </span>
-                  <span className="hidden sm:inline">{s.label}</span>
+                  <span className="font-semibold hidden sm:inline">{s.label}</span>
                 </div>
               </div>
             );
@@ -499,13 +677,29 @@ END:VCALENDAR`;
 
         {/* STEP 1: SERVICE MENU */}
         {step === 1 && (
-          <div className="bg-[#151519] rounded-2xl border border-white/10 p-6 md:p-8 space-y-5 shadow-xl">
-            <div className="flex justify-between items-center pb-4 border-b border-white/10">
+          <div
+            className="rounded-3xl border p-6 md:p-8 space-y-5 shadow-xl transition-colors"
+            style={{ backgroundColor: liveTheme.cardColor, borderColor: subtleBorder }}
+          >
+            <div
+              className="flex justify-between items-center pb-4 border-b"
+              style={{ borderColor: subtleBorder }}
+            >
               <div>
-                <h3 className="text-lg font-bold text-white">Select a Treatment</h3>
-                <p className="text-xs text-white/60">Choose a service to view availability.</p>
+                <h3
+                  className="text-2xl font-semibold tracking-tight"
+                  style={{ fontFamily: activeFont.headingFamily, color: liveTheme.textColor }}
+                >
+                  Select a Treatment
+                </h3>
+                <p className="text-xs opacity-65 mt-0.5">Choose a service to view live availability.</p>
               </div>
-              <span className="text-xs text-white/60 font-mono">{services.length} Services Available</span>
+              <span
+                className="text-xs font-mono px-3 py-1 rounded-full border opacity-80"
+                style={{ backgroundColor: recessedBg, borderColor: subtleBorder }}
+              >
+                {services.length} Services
+              </span>
             </div>
 
             <div className="space-y-3">
@@ -515,26 +709,38 @@ END:VCALENDAR`;
                   <div
                     key={srv.id}
                     onClick={() => setSelectedService(srv)}
-                    className={`p-4 sm:p-5 rounded-xl border transition-all cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
-                      isSelected
-                        ? 'bg-[#1E1D21] border-white/30 shadow-md ring-1 ring-white/20'
-                        : 'bg-[#111114] border-white/5 hover:border-white/15'
-                    }`}
+                    className="p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:-translate-y-0.5"
+                    style={{
+                      backgroundColor: isSelected ? recessedBg : 'transparent',
+                      borderColor: isSelected ? liveTheme.accentColor : subtleBorder,
+                      boxShadow: isSelected ? `0 0 0 1px ${liveTheme.accentColor}40` : undefined,
+                    }}
                   >
                     <div className="space-y-1.5 flex-1">
-                      <div className="flex items-center gap-2">
-                        <h4 className="font-bold text-sm sm:text-base text-white">{srv.name}</h4>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h4
+                          className="font-semibold text-base sm:text-lg"
+                          style={{ fontFamily: activeFont.headingFamily, color: liveTheme.textColor }}
+                        >
+                          {srv.name}
+                        </h4>
                         {srv.popular && (
-                          <span className="text-[10px] font-semibold uppercase tracking-wider bg-white/10 text-white px-2 py-0.5 rounded-full border border-white/15">
-                            Popular
+                          <span
+                            className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
+                            style={{
+                              backgroundColor: `${liveTheme.accentColor}22`,
+                              color: liveTheme.accentColor,
+                            }}
+                          >
+                            Most Requested
                           </span>
                         )}
                       </div>
-                      
-                      <p className="text-xs text-[#D8D1C5] leading-relaxed max-w-xl">{srv.description}</p>
-                      
-                      <div className="flex items-center gap-2 text-xs text-white/50 pt-1 font-mono">
-                        <Clock className="w-3.5 h-3.5 text-white/40" />
+
+                      <p className="text-xs opacity-75 leading-relaxed max-w-xl">{srv.description}</p>
+
+                      <div className="flex items-center gap-2 text-xs opacity-60 pt-1 font-mono">
+                        <Clock className="w-3.5 h-3.5" style={{ color: liveTheme.accentColor }} />
                         <span>{srv.durationMinutes} mins</span>
                         {business.depositRequired && (
                           <>
@@ -545,20 +751,29 @@ END:VCALENDAR`;
                       </div>
                     </div>
 
-                    <div className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-0 border-white/5">
-                      <span className="text-lg font-bold text-white font-mono">${srv.price}</span>
-                      
+                    <div
+                      className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-0"
+                      style={{ borderColor: subtleBorder }}
+                    >
+                      <span
+                        className="text-xl font-semibold font-mono"
+                        style={{ color: liveTheme.textColor }}
+                      >
+                        ${srv.price}
+                      </span>
+
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedService(srv);
                           setStep(2);
                         }}
-                        className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                          isSelected
-                            ? 'bg-[#C9A86A] hover:bg-[#D4B26F] text-[#0A0A0B] shadow-sm font-bold'
-                            : 'bg-white/10 hover:bg-white/15 text-white border border-white/10'
-                        }`}
+                        className="px-5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-sm"
+                        style={{
+                          backgroundColor: isSelected ? liveTheme.accentColor : recessedBg,
+                          color: isSelected ? accentTextColor : liveTheme.textColor,
+                          border: `1px solid ${isSelected ? liveTheme.accentColor : subtleBorder}`,
+                        }}
                       >
                         Select & Continue
                       </button>

@@ -26,6 +26,10 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     !Array.isArray(rawIntake) && Array.isArray(rawIntake?.serviceConsentForms)
       ? rawIntake.serviceConsentForms
       : [];
+  const micrositeTheme =
+    !Array.isArray(rawIntake) && rawIntake?.micrositeTheme
+      ? rawIntake.micrositeTheme
+      : undefined;
 
   return {
     id: row.id,
@@ -61,6 +65,7 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     requireSignature: Boolean(row.require_signature),
     intakeFields,
     serviceConsentForms,
+    micrositeTheme,
   };
 }
 
@@ -99,8 +104,12 @@ function mapBusinessToDb(b: BusinessProfile, ownerId: string) {
     custom_waiver_text: b.customWaiverText,
     require_signature: b.requireSignature,
     intake_fields:
-      b.serviceConsentForms && b.serviceConsentForms.length > 0
-        ? { fields: b.intakeFields, serviceConsentForms: b.serviceConsentForms }
+      (b.serviceConsentForms && b.serviceConsentForms.length > 0) || b.micrositeTheme
+        ? {
+            fields: b.intakeFields,
+            serviceConsentForms: b.serviceConsentForms || [],
+            micrositeTheme: b.micrositeTheme,
+          }
         : b.intakeFields,
   };
 }
