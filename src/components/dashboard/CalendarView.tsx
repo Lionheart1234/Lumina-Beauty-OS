@@ -356,7 +356,7 @@ export const CalendarView: React.FC<Props> = ({
           <div className="flex items-center gap-2">
             <Flame className="w-4 h-4 text-amber-400" />
             <span>
-              <strong>Full Book Mode™ — Strategic Scheduling ({business.lookBusyMode}):</strong> Public booking slots are paced to cluster appointments and prevent midday gaps. Your internal calendar always shows 100% of open hours.
+              <strong>Full Book Mode™ Strategic Scheduling ({business.lookBusyMode}):</strong> Public booking slots are paced to cluster appointments and prevent midday gaps. Your internal calendar always shows 100% of open hours.
             </span>
           </div>
           <span className="text-[10px] uppercase font-bold text-white/90 bg-white/10 px-2 py-0.5 rounded hidden sm:inline">

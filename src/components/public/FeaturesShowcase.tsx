@@ -16,10 +16,10 @@ export const FeaturesShowcase: React.FC = () => {
   const features = {
     busy: {
       title: 'Full Book Mode™: Strategic Scheduling & Slot Pacing',
-      badge: 'Exclusive to nextkept. — Built for Real Artist Workflows',
-      desc: 'Wide-open calendars lead to scattered bookings and wasted two-hour midday gaps. Full Book Mode™ uses strategic scheduling—not artificial popularity—to release curated appointment blocks so your day stays tightly clustered, predictable, and protected for setup, walk-ins, and creative prep.',
+      badge: 'Exclusive to nextkept. Built for Real Artist Workflows',
+      desc: 'Wide-open calendars lead to scattered bookings and wasted two-hour midday gaps. Full Book Mode™ uses strategic scheduling, not artificial popularity, to release curated appointment blocks so your day stays tightly clustered, predictable, and protected for setup, walk-ins, and creative prep.',
       bullets: [
-        'Configurable Pacing Modes: Balanced (70% released), Clustered Blocks (50% released), or Curated VIP (2–3 dedicated sessions/day)',
+        'Configurable Pacing Modes: Balanced (70% released), Clustered Blocks (50% released), or Curated VIP (2 to 3 dedicated sessions/day)',
         'Optional live remaining-slots indicator on your booking page so clients know which windows are open today',
         'Your internal calendar always shows 100% of your real availability for manual, referral, and walk-in bookings',
         'Eliminates dead gaps between appointments so solo pros and artists maximize every studio hour'

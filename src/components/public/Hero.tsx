@@ -120,7 +120,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
                   <div className="flex items-center gap-2">
                     <Flame className="w-4 h-4 text-[#C9A86A]" />
                     <div>
-                      <p className="font-bold text-white">Full Book Mode™ — Strategic Scheduling</p>
+                      <p className="font-bold text-white">Full Book Mode™: Strategic Scheduling</p>
                       <p className="text-[10px] text-[#D5DFDA]">Clustering open slots to eliminate midday gaps and protect prep time</p>
                     </div>
                   </div>

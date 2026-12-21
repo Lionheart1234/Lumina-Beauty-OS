@@ -51,7 +51,7 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
                 <span>Full Book Mode™: Strategic Scheduling & Slot Pacing</span>
               </h4>
               <p className="text-xs text-[#D5DFDA] mt-1">
-                Strategically pace open slots on your public booking page to cluster appointments, eliminate dead midday gaps, and protect prep time—without artificial popularity tricks.
+                Strategically pace open slots on your public booking page to cluster appointments, eliminate dead midday gaps, and protect prep time, without artificial popularity tricks.
               </p>
             </div>
             <span className="text-[10px] uppercase font-bold text-[#07130E] gold-gradient-bg px-2.5 py-1 rounded-md shadow-sm">
@@ -103,7 +103,7 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="font-bold text-xs text-white">Clustered Blocks (Release 50% - Recommended)</span>
+                <span className="font-bold text-xs text-white">Clustered Blocks (Release 50%, Recommended)</span>
                 {profile.lookBusyMode === 'moderate' && <Check className="w-4 h-4 text-[#C9A86A]" />}
               </div>
               <p className="text-[11px] text-[#D5DFDA]/70">
@@ -120,11 +120,11 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="font-bold text-xs text-white">Curated VIP (2–3 Windows Only)</span>
+                <span className="font-bold text-xs text-white">Curated VIP (2 to 3 Windows Only)</span>
                 {profile.lookBusyMode === 'aggressive' && <Check className="w-4 h-4 text-[#C9A86A]" />}
               </div>
               <p className="text-[11px] text-[#D5DFDA]/70">
-                Releases 2–3 dedicated session windows per day—ideal for long-form tattoo, PMU, or bespoke work.
+                Releases 2 to 3 dedicated session windows per day. Ideal for long-form tattoo, PMU, or bespoke work.
               </p>
             </div>
           </div>
