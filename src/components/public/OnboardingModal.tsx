@@ -198,6 +198,8 @@ export const OnboardingModal: React.FC<Props> = ({
                   <option>Lashes & Brows</option>
                   <option>Nails & Spa</option>
                   <option>Massage Therapy</option>
+                  <option>Tattoo Artist</option>
+                  <option>Permanent Makeup Artist</option>
                 </select>
               </div>
 

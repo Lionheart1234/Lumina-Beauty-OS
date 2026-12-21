@@ -18,7 +18,10 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
     'Hair Salon & Color',
     'Barbershop & Grooming',
     'Lashes & Brows',
-    'Massage Therapy'
+    'Nails & Spa',
+    'Massage Therapy',
+    'Tattoo Artist',
+    'Permanent Makeup Artist'
   ];
 
   const filtered = businesses.filter((b) => {
