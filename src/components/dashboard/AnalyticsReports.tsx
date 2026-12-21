@@ -22,13 +22,13 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
     <div className="space-y-6">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#0D221A] p-4 rounded-3xl border border-white/10 shadow-xl">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#151519] p-4 rounded-3xl border border-white/10 shadow-xl">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <BarChart3 className="w-5 h-5 text-[#C9A86A]" />
             <span>Revenue, Tipping & Business Analytics</span>
           </h3>
-          <p className="text-xs text-[#D5DFDA]">
+          <p className="text-xs text-[#D8D1C5]">
             Track gross ticket sales, tip distribution, client retention, and subscription savings.
           </p>
         </div>
@@ -42,8 +42,8 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-[#0D221A] border border-white/10 shadow-xl space-y-2">
-          <div className="flex items-center justify-between text-[#D5DFDA]/70 text-xs">
+        <div className="p-5 rounded-3xl bg-[#151519] border border-white/10 shadow-xl space-y-2">
+          <div className="flex items-center justify-between text-[#D8D1C5]/70 text-xs">
             <span>Gross Sales</span>
             <DollarSign className="w-4 h-4 text-[#C9A86A]" />
           </div>
@@ -51,17 +51,17 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
           <p className="text-[11px] text-emerald-400 font-medium">↑ +14% vs last month</p>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#0D221A] border border-white/10 shadow-xl space-y-2">
-          <div className="flex items-center justify-between text-[#D5DFDA]/70 text-xs">
+        <div className="p-5 rounded-3xl bg-[#151519] border border-white/10 shadow-xl space-y-2">
+          <div className="flex items-center justify-between text-[#D8D1C5]/70 text-xs">
             <span>Collected Tips</span>
             <Award className="w-4 h-4 text-[#C9A86A]" />
           </div>
           <p className="text-2xl font-bold text-[#C9A86A] font-mono">${(totalTips + 720).toLocaleString()}</p>
-          <p className="text-[11px] text-[#D5DFDA]/70">Avg tip rate: <strong className="text-white">{avgTipPct}%</strong></p>
+          <p className="text-[11px] text-[#D8D1C5]/70">Avg tip rate: <strong className="text-white">{avgTipPct}%</strong></p>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#0D221A] border border-white/10 shadow-xl space-y-2">
-          <div className="flex items-center justify-between text-[#D5DFDA]/70 text-xs">
+        <div className="p-5 rounded-3xl bg-[#151519] border border-white/10 shadow-xl space-y-2">
+          <div className="flex items-center justify-between text-[#D8D1C5]/70 text-xs">
             <span>Client Rebooking Rate</span>
             <Users className="w-4 h-4 text-[#C9A86A]" />
           </div>
@@ -69,18 +69,18 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
           <p className="text-[11px] text-emerald-400 font-medium">Top 5% of industry benchmark</p>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#0D221A] border border-emerald-700/50 bg-emerald-950/20 shadow-xl space-y-2">
+        <div className="p-5 rounded-3xl bg-[#151519] border border-emerald-700/50 bg-emerald-950/20 shadow-xl space-y-2">
           <div className="flex items-center justify-between text-emerald-400 text-xs">
             <span>Commission Fees Saved</span>
             <TrendingUp className="w-4 h-4 text-emerald-400" />
           </div>
           <p className="text-2xl font-bold text-emerald-300 font-mono">+${feeSaved + 450}</p>
-          <p className="text-[11px] text-[#D5DFDA]/70">Zero % commission penalty fees</p>
+          <p className="text-[11px] text-[#D8D1C5]/70">Zero % commission penalty fees</p>
         </div>
       </div>
 
       {/* Recent Transactions List */}
-      <div className="bg-[#0D221A] rounded-3xl border border-white/10 p-6 shadow-xl space-y-4">
+      <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 shadow-xl space-y-4">
         <h4 className="text-sm font-bold text-white flex items-center gap-2">
           <Calendar className="w-4 h-4 text-[#C9A86A]" />
           <span>Completed Transaction Ledger</span>
@@ -90,14 +90,14 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
           {transactions.map((tx) => (
             <div
               key={tx.id}
-              className="p-3.5 bg-[#07130E] rounded-2xl border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
+              className="p-3.5 bg-[#0A0A0B] rounded-2xl border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
             >
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-white text-sm">{tx.clientName}</span>
-                  <span className="text-[10px] font-mono text-[#D5DFDA]/60">#{tx.receiptNumber}</span>
+                  <span className="text-[10px] font-mono text-[#D8D1C5]/60">#{tx.receiptNumber}</span>
                 </div>
-                <p className="text-[#D5DFDA]/80 mt-0.5">
+                <p className="text-[#D8D1C5]/80 mt-0.5">
                   {tx.items.map((i) => i.name).join(', ')} • {tx.paymentMethod.replace('_', ' ')}
                 </p>
               </div>

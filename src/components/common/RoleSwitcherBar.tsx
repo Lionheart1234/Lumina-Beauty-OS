@@ -33,7 +33,7 @@ export const RoleSwitcherBar: React.FC<Props> = ({
   onToggleMode,
 }) => {
   return (
-    <div className="sticky top-0 z-50 bg-[#07130E]/95 backdrop-blur-md border-b border-[#C9A86A]/30 text-xs text-[#D5DFDA] px-3 py-2">
+    <div className="sticky top-0 z-50 bg-[#0A0A0B]/95 backdrop-blur-md border-b border-[#C9A86A]/30 text-xs text-[#D8D1C5] px-3 py-2">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         {/* Left: View Navigation Buttons */}
         <div className="flex items-center gap-1.5 flex-wrap">
@@ -42,8 +42,8 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             onClick={() => onSelectRole('public_marketing')}
             className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
               activeRole === 'public_marketing'
-                ? 'gold-gradient-bg text-[#07130E] font-bold shadow-md'
-                : 'bg-[#0D221A] hover:bg-[#091712] text-[#D5DFDA] border border-white/10'
+                ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
+                : 'bg-[#151519] hover:bg-[#111114] text-[#D8D1C5] border border-white/10'
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -57,8 +57,8 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             }}
             className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 relative cursor-pointer ${
               activeRole === 'solo_dashboard'
-                ? 'gold-gradient-bg text-[#07130E] font-bold shadow-md'
-                : 'bg-[#0D221A] hover:bg-[#091712] text-[#D5DFDA] border border-white/10'
+                ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
+                : 'bg-[#151519] hover:bg-[#111114] text-[#D8D1C5] border border-white/10'
             }`}
           >
             <User className="w-3.5 h-3.5" />
@@ -77,8 +77,8 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             }}
             className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
               activeRole === 'salon_dashboard'
-                ? 'gold-gradient-bg text-[#07130E] font-bold shadow-md'
-                : 'bg-[#0D221A] hover:bg-[#091712] text-[#D5DFDA] border border-white/10'
+                ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
+                : 'bg-[#151519] hover:bg-[#111114] text-[#D8D1C5] border border-white/10'
             }`}
           >
             <Users className="w-3.5 h-3.5" />
@@ -89,8 +89,8 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             onClick={() => onSelectRole('client_booking')}
             className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
               activeRole === 'client_booking'
-                ? 'gold-gradient-bg text-[#07130E] font-bold shadow-md'
-                : 'bg-[#0D221A] hover:bg-[#091712] text-[#D5DFDA] border border-white/10'
+                ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
+                : 'bg-[#151519] hover:bg-[#111114] text-[#D8D1C5] border border-white/10'
             }`}
           >
             <Smartphone className="w-3.5 h-3.5" />
@@ -101,8 +101,8 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             onClick={() => onSelectRole('marketplace')}
             className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
               activeRole === 'marketplace'
-                ? 'gold-gradient-bg text-[#07130E] font-bold shadow-md'
-                : 'bg-[#0D221A] hover:bg-[#091712] text-[#D5DFDA] border border-white/10'
+                ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
+                : 'bg-[#151519] hover:bg-[#111114] text-[#D8D1C5] border border-white/10'
             }`}
           >
             <Compass className="w-3.5 h-3.5" />
@@ -114,11 +114,11 @@ export const RoleSwitcherBar: React.FC<Props> = ({
         <div className="flex items-center gap-2">
           {activeRole === 'client_booking' && (
             <div className="flex items-center gap-1">
-              <span className="text-[#D5DFDA]/70 text-[11px]">Pro Microsite:</span>
+              <span className="text-[#D8D1C5]/70 text-[11px]">Pro Microsite:</span>
               <select
                 value={currentHandle}
                 onChange={(e) => onSelectHandle(e.target.value)}
-                className="bg-[#07130E] border border-white/10 rounded px-2 py-0.5 text-white text-xs focus:outline-none focus:border-white/30"
+                className="bg-[#0A0A0B] border border-white/10 rounded px-2 py-0.5 text-white text-xs focus:outline-none focus:border-white/30"
               >
                 {handles.map((h) => (
                   <option key={h.handle} value={h.handle}>
@@ -139,14 +139,14 @@ export const RoleSwitcherBar: React.FC<Props> = ({
               <button
                 onClick={() => onToggleMode('demo')}
                 title="Switch back to Demo mode"
-                className="text-[11px] text-[#D5DFDA]/80 hover:text-white px-2 py-0.5 rounded border border-white/10 hover:border-white/30 transition-colors cursor-pointer"
+                className="text-[11px] text-[#D8D1C5]/80 hover:text-white px-2 py-0.5 rounded border border-white/10 hover:border-white/30 transition-colors cursor-pointer"
               >
                 Demo
               </button>
               <button
                 onClick={onSignOut}
                 title="Sign out"
-                className="text-[11px] text-[#D5DFDA]/80 hover:text-white px-2 py-0.5 rounded border border-white/10 hover:border-white/30 transition-colors cursor-pointer inline-flex items-center gap-1"
+                className="text-[11px] text-[#D8D1C5]/80 hover:text-white px-2 py-0.5 rounded border border-white/10 hover:border-white/30 transition-colors cursor-pointer inline-flex items-center gap-1"
               >
                 <LogOut className="w-3 h-3" />
                 <span className="hidden sm:inline">Sign Out</span>
@@ -174,7 +174,7 @@ export const RoleSwitcherBar: React.FC<Props> = ({
               <button
                 onClick={onResetData}
                 title="Reset demo data to initial defaults"
-                className="text-[11px] text-[#D5DFDA]/80 hover:text-white px-2 py-0.5 rounded border border-white/10 hover:border-white/30 transition-colors cursor-pointer"
+                className="text-[11px] text-[#D8D1C5]/80 hover:text-white px-2 py-0.5 rounded border border-white/10 hover:border-white/30 transition-colors cursor-pointer"
               >
                 Reset Demo
               </button>

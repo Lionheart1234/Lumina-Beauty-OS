@@ -293,7 +293,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
   return (
     <div className="space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#0D221A] p-5 rounded-2xl border border-white/10 shadow-lg">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#151519] p-5 rounded-2xl border border-white/10 shadow-lg">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <Users className="w-5 h-5 text-[#C9A86A]" />
@@ -306,7 +306,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
 
         <button
           onClick={() => setShowNewClientModal(true)}
-          className="px-4 py-2 rounded-xl gold-gradient-bg text-[#07130E] font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer hover:brightness-105"
+          className="px-4 py-2 rounded-xl gold-gradient-bg text-[#0A0A0B] font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer hover:brightness-105"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Client</span>
@@ -323,7 +323,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
               placeholder="Search by name, phone, or email..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[#091712] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/30"
+              className="w-full bg-[#111114] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/30"
             />
           </div>
 
@@ -341,8 +341,8 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   onClick={() => handleSelectClient(client)}
                   className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                     isSelected
-                      ? 'bg-[#143327] border-[#C9A86A]/60 text-white shadow-sm'
-                      : 'bg-[#0D221A] border-white/5 hover:border-white/15'
+                      ? 'bg-[#1E1D21] border-[#C9A86A]/60 text-white shadow-sm'
+                      : 'bg-[#151519] border-white/5 hover:border-white/15'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -380,7 +380,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
         {/* Right Column: Client Detail Dossier */}
         <div className="lg:col-span-8">
           {selectedClient ? (
-            <div className="bg-[#0D221A] rounded-2xl border border-white/10 p-6 md:p-7 space-y-6 shadow-xl">
+            <div className="bg-[#151519] rounded-2xl border border-white/10 p-6 md:p-7 space-y-6 shadow-xl">
               {/* Header Profile */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
                 <div className="flex items-center gap-4">
@@ -416,7 +416,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   </div>
                 </div>
 
-                <div className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-1 bg-[#091712] p-3 rounded-xl border border-white/5">
+                <div className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-1 bg-[#111114] p-3 rounded-xl border border-white/5">
                   <span className="text-[10px] uppercase font-semibold text-white/40">
                     Lifetime Value
                   </span>
@@ -436,8 +436,8 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                     onClick={() => setDossierTab('overview')}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                       dossierTab === 'overview'
-                        ? 'gold-gradient-bg text-[#07130E] shadow-md'
-                        : 'bg-[#091712] text-white/75 border border-white/10 hover:text-white'
+                        ? 'gold-gradient-bg text-[#0A0A0B] shadow-md'
+                        : 'bg-[#111114] text-white/75 border border-white/10 hover:text-white'
                     }`}
                   >
                     <Edit3 className="w-3.5 h-3.5" />
@@ -447,8 +447,8 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                     onClick={() => setDossierTab('treatments')}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                       dossierTab === 'treatments'
-                        ? 'gold-gradient-bg text-[#07130E] shadow-md'
-                        : 'bg-[#091712] text-white/75 border border-white/10 hover:text-white'
+                        ? 'gold-gradient-bg text-[#0A0A0B] shadow-md'
+                        : 'bg-[#111114] text-white/75 border border-white/10 hover:text-white'
                     }`}
                   >
                     <ClipboardList className="w-3.5 h-3.5" />
@@ -458,8 +458,8 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                     onClick={() => setDossierTab('photos')}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                       dossierTab === 'photos'
-                        ? 'gold-gradient-bg text-[#07130E] shadow-md'
-                        : 'bg-[#091712] text-white/75 border border-white/10 hover:text-white'
+                        ? 'gold-gradient-bg text-[#0A0A0B] shadow-md'
+                        : 'bg-[#111114] text-white/75 border border-white/10 hover:text-white'
                     }`}
                   >
                     <Camera className="w-3.5 h-3.5" />
@@ -479,7 +479,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
               {/* TAB 1: OVERVIEW & FORMULAS */}
               {dossierTab === 'overview' && (
                 <div className="space-y-5">
-                  <div className="bg-[#091712] rounded-xl p-5 border border-white/5 space-y-3">
+                  <div className="bg-[#111114] rounded-xl p-5 border border-white/5 space-y-3">
                     <div className="flex items-center justify-between">
                       <h4 className="text-xs font-semibold text-white/90 uppercase tracking-wider flex items-center gap-1.5">
                         <Edit3 className="w-3.5 h-3.5 text-white/60" />
@@ -516,24 +516,24 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                         rows={4}
                         value={formulaText}
                         onChange={(e) => setFormulaText(e.target.value)}
-                        className="w-full bg-[#11281F] border border-white/20 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-white/40 font-mono"
+                        className="w-full bg-[#1B1B20] border border-white/20 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-white/40 font-mono"
                       />
                     ) : (
-                      <p className="text-xs text-[#D5DFDA] leading-relaxed font-mono bg-[#11281F] p-3 rounded-xl border border-white/5">
+                      <p className="text-xs text-[#D8D1C5] leading-relaxed font-mono bg-[#1B1B20] p-3 rounded-xl border border-white/5">
                         {selectedClient.formulaNotes}
                       </p>
                     )}
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="bg-[#091712] p-4 rounded-xl border border-white/5 space-y-1">
+                    <div className="bg-[#111114] p-4 rounded-xl border border-white/5 space-y-1">
                       <p className="text-white/50 font-medium">Recorded Allergies:</p>
                       <p className="text-rose-300 font-medium">
                         {selectedClient.allergies || 'None reported'}
                       </p>
                     </div>
 
-                    <div className="bg-[#091712] p-4 rounded-xl border border-white/5 space-y-1">
+                    <div className="bg-[#111114] p-4 rounded-xl border border-white/5 space-y-1">
                       <p className="text-white/50 font-medium">Intake & Liability Waiver:</p>
                       <p className="text-emerald-400 font-medium flex items-center gap-1.5">
                         <FileCheck2 className="w-4 h-4 text-emerald-400" /> Signed & Verified
@@ -541,7 +541,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                     </div>
                   </div>
 
-                  <div className="p-3 bg-[#091712] rounded-xl border border-white/5 flex items-center justify-between text-xs text-white/60">
+                  <div className="p-3 bg-[#111114] rounded-xl border border-white/5 flex items-center justify-between text-xs text-white/60">
                     <span className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-white/40" />
                       Last Visit:{' '}
@@ -558,7 +558,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
               {dossierTab === 'treatments' && (
                 <div className="space-y-4">
                   {treatmentRecords.length === 0 ? (
-                    <div className="p-10 rounded-2xl bg-[#091712] border border-dashed border-white/15 text-center space-y-3">
+                    <div className="p-10 rounded-2xl bg-[#111114] border border-dashed border-white/15 text-center space-y-3">
                       <ClipboardList className="w-8 h-8 text-[#C9A86A]/70 mx-auto" />
                       <h4 className="text-sm font-bold text-white">
                         No treatment sessions documented yet
@@ -568,7 +568,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                       </p>
                       <button
                         onClick={() => setShowNewTreatmentModal(true)}
-                        className="px-4 py-2 rounded-xl gold-gradient-bg text-[#07130E] font-bold text-xs cursor-pointer"
+                        className="px-4 py-2 rounded-xl gold-gradient-bg text-[#0A0A0B] font-bold text-xs cursor-pointer"
                       >
                         + Log First Treatment Session
                       </button>
@@ -577,7 +577,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                     treatmentRecords.map((rec) => (
                       <div
                         key={rec.id}
-                        className="p-5 rounded-2xl bg-[#091712] border border-white/10 space-y-4"
+                        className="p-5 rounded-2xl bg-[#111114] border border-white/10 space-y-4"
                       >
                         <div className="flex items-start justify-between gap-3 pb-3 border-b border-white/10">
                           <div>
@@ -603,7 +603,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                          <div className="p-3 rounded-xl bg-[#0D221A] border border-white/5 space-y-1">
+                          <div className="p-3 rounded-xl bg-[#151519] border border-white/5 space-y-1">
                             <span className="text-[10px] uppercase tracking-wider font-bold text-[#C9A86A]">
                               Products / Pigments / Needles / Lot #
                             </span>
@@ -612,20 +612,20 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                             </p>
                           </div>
 
-                          <div className="p-3 rounded-xl bg-[#0D221A] border border-white/5 space-y-1">
+                          <div className="p-3 rounded-xl bg-[#151519] border border-white/5 space-y-1">
                             <span className="text-[10px] uppercase tracking-wider font-bold text-[#C9A86A]">
                               Technical & Clinical Notes
                             </span>
-                            <p className="text-[#D5DFDA] leading-relaxed">{rec.technicalNotes}</p>
+                            <p className="text-[#D8D1C5] leading-relaxed">{rec.technicalNotes}</p>
                           </div>
                         </div>
 
                         {rec.aftercareNotes && (
-                          <div className="p-3 rounded-xl bg-[#0D221A] border border-white/5 text-xs">
+                          <div className="p-3 rounded-xl bg-[#151519] border border-white/5 text-xs">
                             <span className="text-[10px] uppercase tracking-wider font-bold text-emerald-400 block mb-1">
                               Aftercare Instructions Given
                             </span>
-                            <p className="text-[#D5DFDA]">{rec.aftercareNotes}</p>
+                            <p className="text-[#D8D1C5]">{rec.aftercareNotes}</p>
                           </div>
                         )}
 
@@ -636,7 +636,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                               <ImageIcon className="w-3.5 h-3.5 text-[#C9A86A]" />
                               Session Photos ({rec.photos.length})
                             </span>
-                            <label className="px-2.5 py-1 rounded-lg bg-[#0D221A] hover:bg-[#143327] border border-white/15 text-[11px] text-[#C9A86A] font-semibold cursor-pointer inline-flex items-center gap-1">
+                            <label className="px-2.5 py-1 rounded-lg bg-[#151519] hover:bg-[#1E1D21] border border-white/15 text-[11px] text-[#C9A86A] font-semibold cursor-pointer inline-flex items-center gap-1">
                               <Upload className="w-3 h-3" />
                               <span>+ Add Healed / Follow-Up Photo</span>
                               <input
@@ -702,7 +702,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                 <div className="space-y-5">
                   {/* Side-by-side Before vs After Comparison */}
                   {latestBefore && latestAfter && (
-                    <div className="p-4 rounded-2xl bg-[#091712] border border-[#C9A86A]/30 space-y-3">
+                    <div className="p-4 rounded-2xl bg-[#111114] border border-[#C9A86A]/30 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-[#C9A86A] flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5" />
@@ -745,8 +745,8 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                         onClick={() => setPhotoFilter(f)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize cursor-pointer transition-all ${
                           photoFilter === f
-                            ? 'bg-[#C9A86A] text-[#07130E] font-bold'
-                            : 'bg-[#091712] text-white/70 border border-white/10 hover:text-white'
+                            ? 'bg-[#C9A86A] text-[#0A0A0B] font-bold'
+                            : 'bg-[#111114] text-white/70 border border-white/10 hover:text-white'
                         }`}
                       >
                         {f === 'all' ? `All Photos (${allClientPhotos.length})` : f}
@@ -755,7 +755,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   </div>
 
                   {filteredPhotos.length === 0 ? (
-                    <div className="p-10 rounded-2xl bg-[#091712] border border-dashed border-white/15 text-center space-y-2">
+                    <div className="p-10 rounded-2xl bg-[#111114] border border-dashed border-white/15 text-center space-y-2">
                       <Camera className="w-8 h-8 text-[#C9A86A]/70 mx-auto" />
                       <p className="text-xs text-white/60">
                         No photos stored yet. Click <strong>Log Treatment & Photos</strong> above to upload before, after, healed, or reference photos.
@@ -783,7 +783,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                             >
                               {badge.label}
                             </span>
-                            <div className="p-2 bg-[#091712] text-[10px] text-white/75 truncate">
+                            <div className="p-2 bg-[#111114] text-[10px] text-white/75 truncate">
                               <p className="font-semibold text-white truncate">{photo.serviceName}</p>
                               <p className="font-mono text-white/50">{photo.date}</p>
                             </div>
@@ -796,7 +796,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
               )}
             </div>
           ) : (
-            <div className="bg-[#0D221A] rounded-2xl border border-white/10 p-12 text-center text-white/50">
+            <div className="bg-[#151519] rounded-2xl border border-white/10 p-12 text-center text-white/50">
               Select a client to view their dossier, treatment records, and photos.
             </div>
           )}
@@ -806,7 +806,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
       {/* Log Treatment Session & Photo Upload Modal */}
       {showNewTreatmentModal && selectedClient && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-          <div className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0D221A] border border-white/20 p-6 shadow-2xl text-white space-y-4">
+          <div className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#151519] border border-white/20 p-6 shadow-2xl text-white space-y-4">
             <button
               onClick={() => setShowNewTreatmentModal(false)}
               className="absolute top-5 right-5 text-white/60 hover:text-white p-1 cursor-pointer"
@@ -832,7 +832,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                     required
                     value={txDate}
                     onChange={(e) => setTxDate(e.target.value)}
-                    className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                    className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                   />
                 </div>
                 <div>
@@ -843,7 +843,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                     placeholder="e.g. Fine Line Tattoo, Powder Brows, BioRePeel"
                     value={txService}
                     onChange={(e) => setTxService(e.target.value)}
-                    className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                    className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                   />
                 </div>
               </div>
@@ -857,7 +857,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   placeholder="e.g. Dynamic Black Lot #4821, 3RL & 7RM cartridges, 7.5V • OR • Permablend Espresso 2:1, 1RL 0.30mm"
                   value={txProducts}
                   onChange={(e) => setTxProducts(e.target.value)}
-                  className="w-full bg-[#07130E] border border-white/10 rounded-xl p-3 text-white font-mono focus:outline-none focus:border-[#C9A86A]"
+                  className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl p-3 text-white font-mono focus:outline-none focus:border-[#C9A86A]"
                 />
               </div>
 
@@ -870,7 +870,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   placeholder="Skin tolerance, placement, depth/passes, redness response, client comfort..."
                   value={txNotes}
                   onChange={(e) => setTxNotes(e.target.value)}
-                  className="w-full bg-[#07130E] border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#C9A86A]"
+                  className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#C9A86A]"
                 />
               </div>
 
@@ -884,7 +884,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                     placeholder="e.g. SecondSkin 4 days, fragrance-free balm"
                     value={txAftercare}
                     onChange={(e) => setTxAftercare(e.target.value)}
-                    className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                    className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                   />
                 </div>
                 <div>
@@ -895,13 +895,13 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                     type="date"
                     value={txFollowUp}
                     onChange={(e) => setTxFollowUp(e.target.value)}
-                    className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                    className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                   />
                 </div>
               </div>
 
               {/* Photo Uploader */}
-              <div className="p-4 rounded-2xl bg-[#07130E] border border-white/10 space-y-3">
+              <div className="p-4 rounded-2xl bg-[#0A0A0B] border border-white/10 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-white flex items-center gap-1.5">
                     <Camera className="w-4 h-4 text-[#C9A86A]" />
@@ -925,7 +925,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   </div>
                 </div>
 
-                <label className="flex items-center justify-center gap-2 py-4 rounded-xl border border-dashed border-white/20 hover:border-[#C9A86A] bg-[#091712] text-white/80 hover:text-white cursor-pointer transition-colors">
+                <label className="flex items-center justify-center gap-2 py-4 rounded-xl border border-dashed border-white/20 hover:border-[#C9A86A] bg-[#111114] text-white/80 hover:text-white cursor-pointer transition-colors">
                   <Upload className="w-4 h-4 text-[#C9A86A]" />
                   <span>
                     {uploadingPhoto
@@ -969,14 +969,14 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                 <button
                   type="button"
                   onClick={() => setShowNewTreatmentModal(false)}
-                  className="px-4 py-2.5 rounded-xl bg-[#091712] text-white/80 font-semibold cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#111114] text-white/80 font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={uploadingPhoto}
-                  className="px-6 py-2.5 rounded-xl gold-gradient-bg text-[#07130E] font-extrabold cursor-pointer hover:brightness-105 disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl gold-gradient-bg text-[#0A0A0B] font-extrabold cursor-pointer hover:brightness-105 disabled:opacity-50"
                 >
                   Save Treatment Record
                 </button>
@@ -994,7 +994,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-3xl w-full rounded-2xl overflow-hidden bg-[#0D221A] border border-white/20 shadow-2xl"
+            className="relative max-w-3xl w-full rounded-2xl overflow-hidden bg-[#151519] border border-white/20 shadow-2xl"
           >
             <button
               onClick={() => setLightboxPhoto(null)}
@@ -1023,7 +1023,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
       {/* New Client Modal */}
       {showNewClientModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-md rounded-2xl bg-[#0D221A] border border-white/15 p-6 shadow-2xl text-white space-y-4">
+          <div className="relative w-full max-w-md rounded-2xl bg-[#151519] border border-white/15 p-6 shadow-2xl text-white space-y-4">
             <button
               onClick={() => setShowNewClientModal(false)}
               className="absolute top-4 right-4 text-white/50 hover:text-white p-1 cursor-pointer"
@@ -1045,7 +1045,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   placeholder="e.g. Vanessa Cole"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full bg-[#091712] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
+                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
                 />
               </div>
 
@@ -1056,7 +1056,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   placeholder="(555) 000-0000"
                   value={newPhone}
                   onChange={(e) => setNewPhone(e.target.value)}
-                  className="w-full bg-[#091712] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
+                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
                 />
               </div>
 
@@ -1067,7 +1067,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   placeholder="vanessa@example.com"
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
-                  className="w-full bg-[#091712] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
+                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
                 />
               </div>
 
@@ -1076,7 +1076,7 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                 <select
                   value={newTag}
                   onChange={(e) => setNewTag(e.target.value)}
-                  className="w-full bg-[#091712] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
+                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
                 >
                   <option value="VIP Client">VIP Client</option>
                   <option value="Regular">Regular</option>
@@ -1095,14 +1095,14 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
                   placeholder="Add technical formulas, pigment mixes, needle configs, or allergy notes..."
                   value={newFormula}
                   onChange={(e) => setNewFormula(e.target.value)}
-                  className="w-full bg-[#091712] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30 font-mono"
+                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30 font-mono"
                 />
               </div>
 
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl gold-gradient-bg text-[#07130E] font-bold text-xs transition-colors cursor-pointer"
+                  className="w-full py-3 rounded-xl gold-gradient-bg text-[#0A0A0B] font-bold text-xs transition-colors cursor-pointer"
                 >
                   Create Client Record
                 </button>

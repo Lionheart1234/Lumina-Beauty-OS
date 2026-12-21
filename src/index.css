@@ -3,69 +3,84 @@
 @layer base {
   :root {
     --font-heading: 'Outfit', sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --bg-obsidian: #0A0A0B;
+    --bg-card: #151519;
+    --ivory-primary: #F5F1E8;
+    --ivory-muted: #D8D1C5;
+    --gold-champagne: #C9A86A;
   }
-  
+
   body {
     font-family: var(--font-sans);
-    background-color: #07130E;
-    color: #FFFFFF;
+    background-color: #0A0A0B;
+    color: #F5F1E8;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+    letter-spacing: -0.02em;
   }
 }
 
-/* Custom scrollbars */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Custom scrollbars — Obsidian & Brushed Gold */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #07130E;
+  background: #0A0A0B;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1B362A;
+  background: #272522;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #C9A86A;
 }
 
-/* Glassmorphism effects with Velvet Forest Green & Satin Metallic Champagne Gold */
+/* Editorial Glassmorphism — Obsidian Black, Warm Ivory & Brushed Champagne Gold */
 .glass-panel {
-  background: rgba(15, 36, 28, 0.90);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(201, 168, 106, 0.28);
+  background: rgba(21, 21, 25, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 241, 232, 0.12);
 }
 
 .glass-panel-subtle {
-  background: rgba(11, 30, 22, 0.80);
+  background: rgba(14, 14, 17, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(201, 168, 106, 0.18);
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #FFF0D4 0%, #E0C184 35%, #C9A86A 65%, #9E7C38 100%);
+  background: linear-gradient(135deg, #FBF6EA 0%, #E7D0A1 40%, #C9A86A 75%, #A68443 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-gradient-bg {
-  background: linear-gradient(135deg, #F4E4C4 0%, #D4B26F 35%, #C9A86A 65%, #9E7C38 100%);
+  background: linear-gradient(135deg, #F5E8CC 0%, #D9BC84 42%, #C9A86A 78%, #A88746 100%);
+}
+
+.ivory-surface {
+  background-color: #F5F1E8;
+  color: #0A0A0B;
 }
 
 .gold-border-glow {
-  border: 1px solid rgba(201, 168, 106, 0.4);
-  box-shadow: 0 0 20px -3px rgba(201, 168, 106, 0.2);
+  border: 1px solid rgba(201, 168, 106, 0.35);
+  box-shadow: 0 0 24px -4px rgba(201, 168, 106, 0.18);
 }
 
-.satin-forest-card {
-  background: radial-gradient(120% 120% at 50% 0%, #15382B 0%, #0D221A 100%);
-  border: 1px solid rgba(201, 168, 106, 0.25);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(201, 168, 106, 0.15);
+.satin-obsidian-card {
+  background: radial-gradient(120% 120% at 50% 0%, #1D1C20 0%, #121215 100%);
+  border: 1px solid rgba(245, 241, 232, 0.10);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(245, 241, 232, 0.08);
 }
-

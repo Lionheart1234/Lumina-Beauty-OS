@@ -469,7 +469,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07130E] text-slate-100 flex flex-col font-sans selection:bg-[#C9A86A]/30 selection:text-white">
+    <div className="min-h-screen bg-[#0A0A0B] text-slate-100 flex flex-col font-sans selection:bg-[#C9A86A]/30 selection:text-white">
       {/* 1. Top Navigation & Cloud Status Bar (hidden for direct guest booking links) */}
       {!isDirectGuestBooking && (
         <RoleSwitcherBar
@@ -530,9 +530,9 @@ export function App() {
           </main>
 
           {/* Footer */}
-          <footer className="border-t border-[#1B362A] bg-[#07130E] py-12 text-center text-xs text-[#D5DFDA]/60 space-y-3">
+          <footer className="border-t border-[#272522] bg-[#0A0A0B] py-12 text-center text-xs text-[#D8D1C5]/60 space-y-3">
             <div className="flex items-center justify-center gap-2 font-bold text-white text-sm">
-              <span className="w-6 h-6 rounded-lg gold-gradient-bg text-[#07130E] flex items-center justify-center text-xs font-black">
+              <span className="w-6 h-6 rounded-lg gold-gradient-bg text-[#0A0A0B] flex items-center justify-center text-xs font-black">
                 n.
               </span>
               <span className="tracking-tight text-base">nextkept<span className="text-[#C9A86A]">.</span></span>
@@ -551,14 +551,14 @@ export function App() {
       {/* 3a. Cloud Auth Gate if signed out while trying to open Cloud Dashboard */}
       {isCloudSignedOutDashboard && (
         <div className="flex-1 flex items-center justify-center p-6">
-          <div className="max-w-md w-full rounded-3xl bg-[#0D221A] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
+          <div className="max-w-md w-full rounded-3xl bg-[#151519] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
             <h2 className="text-2xl font-bold text-white">Sign In to Your Private Workspace</h2>
-            <p className="text-sm text-[#D5DFDA]/80">
+            <p className="text-sm text-[#D8D1C5]/80">
               Each business workspace is isolated and protected by account authentication and Row Level Security.
             </p>
             <button
               onClick={() => setShowAuthModal(true)}
-              className="w-full py-3 rounded-xl gold-gradient-bg text-[#07130E] font-extrabold text-sm cursor-pointer hover:brightness-105"
+              className="w-full py-3 rounded-xl gold-gradient-bg text-[#0A0A0B] font-extrabold text-sm cursor-pointer hover:brightness-105"
             >
               Sign In or Create Account
             </button>
@@ -569,15 +569,15 @@ export function App() {
       {/* 3b. First-time Cloud Account Prompt (no studios created yet) */}
       {isCloudEmpty && (
         <div className="flex-1 flex items-center justify-center p-6">
-          <div className="max-w-md w-full rounded-3xl bg-[#0D221A] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
+          <div className="max-w-md w-full rounded-3xl bg-[#151519] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
             <h2 className="text-2xl font-bold text-white">Welcome to Your Private Cloud Workspace</h2>
-            <p className="text-sm text-[#D5DFDA]/80">
+            <p className="text-sm text-[#D8D1C5]/80">
               You are signed in as <span className="text-[#C9A86A] font-mono">{user?.email}</span>.
               Create your isolated business workspace to manage services, clients, consent forms, and bookings.
             </p>
             <button
               onClick={() => setShowOnboarding(true)}
-              className="w-full py-3 rounded-xl gold-gradient-bg text-[#07130E] font-extrabold text-sm cursor-pointer hover:brightness-105"
+              className="w-full py-3 rounded-xl gold-gradient-bg text-[#0A0A0B] font-extrabold text-sm cursor-pointer hover:brightness-105"
             >
               Create My Business Workspace
             </button>

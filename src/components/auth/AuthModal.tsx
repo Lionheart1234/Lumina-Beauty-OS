@@ -61,10 +61,10 @@ export const AuthModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-      <div className="relative w-full max-w-md rounded-3xl bg-[#0D221A] border border-white/20 p-6 md:p-8 shadow-2xl text-white">
+      <div className="relative w-full max-w-md rounded-3xl bg-[#151519] border border-white/20 p-6 md:p-8 shadow-2xl text-white">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-[#D5DFDA]/70 hover:text-white p-1 rounded-lg hover:bg-[#091712] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 text-[#D8D1C5]/70 hover:text-white p-1 rounded-lg hover:bg-[#111114] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -77,7 +77,7 @@ export const AuthModal: React.FC<Props> = ({
           <h3 className="text-2xl font-bold text-white">
             {mode === 'signin' ? 'Pro Sign In' : 'Create Your Pro Account'}
           </h3>
-          <p className="text-xs text-[#D5DFDA]/80">
+          <p className="text-xs text-[#D8D1C5]/80">
             {mode === 'signin'
               ? 'Sign in to manage your live Supabase-backed studio.'
               : 'Your services, clients, and bookings will save securely to the cloud.'}
@@ -85,7 +85,7 @@ export const AuthModal: React.FC<Props> = ({
         </div>
 
         {/* Mode Toggle */}
-        <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#07130E] border border-white/10 mb-5 text-xs font-semibold">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0A0A0B] border border-white/10 mb-5 text-xs font-semibold">
           <button
             type="button"
             onClick={() => {
@@ -94,8 +94,8 @@ export const AuthModal: React.FC<Props> = ({
             }}
             className={`py-2 rounded-lg transition-colors cursor-pointer ${
               mode === 'signin'
-                ? 'gold-gradient-bg text-[#07130E] font-bold'
-                : 'text-[#D5DFDA] hover:text-white'
+                ? 'gold-gradient-bg text-[#0A0A0B] font-bold'
+                : 'text-[#D8D1C5] hover:text-white'
             }`}
           >
             Sign In
@@ -108,8 +108,8 @@ export const AuthModal: React.FC<Props> = ({
             }}
             className={`py-2 rounded-lg transition-colors cursor-pointer ${
               mode === 'signup'
-                ? 'gold-gradient-bg text-[#07130E] font-bold'
-                : 'text-[#D5DFDA] hover:text-white'
+                ? 'gold-gradient-bg text-[#0A0A0B] font-bold'
+                : 'text-[#D8D1C5] hover:text-white'
             }`}
           >
             Create Account
@@ -134,14 +134,14 @@ export const AuthModal: React.FC<Props> = ({
           <div>
             <label className="block text-xs font-medium text-white mb-1">Email Address</label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#D5DFDA]/50 absolute left-3.5 top-2.5" />
+              <Mail className="w-4 h-4 text-[#D8D1C5]/50 absolute left-3.5 top-2.5" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@studio.com"
-                className="w-full bg-[#07130E] border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-[#E5EBE7]/40 focus:outline-none focus:border-[#C9A86A]"
+                className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-[#F5F1E8]/40 focus:outline-none focus:border-[#C9A86A]"
               />
             </div>
           </div>
@@ -149,7 +149,7 @@ export const AuthModal: React.FC<Props> = ({
           <div>
             <label className="block text-xs font-medium text-white mb-1">Password</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#D5DFDA]/50 absolute left-3.5 top-2.5" />
+              <Lock className="w-4 h-4 text-[#D8D1C5]/50 absolute left-3.5 top-2.5" />
               <input
                 type="password"
                 required
@@ -157,7 +157,7 @@ export const AuthModal: React.FC<Props> = ({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full bg-[#07130E] border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-[#E5EBE7]/40 focus:outline-none focus:border-[#C9A86A]"
+                className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-[#F5F1E8]/40 focus:outline-none focus:border-[#C9A86A]"
               />
             </div>
           </div>
@@ -165,7 +165,7 @@ export const AuthModal: React.FC<Props> = ({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 px-4 rounded-xl gold-gradient-bg text-[#07130E] font-extrabold text-sm transition-all shadow-lg shadow-[#C9A86A]/20 flex items-center justify-center gap-2 cursor-pointer hover:brightness-105 disabled:opacity-50"
+            className="w-full py-3 px-4 rounded-xl gold-gradient-bg text-[#0A0A0B] font-extrabold text-sm transition-all shadow-lg shadow-[#C9A86A]/20 flex items-center justify-center gap-2 cursor-pointer hover:brightness-105 disabled:opacity-50"
           >
             <span>
               {submitting

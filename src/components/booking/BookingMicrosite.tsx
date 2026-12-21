@@ -390,16 +390,16 @@ END:VCALENDAR`;
   };
 
   return (
-    <div className="min-h-screen bg-[#07130E] text-[#FFFFFF] pb-24 font-sans selection:bg-[#C9A86A]/20">
+    <div className="min-h-screen bg-[#0A0A0B] text-[#FFFFFF] pb-24 font-sans selection:bg-[#C9A86A]/20">
       
       {/* Top Banner & Pro Cover Hero */}
-      <div className="relative h-60 md:h-72 w-full overflow-hidden bg-[#07130E]">
+      <div className="relative h-60 md:h-72 w-full overflow-hidden bg-[#0A0A0B]">
         <img
           src={business.coverImage}
           alt={business.name}
           className="w-full h-full object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07130E] via-[#07130E]/70 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-[#0A0A0B]/70 to-transparent"></div>
 
         {onBackToDirectory && (
           <button
@@ -416,7 +416,7 @@ END:VCALENDAR`;
       <div className="max-w-3xl mx-auto px-4 -mt-20 relative z-10 space-y-6">
         
         {/* Business Profile Header Card */}
-        <div className="bg-[#0D221A] rounded-2xl border border-white/10 p-6 md:p-7 shadow-xl flex flex-col md:flex-row items-center md:items-start gap-5 text-center md:text-left">
+        <div className="bg-[#151519] rounded-2xl border border-white/10 p-6 md:p-7 shadow-xl flex flex-col md:flex-row items-center md:items-start gap-5 text-center md:text-left">
           
           <img
             src={business.avatar}
@@ -437,11 +437,11 @@ END:VCALENDAR`;
               </div>
             </div>
 
-            <p className="text-[11px] font-semibold text-[#A3B8AD] uppercase tracking-widest">
+            <p className="text-[11px] font-semibold text-[#B8AFA0] uppercase tracking-widest">
               {business.category}
             </p>
 
-            <p className="text-xs sm:text-sm text-[#D5DFDA] leading-relaxed max-w-xl">
+            <p className="text-xs sm:text-sm text-[#D8D1C5] leading-relaxed max-w-xl">
               {business.bio}
             </p>
 
@@ -476,14 +476,14 @@ END:VCALENDAR`;
                   isActive
                     ? 'bg-[#153428] border-white/20 text-white font-semibold'
                     : isDone
-                    ? 'bg-transparent border-transparent text-[#A3B8AD]'
+                    ? 'bg-transparent border-transparent text-[#B8AFA0]'
                     : 'bg-transparent border-transparent text-white/30'
                 }`}
               >
                 <div className="flex items-center justify-center gap-1.5">
                   <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
                     isActive
-                      ? 'bg-white text-[#07130E]'
+                      ? 'bg-white text-[#0A0A0B]'
                       : isDone
                       ? 'bg-emerald-500/20 text-emerald-400'
                       : 'bg-white/10 text-white/40'
@@ -499,7 +499,7 @@ END:VCALENDAR`;
 
         {/* STEP 1: SERVICE MENU */}
         {step === 1 && (
-          <div className="bg-[#0D221A] rounded-2xl border border-white/10 p-6 md:p-8 space-y-5 shadow-xl">
+          <div className="bg-[#151519] rounded-2xl border border-white/10 p-6 md:p-8 space-y-5 shadow-xl">
             <div className="flex justify-between items-center pb-4 border-b border-white/10">
               <div>
                 <h3 className="text-lg font-bold text-white">Select a Treatment</h3>
@@ -517,8 +517,8 @@ END:VCALENDAR`;
                     onClick={() => setSelectedService(srv)}
                     className={`p-4 sm:p-5 rounded-xl border transition-all cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
                       isSelected
-                        ? 'bg-[#143327] border-white/30 shadow-md ring-1 ring-white/20'
-                        : 'bg-[#091712] border-white/5 hover:border-white/15'
+                        ? 'bg-[#1E1D21] border-white/30 shadow-md ring-1 ring-white/20'
+                        : 'bg-[#111114] border-white/5 hover:border-white/15'
                     }`}
                   >
                     <div className="space-y-1.5 flex-1">
@@ -531,7 +531,7 @@ END:VCALENDAR`;
                         )}
                       </div>
                       
-                      <p className="text-xs text-[#C5D2CB] leading-relaxed max-w-xl">{srv.description}</p>
+                      <p className="text-xs text-[#D8D1C5] leading-relaxed max-w-xl">{srv.description}</p>
                       
                       <div className="flex items-center gap-2 text-xs text-white/50 pt-1 font-mono">
                         <Clock className="w-3.5 h-3.5 text-white/40" />
@@ -556,7 +556,7 @@ END:VCALENDAR`;
                         }}
                         className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-[#C9A86A] hover:bg-[#D4B26F] text-[#07130E] shadow-sm font-bold'
+                            ? 'bg-[#C9A86A] hover:bg-[#D4B26F] text-[#0A0A0B] shadow-sm font-bold'
                             : 'bg-white/10 hover:bg-white/15 text-white border border-white/10'
                         }`}
                       >
@@ -572,7 +572,7 @@ END:VCALENDAR`;
 
         {/* STEP 2: PROVIDER & TIME SLOT */}
         {step === 2 && (
-          <div className="bg-[#0D221A] rounded-2xl border border-white/10 p-6 md:p-8 space-y-6 shadow-xl">
+          <div className="bg-[#151519] rounded-2xl border border-white/10 p-6 md:p-8 space-y-6 shadow-xl">
             <button
               onClick={() => setStep(1)}
               className="text-xs text-white/60 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
@@ -612,7 +612,7 @@ END:VCALENDAR`;
                   type="date"
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
-                  className="w-full bg-[#091712] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C9A86A]"
+                  className="w-full bg-[#111114] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C9A86A]"
                 />
               </div>
 
@@ -620,7 +620,7 @@ END:VCALENDAR`;
                 <label className="text-xs font-semibold text-white/80 uppercase tracking-wider block">
                   Preferred Hours
                 </label>
-                <div className="grid grid-cols-4 gap-1 bg-[#091712] p-1 rounded-xl border border-white/10 text-[11px]">
+                <div className="grid grid-cols-4 gap-1 bg-[#111114] p-1 rounded-xl border border-white/10 text-[11px]">
                   {(
                     [
                       { id: 'any', label: 'Any' },
@@ -635,7 +635,7 @@ END:VCALENDAR`;
                       onClick={() => setHoursFilter(h.id)}
                       className={`py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
                         hoursFilter === h.id
-                          ? 'bg-[#C9A86A] text-[#07130E]'
+                          ? 'bg-[#C9A86A] text-[#0A0A0B]'
                           : 'text-white/70 hover:text-white'
                       }`}
                     >
@@ -685,8 +685,8 @@ END:VCALENDAR`;
                           onClick={() => toggleQualification(qual)}
                           className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
                             isActive
-                              ? 'bg-[#C9A86A] text-[#07130E] font-bold'
-                              : 'bg-[#091712] text-white/75 border border-white/10 hover:border-white/25'
+                              ? 'bg-[#C9A86A] text-[#0A0A0B] font-bold'
+                              : 'bg-[#111114] text-white/75 border border-white/10 hover:border-white/25'
                           }`}
                         >
                           {qual}
@@ -697,7 +697,7 @@ END:VCALENDAR`;
                 )}
 
                 {filteredProviders.length === 0 ? (
-                  <div className="p-4 rounded-xl bg-[#091712] border border-amber-500/30 text-xs text-amber-200 space-y-2">
+                  <div className="p-4 rounded-xl bg-[#111114] border border-amber-500/30 text-xs text-amber-200 space-y-2">
                     <p className="font-semibold">
                       No qualified providers match this date and hour filter for {selectedService.name}.
                     </p>
@@ -716,8 +716,8 @@ END:VCALENDAR`;
                           onClick={() => setSelectedProvider(prov)}
                           className={`p-3.5 rounded-xl border cursor-pointer transition-all space-y-2 ${
                             isSelected
-                              ? 'bg-[#143327] border-[#C9A86A] text-white shadow-sm ring-1 ring-[#C9A86A]/40'
-                              : 'bg-[#091712] border-white/10 text-white/80 hover:border-white/25'
+                              ? 'bg-[#1E1D21] border-[#C9A86A] text-white shadow-sm ring-1 ring-[#C9A86A]/40'
+                              : 'bg-[#111114] border-white/10 text-white/80 hover:border-white/25'
                           }`}
                         >
                           <div className="flex items-center gap-3">
@@ -783,8 +783,8 @@ END:VCALENDAR`;
                         booked
                           ? 'bg-white/5 text-white/25 border border-white/5 line-through cursor-not-allowed'
                           : isSelected
-                          ? 'bg-[#C9A86A] text-[#07130E] font-bold shadow-md cursor-pointer'
-                          : 'bg-[#091712] text-white/80 border border-white/5 hover:border-white/20 hover:text-white cursor-pointer'
+                          ? 'bg-[#C9A86A] text-[#0A0A0B] font-bold shadow-md cursor-pointer'
+                          : 'bg-[#111114] text-white/80 border border-white/5 hover:border-white/20 hover:text-white cursor-pointer'
                       }`}
                     >
                       {booked ? `${slot}` : slot}
@@ -803,7 +803,7 @@ END:VCALENDAR`;
               <button
                 onClick={() => setStep(3)}
                 disabled={openBookableSlots.length === 0 || (providers.length > 1 && !selectedProvider)}
-                className="px-6 py-3 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#07130E] font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                className="px-6 py-3 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#0A0A0B] font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <span>Continue to Intake Details</span>
                 <ChevronRight className="w-4 h-4" />
@@ -814,7 +814,7 @@ END:VCALENDAR`;
 
         {/* STEP 3: CUSTOM INTAKE & WAIVER FORM */}
         {step === 3 && (
-          <form onSubmit={handleSubmitBooking} className="bg-[#0D221A] rounded-2xl border border-white/10 p-6 md:p-8 space-y-6 shadow-xl">
+          <form onSubmit={handleSubmitBooking} className="bg-[#151519] rounded-2xl border border-white/10 p-6 md:p-8 space-y-6 shadow-xl">
             <button
               type="button"
               onClick={() => setStep(2)}
@@ -840,7 +840,7 @@ END:VCALENDAR`;
                   placeholder="e.g. Taylor Morgan"
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
-                  className="w-full bg-[#091712] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-white/40"
+                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -852,7 +852,7 @@ END:VCALENDAR`;
                   placeholder="(555) 000-0000"
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
-                  className="w-full bg-[#091712] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-white/40"
+                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-white/40"
                 />
               </div>
 
@@ -863,13 +863,13 @@ END:VCALENDAR`;
                   placeholder="taylor@example.com"
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
-                  className="w-full bg-[#091712] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-white/40"
+                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-white/40"
                 />
               </div>
             </div>
 
             {/* DYNAMIC CUSTOM INTAKE & SERVICE-SPECIFIC CONSENT FORM */}
-            <div className="bg-[#091712] rounded-xl p-5 border border-white/5 space-y-4 text-xs">
+            <div className="bg-[#111114] rounded-xl p-5 border border-white/5 space-y-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="font-semibold text-white flex items-center gap-2">
                   <FileCheck2 className="w-4 h-4 text-emerald-400" />
@@ -898,11 +898,11 @@ END:VCALENDAR`;
                           required={field.required}
                           value={dynamicAnswers[field.id] || ''}
                           onChange={(e) => handleAnswerChange(field.id, e.target.value)}
-                          className="w-full bg-[#11281F] border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-white/30"
+                          className="w-full bg-[#1B1B20] border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-white/30"
                         >
                           <option value="">Select an option...</option>
                           {field.options?.map((opt, i) => (
-                            <option key={i} value={opt} className="bg-[#091712] text-white">
+                            <option key={i} value={opt} className="bg-[#111114] text-white">
                               {opt}
                             </option>
                           ))}
@@ -913,7 +913,7 @@ END:VCALENDAR`;
                           required={field.required}
                           value={dynamicAnswers[field.id] || ''}
                           onChange={(e) => handleAnswerChange(field.id, e.target.value)}
-                          className="w-full bg-[#11281F] border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-white/30"
+                          className="w-full bg-[#1B1B20] border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-white/30"
                         />
                       ) : (
                         <input
@@ -921,7 +921,7 @@ END:VCALENDAR`;
                           required={field.required}
                           value={dynamicAnswers[field.id] || ''}
                           onChange={(e) => handleAnswerChange(field.id, e.target.value)}
-                          className="w-full bg-[#11281F] border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-white/30"
+                          className="w-full bg-[#1B1B20] border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-white/30"
                         />
                       )}
                     </div>
@@ -931,9 +931,9 @@ END:VCALENDAR`;
               )}
 
               {/* DYNAMIC CUSTOM WAIVER TEXT */}
-              <div className="p-4 bg-[#11281F] rounded-xl border border-white/5 space-y-1.5">
+              <div className="p-4 bg-[#1B1B20] rounded-xl border border-white/5 space-y-1.5">
                 <p className="font-semibold text-white">{activeWaiverTitle}</p>
-                <p className="text-[#C5D2CB] leading-relaxed text-[11px]">
+                <p className="text-[#D8D1C5] leading-relaxed text-[11px]">
                   {activeWaiverText}
                 </p>
               </div>
@@ -951,14 +951,14 @@ END:VCALENDAR`;
                     placeholder="Type legal name to sign liability release"
                     value={signature}
                     onChange={(e) => setSignature(e.target.value)}
-                    className="w-full bg-[#11281F] border border-white/10 rounded-xl px-3.5 py-2.5 text-white font-serif italic text-sm focus:outline-none focus:border-white/30"
+                    className="w-full bg-[#1B1B20] border border-white/10 rounded-xl px-3.5 py-2.5 text-white font-serif italic text-sm focus:outline-none focus:border-white/30"
                   />
                 </div>
               )}
             </div>
 
             {/* Policy & Deposit Box */}
-            <div className="p-4 bg-[#091712] rounded-xl border border-white/5 text-xs space-y-2">
+            <div className="p-4 bg-[#111114] rounded-xl border border-white/5 text-xs space-y-2">
               <div className="flex justify-between items-center text-white">
                 <span>Service Total:</span>
                 <span className="font-mono font-bold text-white text-sm">${selectedService.price}</span>
@@ -991,7 +991,7 @@ END:VCALENDAR`;
             <button
               type="submit"
               disabled={!clientName.trim() || !agreePolicy}
-              className="w-full py-3.5 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#07130E] font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full py-3.5 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#0A0A0B] font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>
@@ -1005,7 +1005,7 @@ END:VCALENDAR`;
 
         {/* STEP 4: SUCCESS CONFIRMATION */}
         {step === 4 && submittedApt && (
-          <div className="bg-[#0D221A] rounded-2xl border border-white/15 p-8 md:p-12 text-center space-y-6 shadow-xl animate-in zoom-in-95">
+          <div className="bg-[#151519] rounded-2xl border border-white/15 p-8 md:p-12 text-center space-y-6 shadow-xl animate-in zoom-in-95">
             <div className="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/20">
               <CheckCircle2 className="w-7 h-7" />
             </div>
@@ -1024,7 +1024,7 @@ END:VCALENDAR`;
             </div>
 
             {/* Appointment Summary Box */}
-            <div className="max-w-md mx-auto bg-[#091712] rounded-xl p-5 border border-white/5 text-left text-xs space-y-2.5">
+            <div className="max-w-md mx-auto bg-[#111114] rounded-xl p-5 border border-white/5 text-left text-xs space-y-2.5">
               <div className="flex justify-between text-white/60">
                 <span>Treatment:</span>
                 <span className="font-semibold text-white">{submittedApt.serviceNames[0]}</span>
@@ -1063,7 +1063,7 @@ END:VCALENDAR`;
 
               <button
                 onClick={() => setStep(1)}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#07130E] font-bold text-xs transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#0A0A0B] font-bold text-xs transition-colors cursor-pointer"
               >
                 Book Another Service
               </button>

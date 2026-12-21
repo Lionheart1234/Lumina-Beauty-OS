@@ -99,17 +99,17 @@ export const DashboardLayout: React.FC<Props> = ({
   const navItems = allNavItems.filter((item) => canAccessTab(activeRole, item.id));
 
   return (
-    <div className="min-h-screen bg-[#07130E] text-[#FFFFFF] flex flex-col md:flex-row">
+    <div className="min-h-screen bg-[#0A0A0B] text-[#FFFFFF] flex flex-col md:flex-row">
       
       {/* Sidebar Navigation */}
       <aside
-        className={`fixed md:sticky top-9 md:top-9 z-30 h-[calc(100vh-2.25rem)] w-64 bg-[#0B1E16] border-r border-[#1B362A] p-4 flex flex-col justify-between transition-transform duration-200 ease-in-out ${
+        className={`fixed md:sticky top-9 md:top-9 z-30 h-[calc(100vh-2.25rem)] w-64 bg-[#0E0E11] border-r border-[#272522] p-4 flex flex-col justify-between transition-transform duration-200 ease-in-out ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
         <div className="space-y-6">
           {/* Business Workspace Card & Switcher in Sidebar */}
-          <div className="p-3.5 rounded-2xl bg-[#0D221A] border border-white/10 space-y-2.5 shadow-md">
+          <div className="p-3.5 rounded-2xl bg-[#151519] border border-white/10 space-y-2.5 shadow-md">
             <div className="flex items-center gap-3 overflow-hidden">
               <img
                 src={business.avatar}
@@ -148,7 +148,7 @@ export const DashboardLayout: React.FC<Props> = ({
                   <select
                     value={business.handle}
                     onChange={(e) => onSelectWorkspace(e.target.value)}
-                    className="w-full bg-[#07130E] border border-white/15 rounded-lg px-2 py-1 text-[11px] text-white focus:outline-none focus:border-[#C9A86A]"
+                    className="w-full bg-[#0A0A0B] border border-white/15 rounded-lg px-2 py-1 text-[11px] text-white focus:outline-none focus:border-[#C9A86A]"
                   >
                     {workspaces.map((ws) => (
                       <option key={ws.id} value={ws.handle}>
@@ -179,8 +179,8 @@ export const DashboardLayout: React.FC<Props> = ({
                   }}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                     isActive
-                      ? 'gold-gradient-bg text-[#07130E] font-bold shadow-md'
-                      : 'text-[#D5DFDA] hover:text-white hover:bg-[#091712]'
+                      ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
+                      : 'text-[#D8D1C5] hover:text-white hover:bg-[#111114]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -199,15 +199,15 @@ export const DashboardLayout: React.FC<Props> = ({
         </div>
 
         {/* Sidebar Footer: View Client Microsite */}
-        <div className="pt-4 border-t border-[#1B362A] space-y-2">
+        <div className="pt-4 border-t border-[#272522] space-y-2">
           <button
             onClick={onOpenBookingSite}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#0D221A] hover:bg-[#091712] text-xs font-semibold text-white border border-white/10 transition-colors cursor-pointer group"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#151519] hover:bg-[#111114] text-xs font-semibold text-white border border-white/10 transition-colors cursor-pointer group"
           >
             <span>View Client Booking Site</span>
             <ExternalLink className="w-3.5 h-3.5 text-[#C9A86A] group-hover:translate-x-0.5 transition-transform" />
           </button>
-          <div className="text-[11px] text-[#D5DFDA]/60 text-center">
+          <div className="text-[11px] text-[#D8D1C5]/60 text-center">
             Booking handle: <span className="font-mono text-[#C9A86A]">/{business.handle}</span>
           </div>
         </div>
@@ -217,11 +217,11 @@ export const DashboardLayout: React.FC<Props> = ({
       <div className="flex-1 flex flex-col min-w-0">
         
         {/* Top Header Bar */}
-        <header className="h-16 bg-[#0B1E16]/90 backdrop-blur-md border-b border-[#1B362A] px-4 sm:px-6 flex items-center justify-between sticky top-9 z-20">
+        <header className="h-16 bg-[#0E0E11]/90 backdrop-blur-md border-b border-[#272522] px-4 sm:px-6 flex items-center justify-between sticky top-9 z-20">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-[#0D221A] md:hidden text-slate-300 hover:text-white border border-white/10"
+              className="p-2 rounded-lg bg-[#151519] md:hidden text-slate-300 hover:text-white border border-white/10"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -254,8 +254,8 @@ export const DashboardLayout: React.FC<Props> = ({
 
         {/* Active Role / Booth Renter Isolation Banner */}
         {activeMember && (
-          <div className="bg-[#0D221A] border-b border-[#C9A86A]/30 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2 text-[#D5DFDA]">
+          <div className="bg-[#151519] border-b border-[#C9A86A]/30 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 text-[#D8D1C5]">
               <ShieldCheck className="w-4 h-4 text-[#C9A86A] shrink-0" />
               <span>
                 Viewing as <strong className="text-white">{activeMember.name}</strong> ({ROLE_PERMISSIONS[activeMember.role].label})

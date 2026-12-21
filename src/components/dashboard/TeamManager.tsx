@@ -72,13 +72,13 @@ export const TeamManager: React.FC<Props> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#0D221A] p-4 rounded-3xl border border-white/10 shadow-xl">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#151519] p-4 rounded-3xl border border-white/10 shadow-xl">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <Building className="w-5 h-5 text-[#C9A86A]" />
             <span>Role-Based Permissions & Booth Renter Isolation</span>
           </h3>
-          <p className="text-xs text-[#D5DFDA]">
+          <p className="text-xs text-[#D8D1C5]">
             {business.tier === 'salon'
               ? 'Assign granular roles (Owner, Manager, Staff, Booth Renter) and enforce private book isolation.'
               : 'Solo plan supports 1 professional. Upgrade to Salon & Teams ($89.99/mo) for up to 10 pros with RBAC & renter isolation.'}
@@ -92,7 +92,7 @@ export const TeamManager: React.FC<Props> = ({
           {canManageTeam && (
             <button
               onClick={() => setShowAddModal(true)}
-              className="px-4 py-2 rounded-xl gold-gradient-bg text-[#07130E] font-bold text-xs flex items-center gap-1.5 cursor-pointer hover:brightness-105"
+              className="px-4 py-2 rounded-xl gold-gradient-bg text-[#0A0A0B] font-bold text-xs flex items-center gap-1.5 cursor-pointer hover:brightness-105"
             >
               <Plus className="w-4 h-4" />
               <span>Add Team / Renter</span>
@@ -102,18 +102,18 @@ export const TeamManager: React.FC<Props> = ({
       </div>
 
       {/* Booth Renter Isolation Banner */}
-      <div className="p-4 rounded-3xl bg-[#0D221A] border border-white/10 flex items-start gap-3 shadow-md">
+      <div className="p-4 rounded-3xl bg-[#151519] border border-white/10 flex items-start gap-3 shadow-md">
         <Lock className="w-5 h-5 text-[#C9A86A] shrink-0 mt-0.5" />
-        <div className="text-xs text-[#D5DFDA] space-y-1">
+        <div className="text-xs text-[#D8D1C5] space-y-1">
           <p className="font-bold text-white">Active Booth Renter Data Isolation</p>
-          <p className="text-[#D5DFDA]/80">
+          <p className="text-[#D8D1C5]/80">
             Booth renters with Private Book Isolation enabled maintain completely separate client lists, treatment documentation, before/after photos, and revenue reports. Click <strong>Preview Role View</strong> on any team member below to verify exactly what each role can and cannot see.
           </p>
         </div>
       </div>
 
       {/* Role-Based Permissions Matrix */}
-      <div className="bg-[#0D221A] rounded-3xl border border-white/10 p-5 shadow-xl overflow-x-auto">
+      <div className="bg-[#151519] rounded-3xl border border-white/10 p-5 shadow-xl overflow-x-auto">
         <h4 className="text-xs font-bold uppercase tracking-wider text-[#C9A86A] mb-3 flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4" />
           <span>Role Permissions Matrix</span>
@@ -129,7 +129,7 @@ export const TeamManager: React.FC<Props> = ({
               <th className="py-2 pl-2">Team & Policies</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5 text-[#D5DFDA]">
+          <tbody className="divide-y divide-white/5 text-[#D8D1C5]">
             <tr>
               <td className="py-2.5 pr-3 font-bold text-amber-300">Owner</td>
               <td className="py-2.5 px-2">All salon slots</td>
@@ -177,7 +177,7 @@ export const TeamManager: React.FC<Props> = ({
           return (
             <div
               key={prov.id}
-              className={`bg-[#0D221A] rounded-3xl border p-6 shadow-xl space-y-5 flex flex-col justify-between transition-all ${
+              className={`bg-[#151519] rounded-3xl border p-6 shadow-xl space-y-5 flex flex-col justify-between transition-all ${
                 isPreviewingThis ? 'border-[#C9A86A] ring-1 ring-[#C9A86A]/40' : 'border-white/10'
               }`}
             >
@@ -192,7 +192,7 @@ export const TeamManager: React.FC<Props> = ({
                     <div>
                       <h4 className="font-bold text-base text-white">{prov.name}</h4>
                       <p className="text-xs text-[#C9A86A] font-semibold">{prov.title}</p>
-                      <p className="text-[11px] text-[#D5DFDA]/70 font-mono mt-0.5">
+                      <p className="text-[11px] text-[#D8D1C5]/70 font-mono mt-0.5">
                         {prov.scheduleSummary}
                       </p>
                     </div>
@@ -211,11 +211,11 @@ export const TeamManager: React.FC<Props> = ({
                   </span>
                 </div>
 
-                <p className="text-xs text-[#D5DFDA] leading-relaxed italic">&ldquo;{prov.bio}&rdquo;</p>
+                <p className="text-xs text-[#D8D1C5] leading-relaxed italic">&ldquo;{prov.bio}&rdquo;</p>
 
                 {/* Role & Isolation Controls */}
                 {canManageTeam && (
-                  <div className="p-3 rounded-2xl bg-[#07130E] border border-white/10 space-y-2.5 text-xs">
+                  <div className="p-3 rounded-2xl bg-[#0A0A0B] border border-white/10 space-y-2.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-white/70 font-medium">Assigned Role:</span>
                       <select
@@ -228,7 +228,7 @@ export const TeamManager: React.FC<Props> = ({
                             isolateData: nextRole === 'booth_renter' ? true : false
                           });
                         }}
-                        className="bg-[#0D221A] border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs focus:outline-none focus:border-[#C9A86A]"
+                        className="bg-[#151519] border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs focus:outline-none focus:border-[#C9A86A]"
                       >
                         {ROLE_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -259,9 +259,9 @@ export const TeamManager: React.FC<Props> = ({
               </div>
 
               {/* Compensation & Preview Role Button */}
-              <div className="p-3.5 bg-[#07130E] rounded-2xl border border-white/10 text-xs flex items-center justify-between gap-3">
+              <div className="p-3.5 bg-[#0A0A0B] rounded-2xl border border-white/10 text-xs flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-[10px] text-[#D5DFDA]/60 uppercase font-bold block">
+                  <span className="text-[10px] text-[#D8D1C5]/60 uppercase font-bold block">
                     {isBoothRenter ? 'Booth Rent Rate' : 'Commission Split'}
                   </span>
                   <span className="font-mono font-bold text-white text-sm">
@@ -277,7 +277,7 @@ export const TeamManager: React.FC<Props> = ({
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
                     isPreviewingThis
                       ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300'
-                      : 'bg-[#0D221A] hover:bg-[#143327] border border-white/15 text-[#C9A86A]'
+                      : 'bg-[#151519] hover:bg-[#1E1D21] border border-white/15 text-[#C9A86A]'
                   }`}
                 >
                   {isPreviewingThis ? (
@@ -301,7 +301,7 @@ export const TeamManager: React.FC<Props> = ({
       {/* Add Team Member / Booth Renter Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-          <div className="relative w-full max-w-md rounded-3xl bg-[#0D221A] border border-white/20 p-6 shadow-2xl text-white space-y-4">
+          <div className="relative w-full max-w-md rounded-3xl bg-[#151519] border border-white/20 p-6 shadow-2xl text-white space-y-4">
             <button
               onClick={() => setShowAddModal(false)}
               className="absolute top-5 right-5 text-white/60 hover:text-white p-1 cursor-pointer"
@@ -320,7 +320,7 @@ export const TeamManager: React.FC<Props> = ({
                   placeholder="e.g. Jordan Reyes"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                  className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                 />
               </div>
 
@@ -329,7 +329,7 @@ export const TeamManager: React.FC<Props> = ({
                 <select
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value as ProviderRole)}
-                  className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                  className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                 >
                   {ROLE_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -346,7 +346,7 @@ export const TeamManager: React.FC<Props> = ({
                   placeholder="e.g. Tattoo & PMU Artist"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                  className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                 />
               </div>
 
@@ -358,7 +358,7 @@ export const TeamManager: React.FC<Props> = ({
                   type="text"
                   value={newSpecialties}
                   onChange={(e) => setNewSpecialties(e.target.value)}
-                  className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                  className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                 />
               </div>
 
@@ -369,7 +369,7 @@ export const TeamManager: React.FC<Props> = ({
                     type="text"
                     value={newSchedule}
                     onChange={(e) => setNewSchedule(e.target.value)}
-                    className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                    className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                   />
                 </div>
                 {newRole === 'booth_renter' ? (
@@ -379,7 +379,7 @@ export const TeamManager: React.FC<Props> = ({
                       type="number"
                       value={newBoothRent}
                       onChange={(e) => setNewBoothRent(Number(e.target.value))}
-                      className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                      className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                     />
                   </div>
                 ) : (
@@ -389,7 +389,7 @@ export const TeamManager: React.FC<Props> = ({
                       type="number"
                       value={newCommission}
                       onChange={(e) => setNewCommission(Number(e.target.value))}
-                      className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                      className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
                     />
                   </div>
                 )}
@@ -398,7 +398,7 @@ export const TeamManager: React.FC<Props> = ({
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl gold-gradient-bg text-[#07130E] font-extrabold text-xs cursor-pointer hover:brightness-105"
+                  className="w-full py-3 rounded-xl gold-gradient-bg text-[#0A0A0B] font-extrabold text-xs cursor-pointer hover:brightness-105"
                 >
                   Save Team Member
                 </button>
