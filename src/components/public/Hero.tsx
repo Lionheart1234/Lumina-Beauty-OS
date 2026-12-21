@@ -21,13 +21,13 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
           
           {/* Left Column: Headline & Value Prop */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#151519] border border-white/10 text-xs font-medium text-slate-200 shadow-sm">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151519] border border-white/10 text-xs font-medium text-slate-200 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#C9A86A] animate-pulse"></span>
               <span className="text-[#C9A86A] font-semibold">Solo $39.99/mo</span>
               <span className="text-[#272522]">•</span>
-              <span className="text-white">Salon & Teams $89.99/mo</span>
+              <span className="text-[#F5F1E8]">+$15/extra pro</span>
               <span className="text-[#272522]">•</span>
-              <span className="text-[#C9A86A] font-medium">Zero Feature Paywalls</span>
+              <span className="text-white">Salon &amp; Teams $89.99/mo</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F1E8] leading-[1.1]">

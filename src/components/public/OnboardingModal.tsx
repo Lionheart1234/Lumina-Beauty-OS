@@ -27,6 +27,7 @@ export const OnboardingModal: React.FC<Props> = ({
   onBusinessCreated,
 }) => {
   const [tier, setTier] = useState<PlanTier>('solo');
+  const [extraSeats, setExtraSeats] = useState<number>(1);
   const [businessName, setBusinessName] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['Esthetics & Skincare']);
   const [specialtyDropdownOpen, setSpecialtyDropdownOpen] = useState(false);
@@ -62,12 +63,16 @@ export const OnboardingModal: React.FC<Props> = ({
 
     const combinedCategory = selectedCategories.join(', ');
 
+    const computedPrice =
+      tier === 'solo' ? 39.99 : tier === 'solo_plus' ? 39.99 + extraSeats * 15 : 89.99;
+
     const newBiz: BusinessProfile = {
       id: `biz_${Date.now()}`,
       name: businessName,
       handle: handle,
       tier: tier,
-      planPrice: tier === 'solo' ? 39.99 : 89.99,
+      planPrice: computedPrice,
+      extraSeats: tier === 'solo_plus' ? extraSeats : undefined,
       category: combinedCategory,
       tagline: `Premier ${combinedCategory} services tailored for you.`,
       bio: `Welcome to ${businessName}. We specialize in precision service, personalized care, and tailored treatments.`,
@@ -154,39 +159,77 @@ export const OnboardingModal: React.FC<Props> = ({
             <label className="text-xs font-bold text-white uppercase tracking-wider">
               1. Choose Subscription Plan
             </label>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div
                 onClick={() => setTier('solo')}
-                className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+                className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
                   tier === 'solo'
                     ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white shadow-md'
-                    : 'border-[#272522] bg-[#0A0A0B] hover:border-white/30/40 text-[#D8D1C5]'
+                    : 'border-[#272522] bg-[#0A0A0B] hover:border-white/30 text-[#D8D1C5]'
                 }`}
               >
-                <div className="flex items-center justify-between mb-2">
-                  <User className="w-5 h-5 text-[#C9A86A]" />
-                  <span className="text-xs font-bold text-[#C9A86A] font-mono">$39.99/mo</span>
+                <div className="flex items-center justify-between mb-1.5">
+                  <User className="w-4 h-4 text-[#C9A86A]" />
+                  <span className="text-[11px] font-bold text-[#C9A86A] font-mono">$39.99/mo</span>
                 </div>
-                <h4 className="font-bold text-sm">Solo Professional</h4>
-                <p className="text-xs text-[#D8D1C5]/70 mt-1">1 Pro • All Features • No Limits</p>
+                <h4 className="font-bold text-xs">Solo Pro</h4>
+                <p className="text-[11px] text-[#D8D1C5]/70 mt-0.5">1 Pro • All Features</p>
+              </div>
+
+              <div
+                onClick={() => setTier('solo_plus')}
+                className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
+                  tier === 'solo_plus'
+                    ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white shadow-md'
+                    : 'border-[#272522] bg-[#0A0A0B] hover:border-white/30 text-[#D8D1C5]'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <User className="w-4 h-4 text-[#C9A86A]" />
+                  <span className="text-[11px] font-bold text-[#C9A86A] font-mono">+$15/pro</span>
+                </div>
+                <h4 className="font-bold text-xs">Solo + Team</h4>
+                <p className="text-[11px] text-[#D8D1C5]/70 mt-0.5">2–3 Pros • Flexible</p>
               </div>
 
               <div
                 onClick={() => setTier('salon')}
-                className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+                className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
                   tier === 'salon'
                     ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white shadow-md'
-                    : 'border-[#272522] bg-[#0A0A0B] hover:border-white/30/40 text-[#D8D1C5]'
+                    : 'border-[#272522] bg-[#0A0A0B] hover:border-white/30 text-[#D8D1C5]'
                 }`}
               >
-                <div className="flex items-center justify-between mb-2">
-                  <Building2 className="w-5 h-5 text-[#C9A86A]" />
-                  <span className="text-xs font-bold text-[#C9A86A] font-mono">$89.99/mo</span>
+                <div className="flex items-center justify-between mb-1.5">
+                  <Building2 className="w-4 h-4 text-[#C9A86A]" />
+                  <span className="text-[11px] font-bold text-[#C9A86A] font-mono">$89.99/mo</span>
                 </div>
-                <h4 className="font-bold text-sm">Salon & Teams</h4>
-                <p className="text-xs text-[#D8D1C5]/70 mt-1">Up to 10 Pros • Shared Calendar</p>
+                <h4 className="font-bold text-xs">Salon &amp; Teams</h4>
+                <p className="text-[11px] text-[#D8D1C5]/70 mt-0.5">Up to 10 Pros</p>
               </div>
             </div>
+
+            {tier === 'solo_plus' && (
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0A0A0B] border border-[#C9A86A]/40 text-xs">
+                <span className="text-[#D8D1C5]">Additional professional users ($15/mo each):</span>
+                <div className="flex items-center gap-1.5">
+                  {[1, 2].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setExtraSeats(n)}
+                      className={`px-2.5 py-1 rounded-lg font-bold text-[11px] cursor-pointer ${
+                        extraSeats === n
+                          ? 'bg-[#C9A86A] text-[#0A0A0B]'
+                          : 'bg-[#151519] text-[#D8D1C5] border border-white/10'
+                      }`}
+                    >
+                      +{n} Pro (${(39.99 + n * 15).toFixed(2)})
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Step 2: Business Info */}
@@ -337,7 +380,7 @@ export const OnboardingModal: React.FC<Props> = ({
             </button>
             <p className="text-[11px] text-center text-[#D8D1C5]/70 mt-2 flex items-center justify-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#C9A86A]" />
-              14 days free, then {tier === 'solo' ? '$39.99' : '$89.99'}/month. No contracts.
+              14 days free, then ${tier === 'solo' ? '39.99' : tier === 'solo_plus' ? (39.99 + extraSeats * 15).toFixed(2) : '89.99'}/month. No contracts.
             </p>
           </div>
         </form>

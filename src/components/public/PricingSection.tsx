@@ -10,6 +10,8 @@ interface Props {
 export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
   const [monthlyBookings, setMonthlyBookings] = useState<number>(100);
   const [avgTicket, setAvgTicket] = useState<number>(120);
+  const [extraPros, setExtraPros] = useState<number>(1);
+  const soloPlusMonthly = 39.99 + extraPros * 15;
 
   // Math for calculator
   const monthlyRevenue = monthlyBookings * avgTicket;
@@ -38,8 +40,8 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
           </p>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-20">
+        {/* Pricing Cards Grid — 3 Tiers */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 max-w-6xl mx-auto mb-20">
           
           {/* Card 1: Solo Plan — Editorial Warm Ivory & Brushed Gold */}
           <div className="relative rounded-3xl bg-[#F5F1E8] text-[#0A0A0B] border border-[#C9A86A]/60 p-8 shadow-2xl flex flex-col justify-between group hover:border-[#C9A86A] transition-colors">
@@ -112,7 +114,91 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
             </div>
           </div>
 
-          {/* Card 2: Salon & Teams Plan */}
+          {/* Card 2: Solo + Extra Pros Add-On ($39.99 + $15/pro) */}
+          <div className="relative rounded-3xl bg-[#151519] border border-[#C9A86A]/60 p-8 shadow-2xl flex flex-col justify-between hover:border-[#C9A86A] transition-colors">
+            <div className="absolute -top-3.5 left-8 px-3.5 py-0.5 rounded-full gold-gradient-bg text-[#0A0A0B] text-[11px] font-bold uppercase tracking-wider shadow-md">
+              Growing Solo Studios
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-2xl font-bold text-white">Solo + Team Add-On</h3>
+                <p className="text-[#D8D1C5]/80 text-sm mt-1">
+                  Add 1 or 2 assistants, apprentices, or partners to your solo account without upgrading to a full salon plan.
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-5xl font-bold text-white tracking-tight">
+                    ${soloPlusMonthly.toFixed(2)}
+                  </span>
+                  <span className="text-[#D8D1C5]/70 text-sm font-medium">/ month</span>
+                </div>
+                <p className="text-xs text-[#C9A86A] font-mono font-semibold">
+                  $39.99 base + $15 / extra professional user
+                </p>
+
+                {/* Interactive Extra Pro Selector */}
+                <div className="flex items-center gap-1.5 pt-1">
+                  {[1, 2].map((count) => (
+                    <button
+                      key={count}
+                      type="button"
+                      onClick={() => setExtraPros(count)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                        extraPros === count
+                          ? 'bg-[#C9A86A] text-[#0A0A0B] border-[#C9A86A]'
+                          : 'bg-[#0A0A0B] text-[#D8D1C5] border-white/10 hover:border-white/30'
+                      }`}
+                    >
+                      +{count} Pro ({1 + count} Total)
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <p className="text-xs text-[#D8D1C5] font-medium bg-[#111114] border border-white/10 rounded-xl p-3">
+                ✓ Everything in Solo, plus individual calendars &amp; logins for {extraPros} additional pro{extraPros > 1 ? 's' : ''}.
+              </p>
+
+              <div className="space-y-3 pt-4 border-t border-[#272522] text-sm text-[#D8D1C5]">
+                <div className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
+                  <span><strong>{1 + extraPros} Total Professionals:</strong> Owner + {extraPros} team member{extraPros > 1 ? 's' : ''}</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
+                  <span><strong>Provider-Filtered Booking:</strong> Clients pick by service, qualification &amp; hours</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
+                  <span><strong>Role-Based Permissions:</strong> Staff or Private Booth Renter access</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
+                  <span><strong>Individual Schedules &amp; Buffers:</strong> Independent working hours per pro</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
+                  <span><strong>Scale Anytime:</strong> Switch to Salon &amp; Teams ($89.99) once you reach 4+ pros</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-8">
+              <button
+                onClick={onOpenOnboarding}
+                className="w-full py-4 px-4 rounded-xl gold-gradient-bg text-[#0A0A0B] font-bold text-sm transition-all shadow-lg shadow-[#C9A86A]/20 flex items-center justify-center gap-2 cursor-pointer hover:brightness-105"
+              >
+                <span>Start Solo + {extraPros} Pro</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <p className="text-[11px] text-center text-[#D8D1C5]/60 mt-2">14-day free trial • Cancel anytime</p>
+            </div>
+          </div>
+
+          {/* Card 3: Salon & Teams Plan */}
           <div className="relative rounded-3xl bg-[#151519] border border-white/10 p-8 shadow-2xl flex flex-col justify-between hover:border-white/30 transition-colors">
             <div className="space-y-6">
               <div>

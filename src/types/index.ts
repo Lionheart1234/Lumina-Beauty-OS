@@ -1,4 +1,4 @@
-export type PlanTier = 'solo' | 'salon';
+export type PlanTier = 'solo' | 'solo_plus' | 'salon';
 
 export type LookBusyMode = 'off' | 'conservative' | 'moderate' | 'aggressive';
 
@@ -47,7 +47,8 @@ export interface BusinessProfile {
   name: string;
   handle: string;
   tier: PlanTier;
-  planPrice: number; // 39.99 or 89.99
+  planPrice: number; // 39.99, 54.99/69.99 (solo + $15/pro), or 89.99
+  extraSeats?: number; // 1 or 2 additional pros on solo_plus tier
   category: string;
   tagline: string;
   bio: string;

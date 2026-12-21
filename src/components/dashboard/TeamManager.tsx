@@ -81,7 +81,9 @@ export const TeamManager: React.FC<Props> = ({
           <p className="text-xs text-[#D8D1C5]">
             {business.tier === 'salon'
               ? 'Assign granular roles (Owner, Manager, Staff, Booth Renter) and enforce private book isolation.'
-              : 'Solo plan supports 1 professional. Upgrade to Salon & Teams ($89.99/mo) for up to 10 pros with RBAC & renter isolation.'}
+              : business.tier === 'solo_plus'
+              ? `Solo + Team Add-On ($39.99 + $15/extra pro). Manage your additional team member(s) with full RBAC & isolation.`
+              : 'Solo plan ($39.99/mo) includes 1 pro. Add 1–2 extra pros for +$15/mo each, or upgrade to Salon & Teams ($89.99/mo) for up to 10 pros.'}
           </p>
         </div>
 

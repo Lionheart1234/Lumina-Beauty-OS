@@ -31,12 +31,22 @@ function mapBusinessFromDb(row: any): BusinessProfile {
       ? rawIntake.micrositeTheme
       : undefined;
 
+  const extraSeats =
+    !Array.isArray(rawIntake) && typeof rawIntake?.extraSeats === 'number'
+      ? rawIntake.extraSeats
+      : 0;
+  const resolvedTier =
+    row.tier === 'solo' && (extraSeats > 0 || Number(row.plan_price) > 45)
+      ? 'solo_plus'
+      : row.tier;
+
   return {
     id: row.id,
     name: row.name,
     handle: row.handle,
-    tier: row.tier,
+    tier: resolvedTier,
     planPrice: Number(row.plan_price),
+    extraSeats: extraSeats || undefined,
     category: row.category,
     tagline: row.tagline ?? '',
     bio: row.bio ?? '',
@@ -75,7 +85,7 @@ function mapBusinessToDb(b: BusinessProfile, ownerId: string) {
     owner_id: ownerId,
     name: b.name,
     handle: b.handle,
-    tier: b.tier,
+    tier: b.tier === 'solo_plus' ? 'solo' : b.tier,
     plan_price: b.planPrice,
     category: b.category,
     tagline: b.tagline,
@@ -104,11 +114,12 @@ function mapBusinessToDb(b: BusinessProfile, ownerId: string) {
     custom_waiver_text: b.customWaiverText,
     require_signature: b.requireSignature,
     intake_fields:
-      (b.serviceConsentForms && b.serviceConsentForms.length > 0) || b.micrositeTheme
+      (b.serviceConsentForms && b.serviceConsentForms.length > 0) || b.micrositeTheme || b.extraSeats
         ? {
             fields: b.intakeFields,
             serviceConsentForms: b.serviceConsentForms || [],
             micrositeTheme: b.micrositeTheme,
+            extraSeats: b.extraSeats || 0,
           }
         : b.intakeFields,
   };
