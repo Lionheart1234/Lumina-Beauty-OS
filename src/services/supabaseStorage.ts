@@ -473,6 +473,21 @@ class SupabaseStorageService {
     }
   }
 
+  async getBookedSlots(
+    businessId: string
+  ): Promise<{ providerId: string; date: string; startTime: string; endTime: string; durationMinutes: number }[]> {
+    const client = requireClient();
+    const { data, error } = await client.rpc('get_booked_slots', { p_business_id: businessId });
+    if (error) throw error;
+    return (data ?? []).map((r: { provider_id: string; date: string; start_time: string; end_time: string; duration_minutes: number }) => ({
+      providerId: r.provider_id,
+      date: r.date,
+      startTime: r.start_time,
+      endTime: r.end_time,
+      durationMinutes: Number(r.duration_minutes ?? 60),
+    }));
+  }
+
   async createPublicBooking(apt: Appointment): Promise<Appointment> {
     const client = requireClient();
     const { data, error } = await client.rpc('create_public_booking', {

@@ -716,6 +716,8 @@ export function App() {
           business={currentBusiness}
           services={currentServices}
           providers={currentProviders}
+          existingAppointments={rawBusinessAppointments}
+          isCloudMode={dataMode === 'cloud'}
           onBookAppointment={handleClientBooking}
           onBackToDirectory={() => setActiveRole('marketplace')}
         />

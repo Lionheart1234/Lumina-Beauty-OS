@@ -17,11 +17,15 @@ import {
   Filter
 } from 'lucide-react';
 import { BusinessProfile, Service, Provider, Appointment } from '../../types';
+import { computeEndTime, findConflictingSlot, BookedSlotWindow } from '../../lib/scheduling';
+import { supabaseStorageService } from '../../services/supabaseStorage';
 
 interface Props {
   business: BusinessProfile;
   services: Service[];
   providers: Provider[];
+  existingAppointments?: Appointment[];
+  isCloudMode?: boolean;
   onBookAppointment: (appointment: Appointment) => void;
   onBackToDirectory?: () => void;
 }
@@ -30,6 +34,8 @@ export const BookingMicrosite: React.FC<Props> = ({
   business,
   services,
   providers,
+  existingAppointments = [],
+  isCloudMode = false,
   onBookAppointment,
   onBackToDirectory
 }) => {
@@ -61,6 +67,40 @@ export const BookingMicrosite: React.FC<Props> = ({
   const [agreePolicy, setAgreePolicy] = useState(false);
   const [dynamicAnswers, setDynamicAnswers] = useState<Record<string, any>>({});
   const [submittedApt, setSubmittedApt] = useState<Appointment | null>(null);
+  const [cloudBookedSlots, setCloudBookedSlots] = useState<BookedSlotWindow[]>([]);
+
+  // Fetch live booked slots from Supabase RPC (returns timestamps only, zero PII)
+  useEffect(() => {
+    if (!isCloudMode) {
+      setCloudBookedSlots([]);
+      return;
+    }
+    let active = true;
+    supabaseStorageService
+      .getBookedSlots(business.id)
+      .then((slots) => {
+        if (active) setCloudBookedSlots(slots);
+      })
+      .catch(() => {
+        if (active) setCloudBookedSlots([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [business.id, isCloudMode, submittedApt]);
+
+  const activeBookedSlots: BookedSlotWindow[] = useMemo(() => {
+    if (isCloudMode && cloudBookedSlots.length > 0) return cloudBookedSlots;
+    return existingAppointments
+      .filter((a) => a.businessId === business.id && a.status !== 'cancelled' && a.status !== 'declined')
+      .map((a) => ({
+        providerId: a.providerId,
+        date: a.date,
+        startTime: a.startTime,
+        endTime: a.endTime,
+        durationMinutes: a.durationMinutes,
+      }));
+  }, [isCloudMode, cloudBookedSlots, existingAppointments, business.id]);
 
   // Helpers for matching day-of-week & provider working hours
   const getDayNamesForDate = (dateStr: string) => {
@@ -215,12 +255,31 @@ export const BookingMicrosite: React.FC<Props> = ({
 
   const visibleSlots = getVisibleSlots();
 
-  // Keep selectedTime valid when slots change
+  const isSlotBooked = (slot: string): boolean => {
+    const provId = selectedProvider?.id || providers[0]?.id;
+    if (!provId || !selectedService) return false;
+    return Boolean(
+      findConflictingSlot(
+        {
+          providerId: provId,
+          date: selectedDate,
+          startTime: slot,
+          durationMinutes: selectedService.durationMinutes,
+          bufferMinutes: selectedService.bufferMinutes,
+        },
+        activeBookedSlots
+      )
+    );
+  };
+
+  const openBookableSlots = visibleSlots.filter((slot) => !isSlotBooked(slot));
+
+  // Keep selectedTime valid & unbooked when slots or date change
   useEffect(() => {
-    if (visibleSlots.length > 0 && !visibleSlots.includes(selectedTime)) {
-      setSelectedTime(visibleSlots[0]);
+    if (openBookableSlots.length > 0 && !openBookableSlots.includes(selectedTime)) {
+      setSelectedTime(openBookableSlots[0]);
     }
-  }, [visibleSlots, selectedTime]);
+  }, [openBookableSlots, selectedTime]);
 
   // Resolve service-specific digital consent form (falls back to studio default)
   const activeServiceConsent = useMemo(() => {
@@ -252,10 +311,29 @@ export const BookingMicrosite: React.FC<Props> = ({
     e.preventDefault();
     if (!clientName.trim() || !agreePolicy) return;
 
+    const provId = selectedProvider?.id || providers[0]?.id || 'prov_default';
+
+    // Final client-side conflict check (backed by Postgres unique index on submit)
+    const conflict = findConflictingSlot(
+      {
+        providerId: provId,
+        date: selectedDate,
+        startTime: selectedTime,
+        durationMinutes: selectedService.durationMinutes,
+        bufferMinutes: selectedService.bufferMinutes,
+      },
+      activeBookedSlots
+    );
+    if (conflict) {
+      alert('That time slot is no longer available. Please pick another open time.');
+      setStep(2);
+      return;
+    }
+
     const newApt: Appointment = {
       id: `apt_${Date.now()}`,
       businessId: business.id,
-      providerId: selectedProvider?.id || providers[0]?.id || 'prov_default',
+      providerId: provId,
       providerName: selectedProvider?.name || providers[0]?.name || 'Staff Provider',
       clientId: `cl_${Date.now()}`,
       clientName: clientName.trim(),
@@ -265,7 +343,7 @@ export const BookingMicrosite: React.FC<Props> = ({
       serviceNames: [selectedService.name],
       date: selectedDate,
       startTime: selectedTime,
-      endTime: '12:15 PM',
+      endTime: computeEndTime(selectedTime, selectedService.durationMinutes),
       durationMinutes: selectedService.durationMinutes,
       totalPrice: selectedService.price,
       depositPaid: business.depositRequired ? selectedService.depositAmount : 0,
@@ -692,29 +770,39 @@ END:VCALENDAR`;
               
               <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                 {visibleSlots.map((slot) => {
-                  const isSelected = selectedTime === slot;
+                  const booked = isSlotBooked(slot);
+                  const isSelected = !booked && selectedTime === slot;
                   return (
                     <button
                       key={slot}
                       type="button"
+                      disabled={booked}
                       onClick={() => setSelectedTime(slot)}
-                      className={`py-2.5 rounded-xl text-xs font-mono font-medium transition-all cursor-pointer ${
-                        isSelected
-                          ? 'bg-[#C9A86A] text-[#07130E] font-bold shadow-md'
-                          : 'bg-[#091712] text-white/80 border border-white/5 hover:border-white/20 hover:text-white'
+                      title={booked ? 'Already booked or overlaps cleanup buffer' : `Book ${slot}`}
+                      className={`py-2.5 rounded-xl text-xs font-mono font-medium transition-all ${
+                        booked
+                          ? 'bg-white/5 text-white/25 border border-white/5 line-through cursor-not-allowed'
+                          : isSelected
+                          ? 'bg-[#C9A86A] text-[#07130E] font-bold shadow-md cursor-pointer'
+                          : 'bg-[#091712] text-white/80 border border-white/5 hover:border-white/20 hover:text-white cursor-pointer'
                       }`}
                     >
-                      {slot}
+                      {booked ? `${slot}` : slot}
                     </button>
                   );
                 })}
               </div>
+              {openBookableSlots.length === 0 && (
+                <p className="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">
+                  All slots on {selectedDate} are booked for this provider. Please select another date or provider.
+                </p>
+              )}
             </div>
 
             <div className="pt-4 flex justify-end">
               <button
                 onClick={() => setStep(3)}
-                disabled={visibleSlots.length === 0 || (providers.length > 1 && !selectedProvider)}
+                disabled={openBookableSlots.length === 0 || (providers.length > 1 && !selectedProvider)}
                 className="px-6 py-3 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#07130E] font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <span>Continue to Intake Details</span>

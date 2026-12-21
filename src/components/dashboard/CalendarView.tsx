@@ -18,6 +18,7 @@ import {
   CalendarRange
 } from 'lucide-react';
 import { Appointment, BusinessProfile, Provider, Service, AppointmentStatus } from '../../types';
+import { computeEndTime, findConflictingSlot } from '../../lib/scheduling';
 
 interface Props {
   business: BusinessProfile;
@@ -251,6 +252,34 @@ export const CalendarView: React.FC<Props> = ({
     const prov = providers.find((p) => p.id === newProviderId);
     if (!srv || !prov || !newClientName) return;
 
+    const activeExisting = appointments
+      .filter((a) => a.status !== 'cancelled' && a.status !== 'declined')
+      .map((a) => ({
+        providerId: a.providerId,
+        date: a.date,
+        startTime: a.startTime,
+        endTime: a.endTime,
+        durationMinutes: a.durationMinutes,
+      }));
+
+    const conflict = findConflictingSlot(
+      {
+        providerId: prov.id,
+        date: modalDate,
+        startTime: newTime,
+        durationMinutes: srv.durationMinutes,
+        bufferMinutes: srv.bufferMinutes,
+      },
+      activeExisting
+    );
+
+    if (conflict) {
+      alert(
+        `Double-booking prevented: ${prov.name} already has an appointment on ${modalDate} at ${conflict.startTime}. Please choose another time.`
+      );
+      return;
+    }
+
     const newApt: Appointment = {
       id: `apt_${Date.now()}`,
       businessId: business.id,
@@ -264,7 +293,7 @@ export const CalendarView: React.FC<Props> = ({
       serviceNames: [srv.name],
       date: modalDate,
       startTime: newTime,
-      endTime: '11:15 AM',
+      endTime: computeEndTime(newTime, srv.durationMinutes),
       durationMinutes: srv.durationMinutes,
       totalPrice: srv.price,
       depositPaid: srv.depositAmount,
