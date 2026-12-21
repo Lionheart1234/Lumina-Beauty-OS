@@ -75,6 +75,8 @@ export interface Provider {
   boothRentFee?: number; // e.g. 250 / week
   scheduleSummary: string;
   workingDays: string[];
+  email?: string;
+  isolateData?: boolean; // true by default for booth_renter
 }
 
 export interface Service {
@@ -147,6 +149,7 @@ export interface TreatmentRecord {
 export interface Client {
   id: string;
   businessId: string;
+  ownerProviderId?: string; // locks client to an isolated booth renter
   name: string;
   email: string;
   phone: string;
@@ -178,6 +181,7 @@ export interface Transaction {
   id: string;
   businessId: string;
   appointmentId?: string;
+  providerId?: string; // associates earnings with a provider / booth renter
   clientName: string;
   date: string;
   subtotal: number;

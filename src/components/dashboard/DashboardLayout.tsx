@@ -15,7 +15,8 @@ import {
   ShieldCheck,
   Plus
 } from 'lucide-react';
-import { BusinessProfile } from '../../types';
+import { BusinessProfile, Provider } from '../../types';
+import { canAccessTab, ROLE_PERMISSIONS } from '../../lib/permissions';
 
 export type DashboardTab =
   | 'calendar'
@@ -33,6 +34,8 @@ interface Props {
   onSelectWorkspace?: (handle: string) => void;
   onCreateWorkspace?: () => void;
   isCloudWorkspace?: boolean;
+  activeMember?: Provider | null;
+  onExitMemberView?: () => void;
   activeTab: DashboardTab;
   onSelectTab: (tab: DashboardTab) => void;
   pendingCount: number;
@@ -46,6 +49,8 @@ export const DashboardLayout: React.FC<Props> = ({
   onSelectWorkspace,
   onCreateWorkspace,
   isCloudWorkspace = false,
+  activeMember = null,
+  onExitMemberView,
   activeTab,
   onSelectTab,
   pendingCount,
@@ -78,16 +83,20 @@ export const DashboardLayout: React.FC<Props> = ({
     }
   };
 
-  const navItems = [
+  const activeRole = activeMember?.role || 'owner';
+
+  const allNavItems: { id: DashboardTab; label: string; icon: typeof CalendarIcon; badge: number | null }[] = [
     { id: 'calendar', label: 'Calendar & Bookings', icon: CalendarIcon, badge: pendingCount > 0 ? pendingCount : null },
-    { id: 'clients', label: 'Client CRM & Notes', icon: Users, badge: null },
+    { id: 'clients', label: activeRole === 'booth_renter' ? 'My Private Clients & Docs' : 'Client CRM & Notes', icon: Users, badge: null },
     { id: 'services', label: 'Services & Buffers', icon: Scissors, badge: null },
     { id: 'pos', label: 'POS Checkout & Tips', icon: CreditCard, badge: null },
     { id: 'forms', label: 'Custom Intake & Waivers', icon: FileCheck2, badge: null },
     { id: 'team', label: business.tier === 'salon' ? 'Team & Booth Renters' : 'Staff & Renters', icon: Building, badge: null },
-    { id: 'analytics', label: 'Reports & Revenue', icon: BarChart3, badge: null },
+    { id: 'analytics', label: activeRole === 'booth_renter' ? 'My Private Earnings' : 'Reports & Revenue', icon: BarChart3, badge: null },
     { id: 'settings', label: 'Policies & Full Book Mode™', icon: Settings, badge: null },
   ];
+
+  const navItems = allNavItems.filter((item) => canAccessTab(activeRole, item.id));
 
   return (
     <div className="min-h-screen bg-[#07130E] text-[#FFFFFF] flex flex-col md:flex-row">
@@ -242,6 +251,32 @@ export const DashboardLayout: React.FC<Props> = ({
             </button>
           </div>
         </header>
+
+        {/* Active Role / Booth Renter Isolation Banner */}
+        {activeMember && (
+          <div className="bg-[#0D221A] border-b border-[#C9A86A]/30 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 text-[#D5DFDA]">
+              <ShieldCheck className="w-4 h-4 text-[#C9A86A] shrink-0" />
+              <span>
+                Viewing as <strong className="text-white">{activeMember.name}</strong> ({ROLE_PERMISSIONS[activeMember.role].label})
+                {activeMember.role === 'booth_renter' && (
+                  <span className="ml-1.5 text-sky-300 font-semibold">
+                    • Private Book Isolation Active
+                  </span>
+                )}
+              </span>
+            </div>
+            {onExitMemberView && (
+              <button
+                type="button"
+                onClick={onExitMemberView}
+                className="px-3 py-1 rounded-lg bg-[#C9A86A]/15 hover:bg-[#C9A86A]/25 border border-[#C9A86A]/40 text-[#C9A86A] font-bold text-[11px] cursor-pointer"
+              >
+                Return to Owner View
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Dashboard Tab Body */}
         <main className="p-4 sm:p-6 lg:p-8 flex-1">

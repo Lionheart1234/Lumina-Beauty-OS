@@ -13,6 +13,12 @@ import {
 import { storageService } from './services/storage';
 import { supabaseStorageService } from './services/supabaseStorage';
 import { useAuth } from './context/AuthContext';
+import {
+  canAccessTab,
+  filterAppointmentsForMember,
+  filterClientsForMember,
+  filterTransactionsForMember,
+} from './lib/permissions';
 
 // Top Role Switcher Bar
 import { RoleSwitcherBar } from './components/common/RoleSwitcherBar';
@@ -94,6 +100,7 @@ export function App() {
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [posAppointment, setPosAppointment] = useState<Appointment | null>(null);
+  const [activeMember, setActiveMember] = useState<Provider | null>(null);
   const [syncLoading, setSyncLoading] = useState(false);
   const [syncError, setSyncError] = useState<string | null>(null);
 
@@ -205,12 +212,45 @@ export function App() {
 
   const currentProviders = providers.filter((p) => p.businessId === currentBusiness.id);
   const currentServices = services.filter((s) => s.businessId === currentBusiness.id);
-  const currentClients = clients.filter((c) => c.businessId === currentBusiness.id);
-  const currentTransactions = transactions.filter((t) => t.businessId === currentBusiness.id);
+  const rawBusinessAppointments = appointments.filter((a) => a.businessId === currentBusiness.id);
+  const rawBusinessClients = clients.filter((c) => c.businessId === currentBusiness.id);
+  const rawBusinessTransactions = transactions.filter((t) => t.businessId === currentBusiness.id);
+
+  // Enforce Role-Based Permissions & Booth Renter Data Isolation
+  const activeRoleMember =
+    activeMember && activeMember.businessId === currentBusiness.id ? activeMember : null;
+  const effectiveOwnerMember: Provider | null =
+    activeRoleMember || currentProviders.find((p) => p.role === 'owner') || null;
+
+  const scopedAppointments = filterAppointmentsForMember(
+    rawBusinessAppointments,
+    effectiveOwnerMember,
+    currentProviders
+  );
+  const currentClients = filterClientsForMember(
+    rawBusinessClients,
+    rawBusinessAppointments,
+    effectiveOwnerMember,
+    currentProviders
+  );
+  const currentTransactions = filterTransactionsForMember(
+    rawBusinessTransactions,
+    rawBusinessAppointments,
+    effectiveOwnerMember,
+    currentProviders
+  );
+
+  // If switching to a restricted role while on a forbidden tab, jump to calendar
+  useEffect(() => {
+    const role = effectiveOwnerMember?.role || 'owner';
+    if (!canAccessTab(role, dashboardTab)) {
+      setDashboardTab('calendar');
+    }
+  }, [effectiveOwnerMember, dashboardTab]);
 
   // Count pending approvals
-  const pendingCount = appointments.filter(
-    (a) => a.businessId === currentBusiness.id && a.status === 'pending_approval'
+  const pendingCount = scopedAppointments.filter(
+    (a) => a.status === 'pending_approval'
   ).length;
 
   const runMutation = async (fn: () => Promise<void>) => {
@@ -263,21 +303,33 @@ export function App() {
     void refreshData();
   };
 
-  // Complete POS Transaction
+  // Complete POS Transaction (tags booth renter providerId for private earnings isolation)
   const handleCompleteTransaction = (tx: Transaction) => {
+    const taggedTx: Transaction =
+      activeRoleMember && !tx.providerId ? { ...tx, providerId: activeRoleMember.id } : tx;
     if (dataMode === 'cloud') {
       void runMutation(async () => {
-        await supabaseStorageService.recordTransaction(tx);
-        if (tx.appointmentId) {
-          await supabaseStorageService.updateAppointmentStatus(tx.appointmentId, 'completed');
+        await supabaseStorageService.recordTransaction(taggedTx);
+        if (taggedTx.appointmentId) {
+          await supabaseStorageService.updateAppointmentStatus(taggedTx.appointmentId, 'completed');
         }
       });
       return;
     }
-    storageService.recordTransaction(tx);
-    if (tx.appointmentId) {
-      storageService.updateAppointmentStatus(tx.appointmentId, 'completed');
+    storageService.recordTransaction(taggedTx);
+    if (taggedTx.appointmentId) {
+      storageService.updateAppointmentStatus(taggedTx.appointmentId, 'completed');
     }
+    void refreshData();
+  };
+
+  // Save Team Member / Role / Renter Isolation Setting
+  const handleSaveProvider = (prov: Provider) => {
+    if (dataMode === 'cloud') {
+      void runMutation(() => supabaseStorageService.saveProvider(prov));
+      return;
+    }
+    storageService.saveProvider(prov);
     void refreshData();
   };
 
@@ -470,9 +522,14 @@ export function App() {
         <DashboardLayout
           business={currentBusiness}
           workspaces={myBusinesses}
-          onSelectWorkspace={(handle) => setCurrentHandle(handle)}
+          onSelectWorkspace={(handle) => {
+            setCurrentHandle(handle);
+            setActiveMember(null);
+          }}
           onCreateWorkspace={() => setShowOnboarding(true)}
           isCloudWorkspace={dataMode === 'cloud' && Boolean(user)}
+          activeMember={activeRoleMember}
+          onExitMemberView={() => setActiveMember(null)}
           activeTab={dashboardTab}
           onSelectTab={(tab) => setDashboardTab(tab)}
           pendingCount={pendingCount}
@@ -481,8 +538,8 @@ export function App() {
           {dashboardTab === 'calendar' && (
             <CalendarView
               business={currentBusiness}
-              appointments={appointments}
-              providers={currentProviders}
+              appointments={scopedAppointments}
+              providers={activeRoleMember ? [activeRoleMember] : currentProviders}
               services={currentServices}
               onUpdateStatus={handleUpdateAppointmentStatus}
               onOpenPOSForAppointment={(apt) => {
@@ -498,11 +555,15 @@ export function App() {
               businessId={currentBusiness.id}
               clients={currentClients}
               onSaveClient={(cl) => {
+                const taggedClient: Client =
+                  activeRoleMember?.role === 'booth_renter' && !cl.ownerProviderId
+                    ? { ...cl, ownerProviderId: activeRoleMember.id }
+                    : cl;
                 if (dataMode === 'cloud') {
-                  void runMutation(() => supabaseStorageService.saveClient(cl));
+                  void runMutation(() => supabaseStorageService.saveClient(taggedClient));
                   return;
                 }
-                storageService.saveClient(cl);
+                storageService.saveClient(taggedClient);
                 void refreshData();
               }}
             />
@@ -557,7 +618,13 @@ export function App() {
           )}
 
           {dashboardTab === 'team' && (
-            <TeamManager business={currentBusiness} providers={currentProviders} />
+            <TeamManager
+              business={currentBusiness}
+              providers={currentProviders}
+              activeMember={activeRoleMember}
+              onSaveProvider={handleSaveProvider}
+              onImpersonateMember={(member) => setActiveMember(member)}
+            />
           )}
 
           {dashboardTab === 'analytics' && (

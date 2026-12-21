@@ -183,9 +183,15 @@ function mapClientFromDb(row: any): Client {
       ? rawTags.treatmentRecords
       : [];
 
+  const ownerProviderId =
+    !Array.isArray(rawTags) && typeof rawTags?.ownerProviderId === 'string'
+      ? rawTags.ownerProviderId
+      : undefined;
+
   return {
     id: row.id,
     businessId: row.business_id,
+    ownerProviderId,
     name: row.name,
     email: row.email ?? '',
     phone: row.phone ?? '',
@@ -210,8 +216,12 @@ function mapClientToDb(c: Client) {
     phone: c.phone,
     avatar: c.avatar ?? null,
     tags:
-      c.treatmentRecords && c.treatmentRecords.length > 0
-        ? { tags: c.tags, treatmentRecords: c.treatmentRecords }
+      (c.treatmentRecords && c.treatmentRecords.length > 0) || c.ownerProviderId
+        ? {
+            tags: c.tags,
+            treatmentRecords: c.treatmentRecords || [],
+            ownerProviderId: c.ownerProviderId,
+          }
         : c.tags,
     formula_notes: c.formulaNotes,
     allergies: c.allergies ?? null,
@@ -405,6 +415,12 @@ class SupabaseStorageService {
     const { data, error } = await query;
     if (error) throw error;
     return (data ?? []).map(mapProviderFromDb);
+  }
+
+  async saveProvider(provider: Provider): Promise<void> {
+    const client = requireClient();
+    const { error } = await client.from('providers').upsert(mapProviderToDb(provider));
+    if (error) throw error;
   }
 
   async getServices(businessId?: string): Promise<Service[]> {

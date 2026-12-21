@@ -81,6 +81,17 @@ class StorageService {
     return businessId ? all.filter((p) => p.businessId === businessId) : all;
   }
 
+  saveProvider(provider: Provider): void {
+    const all = load<Provider[]>(STORAGE_KEYS.PROVIDERS, initialProviders);
+    const idx = all.findIndex((p) => p.id === provider.id);
+    if (idx >= 0) {
+      all[idx] = provider;
+    } else {
+      all.push(provider);
+    }
+    save(STORAGE_KEYS.PROVIDERS, all);
+  }
+
   // Services
   getServices(businessId?: string): Service[] {
     const all = load<Service[]>(STORAGE_KEYS.SERVICES, initialServices);
