@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   Calendar as CalendarIcon,
   Clock,
@@ -13,7 +13,8 @@ import {
   Sparkles,
   Flame,
   User,
-  ShieldCheck
+  ShieldCheck,
+  Filter
 } from 'lucide-react';
 import { BusinessProfile, Service, Provider, Appointment } from '../../types';
 
@@ -34,9 +35,12 @@ export const BookingMicrosite: React.FC<Props> = ({
 }) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [selectedService, setSelectedService] = useState<Service>(services[0]);
-  const [selectedProvider, setSelectedProvider] = useState<Provider>(providers[0]);
-  const [selectedDate, setSelectedDate] = useState('2026-10-28');
+  const [selectedProvider, setSelectedProvider] = useState<Provider | undefined>(providers[0]);
+  const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().split('T')[0]);
   const [selectedTime, setSelectedTime] = useState('11:00 AM');
+  const [qualificationFilter, setQualificationFilter] = useState<string>('All');
+  const [hoursFilter, setHoursFilter] = useState<'any' | 'morning' | 'afternoon' | 'evening'>('any');
+  const [onlyAvailableOnDate, setOnlyAvailableOnDate] = useState<boolean>(true);
 
   // Client form states
   const [clientName, setClientName] = useState('');
@@ -48,7 +52,107 @@ export const BookingMicrosite: React.FC<Props> = ({
   const [dynamicAnswers, setDynamicAnswers] = useState<Record<string, any>>({});
   const [submittedApt, setSubmittedApt] = useState<Appointment | null>(null);
 
-  // Raw mock open slots for demo
+  // Helpers for matching day-of-week & provider working hours
+  const getDayNamesForDate = (dateStr: string) => {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, (m || 1) - 1, d || 1);
+    const full = dt.toLocaleDateString('en-US', { weekday: 'long' });
+    const short = dt.toLocaleDateString('en-US', { weekday: 'short' });
+    return { full, short };
+  };
+
+  const parseTimeToMinutes = (label: string): number => {
+    const match = label.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i);
+    if (!match) return 0;
+    let h = parseInt(match[1], 10);
+    const mins = parseInt(match[2] || '0', 10);
+    const period = match[3].toUpperCase();
+    if (period === 'PM' && h !== 12) h += 12;
+    if (period === 'AM' && h === 12) h = 0;
+    return h * 60 + mins;
+  };
+
+  const getProviderHourRange = (prov?: Provider): { start: number; end: number } => {
+    if (!prov?.scheduleSummary) return { start: 9 * 60, end: 18 * 60 };
+    const matches = prov.scheduleSummary.match(/\d{1,2}(?::\d{2})?\s*(?:AM|PM)/gi);
+    if (matches && matches.length >= 2) {
+      return {
+        start: parseTimeToMinutes(matches[0]),
+        end: parseTimeToMinutes(matches[1]),
+      };
+    }
+    return { start: 9 * 60, end: 18 * 60 };
+  };
+
+  const isProviderWorkingOnDate = (prov: Provider, dateStr: string): boolean => {
+    if (!prov.workingDays || prov.workingDays.length === 0) return true;
+    const { full, short } = getDayNamesForDate(dateStr);
+    return prov.workingDays.some(
+      (day) =>
+        day.toLowerCase() === full.toLowerCase() ||
+        day.toLowerCase() === short.toLowerCase()
+    );
+  };
+
+  // 1. Filter providers qualified for the selected service
+  const serviceQualifiedProviders = useMemo(() => {
+    if (!selectedService?.providerIds || selectedService.providerIds.length === 0) {
+      return providers;
+    }
+    const matched = providers.filter((p) => selectedService.providerIds.includes(p.id));
+    return matched.length > 0 ? matched : providers;
+  }, [providers, selectedService]);
+
+  // Collect unique qualifications/specialties among service-qualified providers
+  const availableQualifications = useMemo(() => {
+    const set = new Set<string>();
+    serviceQualifiedProviders.forEach((p) => {
+      p.specialties?.forEach((s) => set.add(s));
+    });
+    return ['All', ...Array.from(set)];
+  }, [serviceQualifiedProviders]);
+
+  // 2. Apply qualification + working day + hours window filters
+  const filteredProviders = useMemo(() => {
+    return serviceQualifiedProviders.filter((prov) => {
+      // Qualification / specialty match
+      if (
+        qualificationFilter !== 'All' &&
+        !prov.specialties?.some((s) => s.toLowerCase() === qualificationFilter.toLowerCase())
+      ) {
+        return false;
+      }
+
+      // Working day match
+      if (onlyAvailableOnDate && !isProviderWorkingOnDate(prov, selectedDate)) {
+        return false;
+      }
+
+      // Hours-of-day match
+      const { start, end } = getProviderHourRange(prov);
+      if (hoursFilter === 'morning' && start >= 12 * 60) return false;
+      if (hoursFilter === 'afternoon' && (end <= 12 * 60 || start >= 17 * 60)) return false;
+      if (hoursFilter === 'evening' && end <= 17 * 60) return false;
+
+      return true;
+    });
+  }, [serviceQualifiedProviders, qualificationFilter, onlyAvailableOnDate, selectedDate, hoursFilter]);
+
+  // Keep selectedProvider synced with filteredProviders
+  useEffect(() => {
+    if (filteredProviders.length === 0) {
+      setSelectedProvider(undefined);
+    } else if (!selectedProvider || !filteredProviders.some((p) => p.id === selectedProvider.id)) {
+      setSelectedProvider(filteredProviders[0]);
+    }
+  }, [filteredProviders, selectedProvider]);
+
+  // Reset qualification filter when service changes
+  useEffect(() => {
+    setQualificationFilter('All');
+  }, [selectedService]);
+
+  // Raw slots across the day (filtered to the chosen provider's working hours)
   const allDaySlots = [
     '09:00 AM',
     '10:00 AM',
@@ -58,31 +162,53 @@ export const BookingMicrosite: React.FC<Props> = ({
     '02:00 PM',
     '03:00 PM',
     '04:00 PM',
-    '05:00 PM'
+    '05:00 PM',
+    '06:00 PM'
   ];
 
-  // Full Book Mode™ Demand Engine: Mask slots based on pro's lookBusyMode setting
+  // Full Book Mode™ Strategic Scheduling + Provider Hours Filtering
   const getVisibleSlots = () => {
+    const { start, end } = getProviderHourRange(selectedProvider);
+    let slots = allDaySlots.filter((slot) => {
+      const mins = parseTimeToMinutes(slot);
+      return mins >= start && mins < end;
+    });
+
+    if (hoursFilter === 'morning') {
+      slots = slots.filter((s) => parseTimeToMinutes(s) < 12 * 60);
+    } else if (hoursFilter === 'afternoon') {
+      slots = slots.filter((s) => {
+        const m = parseTimeToMinutes(s);
+        return m >= 12 * 60 && m < 17 * 60;
+      });
+    } else if (hoursFilter === 'evening') {
+      slots = slots.filter((s) => parseTimeToMinutes(s) >= 17 * 60);
+    }
+
     const mode = business.lookBusyMode || 'off';
     if (mode === 'off') {
-      return allDaySlots;
+      return slots;
     }
     if (mode === 'conservative') {
-      // Mask ~30% of slots (keep index 0, 2, 4, 6, 7)
-      return allDaySlots.filter((_, idx) => idx % 3 !== 1);
+      return slots.filter((_, idx) => idx % 3 !== 1);
     }
     if (mode === 'moderate') {
-      // Mask 50% of slots (keep only even index slots)
-      return allDaySlots.filter((_, idx) => idx % 2 === 0);
+      return slots.filter((_, idx) => idx % 2 === 0);
     }
     if (mode === 'aggressive') {
-      // High Scarcity: show only 2-3 exclusive slots per day
-      return [allDaySlots[1], allDaySlots[4], allDaySlots[7]];
+      return slots.filter((_, idx) => idx === 0 || idx === Math.floor(slots.length / 2) || idx === slots.length - 1);
     }
-    return allDaySlots;
+    return slots;
   };
 
   const visibleSlots = getVisibleSlots();
+
+  // Keep selectedTime valid when slots change
+  useEffect(() => {
+    if (visibleSlots.length > 0 && !visibleSlots.includes(selectedTime)) {
+      setSelectedTime(visibleSlots[0]);
+    }
+  }, [visibleSlots, selectedTime]);
 
   const handleAnswerChange = (fieldId: string, value: any) => {
     setDynamicAnswers((prev) => ({ ...prev, [fieldId]: value }));
@@ -362,34 +488,157 @@ END:VCALENDAR`;
               </div>
             )}
 
-            {/* Multi-Provider Picker if Salon */}
-            {providers.length > 1 && (
-              <div className="space-y-2.5">
+            {/* Date Picker */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-white/80 uppercase tracking-wider block">
-                  Select Provider
+                  Select Date ({getDayNamesForDate(selectedDate).full})
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  {providers.map((prov) => {
-                    const isSelected = selectedProvider?.id === prov.id;
-                    return (
-                      <div
-                        key={prov.id}
-                        onClick={() => setSelectedProvider(prov)}
-                        className={`p-3 rounded-xl border cursor-pointer transition-all flex items-center gap-3 ${
-                          isSelected
-                            ? 'bg-[#143327] border-white/30 text-white shadow-sm ring-1 ring-white/20'
-                            : 'bg-[#091712] border-white/5 text-white/80 hover:border-white/15'
+                <input
+                  type="date"
+                  value={selectedDate}
+                  onChange={(e) => setSelectedDate(e.target.value)}
+                  className="w-full bg-[#091712] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C9A86A]"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-white/80 uppercase tracking-wider block">
+                  Preferred Hours
+                </label>
+                <div className="grid grid-cols-4 gap-1 bg-[#091712] p-1 rounded-xl border border-white/10 text-[11px]">
+                  {(
+                    [
+                      { id: 'any', label: 'Any' },
+                      { id: 'morning', label: 'AM' },
+                      { id: 'afternoon', label: '12-5' },
+                      { id: 'evening', label: '5PM+' }
+                    ] as const
+                  ).map((h) => (
+                    <button
+                      key={h.id}
+                      type="button"
+                      onClick={() => setHoursFilter(h.id)}
+                      className={`py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+                        hoursFilter === h.id
+                          ? 'bg-[#C9A86A] text-[#07130E]'
+                          : 'text-white/70 hover:text-white'
+                      }`}
+                    >
+                      {h.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Multi-Provider Picker filtered by Service, Qualifications & Working Hours */}
+            {providers.length > 1 && (
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="text-xs font-semibold text-white/80 uppercase tracking-wider flex items-center gap-1.5">
+                    <Filter className="w-3.5 h-3.5 text-[#C9A86A]" />
+                    <span>
+                      Qualified Providers ({filteredProviders.length} of {serviceQualifiedProviders.length})
+                    </span>
+                  </label>
+                  <label className="flex items-center gap-1.5 text-[11px] text-white/70 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={onlyAvailableOnDate}
+                      onChange={(e) => setOnlyAvailableOnDate(e.target.checked)}
+                      className="accent-[#C9A86A] cursor-pointer"
+                    />
+                    <span>Working on {getDayNamesForDate(selectedDate).full}s only</span>
+                  </label>
+                </div>
+
+                {/* Qualification / Specialty Filter Chips */}
+                {availableQualifications.length > 2 && (
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-[10px] uppercase tracking-wider text-white/50 font-semibold mr-1">
+                      Qualification:
+                    </span>
+                    {availableQualifications.map((qual) => (
+                      <button
+                        key={qual}
+                        type="button"
+                        onClick={() => setQualificationFilter(qual)}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                          qualificationFilter === qual
+                            ? 'bg-[#C9A86A] text-[#07130E] font-bold'
+                            : 'bg-[#091712] text-white/75 border border-white/10 hover:border-white/25'
                         }`}
                       >
-                        <img src={prov.avatar} alt={prov.name} className="w-8 h-8 rounded-full object-cover shrink-0" />
-                        <div className="truncate">
-                          <p className="text-xs font-semibold text-white truncate">{prov.name}</p>
-                          <p className="text-[10px] text-white/50 truncate">{prov.title}</p>
+                        {qual}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {filteredProviders.length === 0 ? (
+                  <div className="p-4 rounded-xl bg-[#091712] border border-amber-500/30 text-xs text-amber-200 space-y-2">
+                    <p className="font-semibold">
+                      No qualified providers match this date and hour filter for {selectedService.name}.
+                    </p>
+                    <p className="text-white/60">
+                      Try picking another day of the week, switching preferred hours to &ldquo;Any&rdquo;, or unchecking the working-day filter.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {filteredProviders.map((prov) => {
+                      const isSelected = selectedProvider?.id === prov.id;
+                      const workingToday = isProviderWorkingOnDate(prov, selectedDate);
+                      return (
+                        <div
+                          key={prov.id}
+                          onClick={() => setSelectedProvider(prov)}
+                          className={`p-3.5 rounded-xl border cursor-pointer transition-all space-y-2 ${
+                            isSelected
+                              ? 'bg-[#143327] border-[#C9A86A] text-white shadow-sm ring-1 ring-[#C9A86A]/40'
+                              : 'bg-[#091712] border-white/10 text-white/80 hover:border-white/25'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <img src={prov.avatar} alt={prov.name} className="w-9 h-9 rounded-full object-cover shrink-0" />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-semibold text-white truncate">{prov.name}</p>
+                              <p className="text-[10px] text-white/60 truncate">{prov.title}</p>
+                            </div>
+                            <span
+                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+                                workingToday
+                                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                                  : 'bg-white/5 text-white/50 border border-white/10'
+                              }`}
+                            >
+                              {workingToday ? 'Available' : 'Off Day'}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1.5 text-[10px] text-[#C9A86A]/90 font-mono">
+                            <Clock className="w-3 h-3 shrink-0" />
+                            <span>{prov.scheduleSummary}</span>
+                          </div>
+
+                          {prov.specialties && prov.specialties.length > 0 && (
+                            <div className="flex flex-wrap gap-1">
+                              {prov.specialties.slice(0, 3).map((spec) => (
+                                <span
+                                  key={spec}
+                                  className="text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/75"
+                                >
+                                  {spec}
+                                </span>
+                              ))}
+                            </div>
+                          )}
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 
@@ -423,7 +672,8 @@ END:VCALENDAR`;
             <div className="pt-4 flex justify-end">
               <button
                 onClick={() => setStep(3)}
-                className="px-6 py-3 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#07130E] font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md transition-all"
+                disabled={visibleSlots.length === 0 || (providers.length > 1 && !selectedProvider)}
+                className="px-6 py-3 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#07130E] font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <span>Continue to Intake Details</span>
                 <ChevronRight className="w-4 h-4" />
