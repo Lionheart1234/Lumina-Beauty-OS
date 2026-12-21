@@ -26,7 +26,7 @@ export const initialBusinesses: BusinessProfile[] = [
     depositPercentage: 25,
     cancellationHours: 24,
     instagram: '@glowskin.sarah',
-    website: 'https://lumina.app/book/glow-skin',
+    website: 'https://nextkept.app/book/glow-skin',
     amenities: ['Private Treatment Suite', 'Complimentary Botanical Tea', 'Heated Ergonomic Bed', 'Parking On-Site'],
     lookBusyMode: 'moderate', // Hides 50% of open slots to create demand!
     showScarcityBadge: true,
@@ -92,7 +92,7 @@ export const initialBusinesses: BusinessProfile[] = [
     depositPercentage: 20,
     cancellationHours: 48,
     instagram: '@thecrown.collective',
-    website: 'https://lumina.app/book/the-crown',
+    website: 'https://nextkept.app/book/the-crown',
     amenities: ['Espresso & Champagne Bar', 'Valet Parking', 'Private Soundproof Suites', 'Color Lounge'],
     lookBusyMode: 'conservative', // Masks 30% of open slots
     showScarcityBadge: true,
@@ -142,7 +142,7 @@ export const initialBusinesses: BusinessProfile[] = [
     depositPercentage: 0,
     cancellationHours: 12,
     instagram: '@apex.grooming',
-    website: 'https://lumina.app/book/apex-grooming',
+    website: 'https://nextkept.app/book/apex-grooming',
     amenities: ['Whiskey & Craft Coffee', 'Hot Towel Service', 'Leather Recliners', 'High-Speed Wi-Fi'],
     lookBusyMode: 'aggressive',
     showScarcityBadge: true,

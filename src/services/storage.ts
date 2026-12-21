@@ -19,13 +19,13 @@ import {
 } from '../data/mockSeed';
 
 const STORAGE_KEYS = {
-  BUSINESSES: 'lumina_businesses',
-  PROVIDERS: 'lumina_providers',
-  SERVICES: 'lumina_services',
-  APPOINTMENTS: 'lumina_appointments',
-  CLIENTS: 'lumina_clients',
-  PRODUCTS: 'lumina_products',
-  TRANSACTIONS: 'lumina_transactions',
+  BUSINESSES: 'nextkept_businesses',
+  PROVIDERS: 'nextkept_providers',
+  SERVICES: 'nextkept_services',
+  APPOINTMENTS: 'nextkept_appointments',
+  CLIENTS: 'nextkept_clients',
+  PRODUCTS: 'nextkept_products',
+  TRANSACTIONS: 'nextkept_transactions',
 };
 
 function load<T>(key: string, fallback: T): T {

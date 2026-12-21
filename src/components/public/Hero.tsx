@@ -35,7 +35,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
             </h1>
 
             <p className="text-lg text-[#D5DFDA] max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-              Experience modern, luxury business management without expensive subscription tiers or unexpected transaction cuts. Real-time online booking, customizable intake waivers, 18/20/25% checkout tipping, and our exclusive <strong className="text-white font-semibold">Backbar Pro™ slot-masking engine</strong> to maximize your booked-and-busy perception.
+              Experience modern, luxury business management without expensive subscription tiers or unexpected transaction cuts. Real-time online booking, customizable intake waivers, 18/20/25% checkout tipping, and our exclusive <strong className="text-white font-semibold">Full Book Mode™ slot-masking engine</strong> to maximize your booked-and-busy perception.
             </p>
 
             {/* Feature Pills */}
@@ -54,7 +54,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
               </div>
               <div className="flex items-center gap-2">
                 <Flame className="w-4 h-4 text-[#C9A86A] shrink-0" />
-                <span className="font-semibold text-white">Backbar Pro™ Look-Busy</span>
+                <span className="font-semibold text-white">Full Book Mode™ Look-Busy</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#C9A86A] shrink-0" />
@@ -115,12 +115,12 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
                   </span>
                 </div>
 
-                {/* Backbar Pro Look-Busy Banner */}
+                {/* Full Book Mode Look-Busy Banner */}
                 <div className="bg-[#091712] rounded-xl p-3 border border-white/10 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
                     <Flame className="w-4 h-4 text-[#C9A86A]" />
                     <div>
-                      <p className="font-bold text-white">Backbar Pro™ Active</p>
+                      <p className="font-bold text-white">Full Book Mode™ Active</p>
                       <p className="text-[10px] text-[#D5DFDA]">Masking 50% of slots to optimize high-demand perception</p>
                     </div>
                   </div>

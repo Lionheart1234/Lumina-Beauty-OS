@@ -26,10 +26,10 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <Settings className="w-5 h-5 text-[#C9A86A]" />
-            <span>Booking Policies, Backbar Pro™ & Settings</span>
+            <span>Booking Policies, Full Book Mode™ & Settings</span>
           </h3>
           <p className="text-xs text-[#D5DFDA]">
-            Configure Backbar Pro slot masking, appointment acceptance workflows, and deposit rules.
+            Configure Full Book Mode slot masking, appointment acceptance workflows, and deposit rules.
           </p>
         </div>
 
@@ -42,13 +42,13 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
 
       <form onSubmit={handleSave} className="space-y-6">
         
-        {/* 1. Backbar Pro™ "Look Busy" Demand Accelerator Control */}
+        {/* 1. Full Book Mode™ "Look Busy" Demand Accelerator Control */}
         <div className="bg-[#0D221A] rounded-3xl border border-white/20 shadow-xl p-6 space-y-4 shadow-xl relative overflow-hidden">
           <div className="flex items-center justify-between">
             <div>
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
                 <Flame className="w-5 h-5 text-[#C9A86A]" />
-                <span>Backbar Pro™: Demand Accelerator & Slot Masking</span>
+                <span>Full Book Mode™: Demand Accelerator & Slot Masking</span>
               </h4>
               <p className="text-xs text-[#D5DFDA] mt-1">
                 Mask open slots off your public booking microsite to make your schedule appear booked-and-busy and drive consumer urgency.
@@ -249,7 +249,7 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
           <div className="text-xs space-y-2">
             <label className="block text-white font-medium">Your Public URL</label>
             <div className="flex items-center bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-slate-400">
-              <span className="select-none text-[#D5DFDA]/60 font-mono">lumina.app/book/</span>
+              <span className="select-none text-[#D5DFDA]/60 font-mono">nextkept.app/book/</span>
               <input
                 type="text"
                 value={profile.handle}

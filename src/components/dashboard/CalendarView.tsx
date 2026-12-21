@@ -350,13 +350,13 @@ export const CalendarView: React.FC<Props> = ({
         </div>
       )}
 
-      {/* Backbar Pro Status Notification */}
+      {/* Full Book Mode Status Notification */}
       {business.lookBusyMode && business.lookBusyMode !== 'off' && (
         <div className="p-3 bg-[#0D221A] border border-white/10 rounded-xl flex items-center justify-between text-xs text-white/80">
           <div className="flex items-center gap-2">
             <Flame className="w-4 h-4 text-amber-400" />
             <span>
-              <strong>Backbar Pro™ Engine Active ({business.lookBusyMode} mode):</strong> Public booking availability is masked to keep your calendar appearing exclusive. Internal schedule retains 100% full view.
+              <strong>Full Book Mode™ Active ({business.lookBusyMode} mode):</strong> Public booking availability is masked to keep your calendar appearing exclusive. Internal schedule retains 100% full view.
             </span>
           </div>
           <span className="text-[10px] uppercase font-bold text-white/90 bg-white/10 px-2 py-0.5 rounded hidden sm:inline">

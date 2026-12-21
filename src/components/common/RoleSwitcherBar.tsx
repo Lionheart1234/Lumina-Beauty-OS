@@ -1,6 +1,7 @@
 import React from 'react';
 import { ActiveRole } from '../../types';
-import { Globe, User, Users, Smartphone, Compass } from 'lucide-react';
+import { Globe, User, Users, Smartphone, Compass, Cloud, LogIn, LogOut } from 'lucide-react';
+import { DataMode } from '../../context/AuthContext';
 
 interface Props {
   activeRole: ActiveRole;
@@ -10,6 +11,11 @@ interface Props {
   currentHandle: string;
   onSelectHandle: (handle: string) => void;
   handles: { handle: string; name: string }[];
+  dataMode: DataMode;
+  userEmail?: string | null;
+  onOpenAuth: () => void;
+  onSignOut: () => void;
+  onToggleMode: (mode: DataMode) => void;
 }
 
 export const RoleSwitcherBar: React.FC<Props> = ({
@@ -20,6 +26,11 @@ export const RoleSwitcherBar: React.FC<Props> = ({
   currentHandle,
   onSelectHandle,
   handles,
+  dataMode,
+  userEmail,
+  onOpenAuth,
+  onSignOut,
+  onToggleMode,
 }) => {
   return (
     <div className="sticky top-0 z-50 bg-[#07130E]/95 backdrop-blur-md border-b border-[#C9A86A]/30 text-xs text-[#D5DFDA] px-3 py-2">
@@ -122,13 +133,57 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             </div>
           )}
 
-          <button
-            onClick={onResetData}
-            title="Reset demo data to initial defaults"
-            className="text-[11px] text-[#D5DFDA]/80 hover:text-white px-2 py-0.5 rounded border border-white/10 hover:border-white/30 transition-colors cursor-pointer"
-          >
-            Reset Demo Data
-          </button>
+          {dataMode === 'cloud' && userEmail ? (
+            <div className="flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold">
+                <Cloud className="w-3 h-3" />
+                <span className="hidden md:inline max-w-[140px] truncate">{userEmail}</span>
+                <span className="md:hidden">Live Cloud</span>
+              </span>
+              <button
+                onClick={() => onToggleMode('demo')}
+                title="Switch back to Demo mode"
+                className="text-[11px] text-[#D5DFDA]/80 hover:text-white px-2 py-0.5 rounded border border-white/10 hover:border-white/30 transition-colors cursor-pointer"
+              >
+                Demo
+              </button>
+              <button
+                onClick={onSignOut}
+                title="Sign out"
+                className="text-[11px] text-[#D5DFDA]/80 hover:text-white px-2 py-0.5 rounded border border-white/10 hover:border-white/30 transition-colors cursor-pointer inline-flex items-center gap-1"
+              >
+                <LogOut className="w-3 h-3" />
+                <span className="hidden sm:inline">Sign Out</span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-1.5">
+              {userEmail ? (
+                <button
+                  onClick={() => onToggleMode('cloud')}
+                  className="text-[11px] px-2.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
+                >
+                  <Cloud className="w-3 h-3" />
+                  <span>Live Cloud</span>
+                </button>
+              ) : (
+                <button
+                  onClick={onOpenAuth}
+                  className="text-[11px] px-2.5 py-0.5 rounded bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#C9A86A] hover:bg-[#C9A86A]/25 font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
+                >
+                  <LogIn className="w-3 h-3" />
+                  <span>Cloud Sign In</span>
+                </button>
+              )}
+              <button
+                onClick={onResetData}
+                title="Reset demo data to initial defaults"
+                className="text-[11px] text-[#D5DFDA]/80 hover:text-white px-2 py-0.5 rounded border border-white/10 hover:border-white/30 transition-colors cursor-pointer"
+              >
+                Reset Demo
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

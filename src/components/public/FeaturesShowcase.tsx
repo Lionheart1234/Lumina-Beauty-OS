@@ -15,9 +15,9 @@ export const FeaturesShowcase: React.FC = () => {
 
   const features = {
     busy: {
-      title: 'Backbar Pro™: Demand Accelerator & Slot Masking',
-      badge: 'Exclusive to Lumina (Not on Legacy Platforms)',
-      desc: 'Legacy beauty apps display your wide-open calendar to the public, inadvertently making new or growing professionals look slow. Backbar Pro™ intelligently masks a configurable percentage of open slots from your public booking microsite—engineering high-demand perception, scarcity, and instant client urgency.',
+      title: 'Full Book Mode™: Demand Accelerator & Slot Masking',
+      badge: 'Exclusive to nextkept. (Not on Legacy Platforms)',
+      desc: 'Legacy beauty apps display your wide-open calendar to the public, inadvertently making new or growing professionals look slow. Full Book Mode™ intelligently masks a configurable percentage of open slots from your public booking microsite—engineering high-demand perception, scarcity, and instant client urgency.',
       bullets: [
         'Configurable Look-Busy Modes: Conservative (30% masked), Moderate (50% masked), or High-Demand Exclusive (2-3 coveted slots/day)',
         'Optional "Only 2 slots remaining today!" FOMO banner on your client booking microsite',
@@ -65,9 +65,9 @@ export const FeaturesShowcase: React.FC = () => {
     microsite: {
       title: 'Your Own Personalized Booking Website',
       badge: 'Personalized Web Presence',
-      desc: 'Every subscriber receives a mobile-optimized, luxury booking microsite featuring their branding, portfolio photos, customizable service menu, custom intake waivers, and Backbar Pro scarcity controls.',
+      desc: 'Every subscriber receives a mobile-optimized, luxury booking microsite featuring their branding, portfolio photos, customizable service menu, custom intake waivers, and Full Book Mode™ scarcity controls.',
       bullets: [
-        'Custom vanity handle (e.g. lumina.app/glow-skin)',
+        'Custom vanity handle (e.g. nextkept.app/glow-skin)',
         'Customizable pre-service intake waivers & signature pad',
         'Mobile-first client experience designed to maximize booking conversion',
         'Direct 1-tap add to Google and Apple Calendars'
@@ -117,7 +117,7 @@ export const FeaturesShowcase: React.FC = () => {
             }`}
           >
             <Flame className="w-4 h-4 text-[#C9A86A]" />
-            <span>Backbar Pro™ (Look Busy)</span>
+            <span>Full Book Mode™ (Look Busy)</span>
           </button>
 
           <button
@@ -217,7 +217,7 @@ export const FeaturesShowcase: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07130E] via-transparent to-transparent"></div>
                 <div className="absolute bottom-4 left-4 right-4 p-3 bg-[#07130E]/95 backdrop-blur-md rounded-xl border border-white/10 text-xs text-[#D5DFDA] flex items-center justify-between">
-                  <span className="font-bold text-[#C9A86A]">Lumina Beauty OS</span>
+                  <span className="font-bold text-[#C9A86A]">nextkept. Beauty OS</span>
                   <span className="text-[#D5DFDA]/70">Included in all plans</span>
                 </div>
               </div>

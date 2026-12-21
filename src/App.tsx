@@ -1,9 +1,22 @@
-import React, { useState, useEffect } from 'react';
-import { ActiveRole, Appointment, BusinessProfile, Client, RetailProduct, Service, Transaction, AppointmentStatus } from './types';
+import { useState, useEffect, useCallback } from 'react';
+import {
+  ActiveRole,
+  Appointment,
+  BusinessProfile,
+  Client,
+  Provider,
+  RetailProduct,
+  Service,
+  Transaction,
+  AppointmentStatus,
+} from './types';
 import { storageService } from './services/storage';
+import { supabaseStorageService } from './services/supabaseStorage';
+import { useAuth } from './context/AuthContext';
 
 // Top Role Switcher Bar
 import { RoleSwitcherBar } from './components/common/RoleSwitcherBar';
+import { AuthModal } from './components/auth/AuthModal';
 
 // Public Marketing Site Components
 import { PublicNavbar } from './components/public/PublicNavbar';
@@ -27,80 +40,154 @@ import { BusinessSettings } from './components/dashboard/BusinessSettings';
 import { BookingMicrosite } from './components/booking/BookingMicrosite';
 import { DirectoryView } from './components/marketplace/DirectoryView';
 
+const FALLBACK_BUSINESS: BusinessProfile = {
+  id: 'biz_default',
+  name: 'nextkept. Studio',
+  handle: 'nextkept-studio',
+  tier: 'solo',
+  planPrice: 39.99,
+  category: 'Esthetics',
+  tagline: 'Premier wellness and beauty care.',
+  bio: 'Professional studio providing custom treatments.',
+  phone: '(555) 000-0000',
+  email: 'hello@nextkept.app',
+  address: '100 Main St',
+  city: 'Valdosta',
+  state: 'GA',
+  zip: '31601',
+  rating: 5.0,
+  reviewCount: 1,
+  coverImage:
+    'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
+  avatar:
+    'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80',
+  accentColor: '#C9A86A',
+  bookingApprovalMode: 'requires_approval',
+  depositRequired: true,
+  depositPercentage: 25,
+  cancellationHours: 24,
+  amenities: ['Private Suite'],
+  lookBusyMode: 'moderate',
+  showScarcityBadge: true,
+  customWaiverTitle: 'Standard Client Consultation & Service Release',
+  customWaiverText:
+    'I confirm that I have disclosed all active medical conditions and allergies truthfully.',
+  requireSignature: true,
+  intakeFields: [
+    {
+      id: 'fld_goals',
+      label: 'Primary Skin / Service Goals',
+      type: 'text',
+      required: true,
+      enabled: true,
+    },
+  ],
+};
+
 export function App() {
+  const { user, dataMode, setDataMode, signOut, isConfigured } = useAuth();
+
   // Navigation & Role State
   const [activeRole, setActiveRole] = useState<ActiveRole>('public_marketing');
   const [currentHandle, setCurrentHandle] = useState<string>('glow-skin');
   const [dashboardTab, setDashboardTab] = useState<DashboardTab>('calendar');
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const [posAppointment, setPosAppointment] = useState<Appointment | null>(null);
+  const [syncLoading, setSyncLoading] = useState(false);
+  const [syncError, setSyncError] = useState<string | null>(null);
 
   // Reactive Data Store State
   const [businesses, setBusinesses] = useState<BusinessProfile[]>([]);
+  const [providers, setProviders] = useState<Provider[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [clients, setClients] = useState<Client[]>([]);
   const [services, setServices] = useState<Service[]>([]);
   const [products, setProducts] = useState<RetailProduct[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
 
-  const refreshData = () => {
-    setBusinesses(storageService.getBusinesses());
-    setAppointments(storageService.getAppointments());
-    setClients(storageService.getClients());
-    setServices(storageService.getServices());
-    setProducts(storageService.getProducts());
-    setTransactions(storageService.getTransactions());
-  };
+  // Support direct public booking links like ?book=my-studio
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const bookHandle = params.get('book');
+    if (bookHandle) {
+      setCurrentHandle(bookHandle);
+      setActiveRole('client_booking');
+      if (isConfigured) {
+        setDataMode('cloud');
+      }
+    }
+  }, [isConfigured, setDataMode]);
+
+  const refreshData = useCallback(async () => {
+    setSyncError(null);
+
+    if (dataMode === 'demo' || !isConfigured) {
+      setBusinesses(storageService.getBusinesses());
+      setProviders(storageService.getProviders());
+      setAppointments(storageService.getAppointments());
+      setClients(storageService.getClients());
+      setServices(storageService.getServices());
+      setProducts(storageService.getProducts());
+      setTransactions(storageService.getTransactions());
+      return;
+    }
+
+    setSyncLoading(true);
+    try {
+      const [bizList, provList, srvList] = await Promise.all([
+        supabaseStorageService.getBusinesses(),
+        supabaseStorageService.getProviders(),
+        supabaseStorageService.getServices(),
+      ]);
+
+      setBusinesses(bizList);
+      setProviders(provList);
+      setServices(srvList);
+
+      // Only signed-in owners can read private tables (RLS enforced)
+      if (user) {
+        const [aptList, clientList, prodList, txList] = await Promise.all([
+          supabaseStorageService.getAppointments(),
+          supabaseStorageService.getClients(),
+          supabaseStorageService.getProducts(),
+          supabaseStorageService.getTransactions(),
+        ]);
+        setAppointments(aptList);
+        setClients(clientList);
+        setProducts(prodList);
+        setTransactions(txList);
+
+        // Select the owner's first business if currentHandle isn't in cloud list
+        if (bizList.length > 0 && !bizList.some((b) => b.handle === currentHandle)) {
+          setCurrentHandle(bizList[0].handle);
+        }
+      } else {
+        setAppointments([]);
+        setClients([]);
+        setProducts([]);
+        setTransactions([]);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to load cloud data.';
+      setSyncError(msg);
+      console.error('Supabase sync error:', err);
+    } finally {
+      setSyncLoading(false);
+    }
+  }, [dataMode, isConfigured, user, currentHandle]);
 
   useEffect(() => {
     refreshData();
-  }, []);
+  }, [refreshData]);
 
-  // Current Business & Providers
+  // Current Business & Scoped Slices
   const currentBusiness =
     businesses.find((b) => b.handle.toLowerCase() === currentHandle.toLowerCase()) ||
-    businesses[0] || {
-      id: 'biz_default',
-      name: 'Lumina Studio',
-      handle: 'lumina-studio',
-      tier: 'solo',
-      planPrice: 39.99,
-      category: 'Esthetics',
-      tagline: 'Premier wellness and beauty care.',
-      bio: 'Professional studio providing custom treatments.',
-      phone: '(555) 000-0000',
-      email: 'hello@lumina.app',
-      address: '100 Main St',
-      city: 'Valdosta',
-      state: 'GA',
-      zip: '31601',
-      rating: 5.0,
-      reviewCount: 1,
-      coverImage: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
-      avatar: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80',
-      accentColor: '#C9A86A',
-      bookingApprovalMode: 'requires_approval',
-      depositRequired: true,
-      depositPercentage: 25,
-      cancellationHours: 24,
-      amenities: ['Private Suite'],
-      lookBusyMode: 'moderate',
-      showScarcityBadge: true,
-      customWaiverTitle: 'Standard Client Consultation & Service Release',
-      customWaiverText: 'I confirm that I have disclosed all active medical conditions and allergies truthfully.',
-      requireSignature: true,
-      intakeFields: [
-        {
-          id: 'fld_goals',
-          label: 'Primary Skin / Service Goals',
-          type: 'text',
-          required: true,
-          enabled: true
-        }
-      ]
-    };
+    businesses[0] ||
+    FALLBACK_BUSINESS;
 
-  const currentProviders = storageService.getProviders(currentBusiness.id);
+  const currentProviders = providers.filter((p) => p.businessId === currentBusiness.id);
   const currentServices = services.filter((s) => s.businessId === currentBusiness.id);
   const currentClients = clients.filter((c) => c.businessId === currentBusiness.id);
   const currentTransactions = transactions.filter((t) => t.businessId === currentBusiness.id);
@@ -110,55 +197,106 @@ export function App() {
     (a) => a.businessId === currentBusiness.id && a.status === 'pending_approval'
   ).length;
 
+  const runMutation = async (fn: () => Promise<void>) => {
+    setSyncError(null);
+    try {
+      await fn();
+      await refreshData();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Action failed.';
+      setSyncError(msg);
+      alert(msg);
+    }
+  };
+
   // Appointment Status Updates (Accept / Decline)
   const handleUpdateAppointmentStatus = (
     appointmentId: string,
     status: AppointmentStatus,
     reason?: string
   ) => {
+    if (dataMode === 'cloud') {
+      void runMutation(() =>
+        supabaseStorageService.updateAppointmentStatus(appointmentId, status, reason)
+      );
+      return;
+    }
     storageService.updateAppointmentStatus(appointmentId, status, reason);
-    refreshData();
+    void refreshData();
   };
 
   // Create Walk-in / Phone Appointment
   const handleCreateAppointment = (apt: Appointment) => {
+    if (dataMode === 'cloud') {
+      void runMutation(() => supabaseStorageService.createAppointment(apt));
+      return;
+    }
     storageService.createAppointment(apt);
-    refreshData();
+    void refreshData();
   };
 
-  // Client booking from microsite
+  // Client booking from microsite (uses secure guest RPC in cloud mode)
   const handleClientBooking = (apt: Appointment) => {
+    if (dataMode === 'cloud') {
+      void runMutation(async () => {
+        await supabaseStorageService.createPublicBooking(apt);
+      });
+      return;
+    }
     storageService.createAppointment(apt);
-    refreshData();
+    void refreshData();
   };
 
   // Complete POS Transaction
   const handleCompleteTransaction = (tx: Transaction) => {
+    if (dataMode === 'cloud') {
+      void runMutation(async () => {
+        await supabaseStorageService.recordTransaction(tx);
+        if (tx.appointmentId) {
+          await supabaseStorageService.updateAppointmentStatus(tx.appointmentId, 'completed');
+        }
+      });
+      return;
+    }
     storageService.recordTransaction(tx);
     if (tx.appointmentId) {
       storageService.updateAppointmentStatus(tx.appointmentId, 'completed');
     }
-    refreshData();
+    void refreshData();
   };
 
   // Update Business Settings
   const handleUpdateBusinessProfile = (updated: BusinessProfile) => {
+    if (dataMode === 'cloud' && user) {
+      void runMutation(() => supabaseStorageService.updateBusiness(updated, user.id));
+      return;
+    }
     storageService.updateBusiness(updated);
-    refreshData();
+    void refreshData();
+  };
+
+  // Create Business (from OnboardingModal)
+  const handleCreateBusiness = async (newBiz: BusinessProfile) => {
+    if (dataMode === 'cloud' && user) {
+      await supabaseStorageService.addBusiness(newBiz, user.id);
+      await refreshData();
+      return;
+    }
+    storageService.addBusiness(newBiz);
+    await refreshData();
   };
 
   // Reset Demo Data
   const handleResetData = () => {
     if (window.confirm('Reset all demo data back to fresh defaults?')) {
       storageService.resetAll();
-      refreshData();
+      void refreshData();
       alert('Demo data restored to initial state.');
     }
   };
 
   // Business Created via Onboarding Wizard
   const handleBusinessCreated = (newHandle: string, isSalon: boolean) => {
-    refreshData();
     setCurrentHandle(newHandle);
     setActiveRole(isSalon ? 'salon_dashboard' : 'solo_dashboard');
     setDashboardTab('calendar');
@@ -166,17 +304,25 @@ export function App() {
 
   const handleSelectRole = (role: ActiveRole) => {
     setActiveRole(role);
-    if (role === 'solo_dashboard') {
-      setCurrentHandle('glow-skin');
-    } else if (role === 'salon_dashboard') {
-      setCurrentHandle('the-crown');
+    if (dataMode === 'demo') {
+      if (role === 'solo_dashboard') {
+        setCurrentHandle('glow-skin');
+      } else if (role === 'salon_dashboard') {
+        setCurrentHandle('the-crown');
+      }
     }
   };
 
+  const isCloudEmpty =
+    dataMode === 'cloud' &&
+    user &&
+    !syncLoading &&
+    businesses.length === 0 &&
+    (activeRole === 'solo_dashboard' || activeRole === 'salon_dashboard');
+
   return (
     <div className="min-h-screen bg-[#07130E] text-slate-100 flex flex-col font-sans selection:bg-[#C9A86A]/30 selection:text-white">
-      
-      {/* 1. Developer / Client Multi-Role Simulation Quick-Bar */}
+      {/* 1. Top Role Switcher & Cloud Status Bar */}
       <RoleSwitcherBar
         activeRole={activeRole}
         onSelectRole={handleSelectRole}
@@ -185,7 +331,29 @@ export function App() {
         currentHandle={currentHandle}
         onSelectHandle={(h) => setCurrentHandle(h)}
         handles={businesses.map((b) => ({ handle: b.handle, name: b.name }))}
+        dataMode={dataMode}
+        userEmail={user?.email}
+        onOpenAuth={() => setShowAuthModal(true)}
+        onSignOut={() => {
+          void signOut();
+        }}
+        onToggleMode={(mode) => setDataMode(mode)}
       />
+
+      {/* Cloud Sync Error Banner */}
+      {syncError && (
+        <div className="bg-red-950/90 border-b border-red-500/40 px-4 py-2 text-xs text-red-200 flex items-center justify-between">
+          <span>
+            <strong>Cloud Sync Notice:</strong> {syncError}
+          </span>
+          <button
+            onClick={() => setSyncError(null)}
+            className="text-red-300 hover:text-white underline ml-4 cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* 2. Public Marketing Website View */}
       {activeRole === 'public_marketing' && (
@@ -193,6 +361,8 @@ export function App() {
           <PublicNavbar
             onOpenOnboarding={() => setShowOnboarding(true)}
             onNavigateToRole={(r) => handleSelectRole(r)}
+            onOpenAuth={() => setShowAuthModal(true)}
+            isSignedIn={Boolean(user)}
           />
 
           <main className="flex-1">
@@ -212,17 +382,43 @@ export function App() {
           {/* Footer */}
           <footer className="border-t border-[#1B362A] bg-[#07130E] py-12 text-center text-xs text-[#D5DFDA]/60 space-y-3">
             <div className="flex items-center justify-center gap-2 font-bold text-white text-sm">
-              <span className="w-6 h-6 rounded-lg gold-gradient-bg text-[#07130E] flex items-center justify-center text-xs font-bold">L</span>
-              <span>LUMINA BEAUTY OS</span>
+              <span className="w-6 h-6 rounded-lg gold-gradient-bg text-[#07130E] flex items-center justify-center text-xs font-black">
+                n.
+              </span>
+              <span className="tracking-tight text-base">nextkept<span className="text-[#C9A86A]">.</span></span>
             </div>
-            <p>Modern, affordable business management and online scheduling for the beauty and wellness industry.</p>
-            <p className="text-[#C9A86A] font-mono font-semibold">Solo $39.99/mo • Salon & Teams $59.99/mo • Backbar Pro™ Demand Engine</p>
+            <p>
+              Modern, affordable business management and online scheduling for the beauty and
+              wellness industry.
+            </p>
+            <p className="text-[#C9A86A] font-mono font-semibold">
+              Solo $39.99/mo • Salon & Teams $59.99/mo • Full Book Mode™ Demand Engine
+            </p>
           </footer>
         </div>
       )}
 
-      {/* 3. Professional Business Management Dashboard (Solo or Salon) */}
-      {(activeRole === 'solo_dashboard' || activeRole === 'salon_dashboard') && (
+      {/* 3. First-time Cloud Account Prompt (no studios created yet) */}
+      {isCloudEmpty && (
+        <div className="flex-1 flex items-center justify-center p-6">
+          <div className="max-w-md w-full rounded-3xl bg-[#0D221A] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
+            <h2 className="text-2xl font-bold text-white">Welcome to Your Live Cloud Studio</h2>
+            <p className="text-sm text-[#D5DFDA]/80">
+              You are signed in as <span className="text-[#C9A86A] font-mono">{user?.email}</span>.
+              Create your first business profile to start accepting real bookings.
+            </p>
+            <button
+              onClick={() => setShowOnboarding(true)}
+              className="w-full py-3 rounded-xl gold-gradient-bg text-[#07130E] font-extrabold text-sm cursor-pointer hover:brightness-105"
+            >
+              Create My Business Profile
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 4. Professional Business Management Dashboard (Solo or Salon) */}
+      {(activeRole === 'solo_dashboard' || activeRole === 'salon_dashboard') && !isCloudEmpty && (
         <DashboardLayout
           business={currentBusiness}
           activeTab={dashboardTab}
@@ -249,8 +445,12 @@ export function App() {
             <ClientManager
               clients={currentClients}
               onSaveClient={(cl) => {
+                if (dataMode === 'cloud') {
+                  void runMutation(() => supabaseStorageService.saveClient(cl));
+                  return;
+                }
                 storageService.saveClient(cl);
-                refreshData();
+                void refreshData();
               }}
             />
           )}
@@ -259,16 +459,28 @@ export function App() {
             <ServiceCatalog
               services={currentServices}
               onAddService={(srv) => {
+                if (dataMode === 'cloud') {
+                  void runMutation(() => supabaseStorageService.addService(srv));
+                  return;
+                }
                 storageService.addService(srv);
-                refreshData();
+                void refreshData();
               }}
               onUpdateService={(srv) => {
+                if (dataMode === 'cloud') {
+                  void runMutation(() => supabaseStorageService.updateService(srv));
+                  return;
+                }
                 storageService.updateService(srv);
-                refreshData();
+                void refreshData();
               }}
               onDeleteService={(id) => {
+                if (dataMode === 'cloud') {
+                  void runMutation(() => supabaseStorageService.deleteService(id));
+                  return;
+                }
                 storageService.deleteService(id);
-                refreshData();
+                void refreshData();
               }}
             />
           )}
@@ -291,17 +503,11 @@ export function App() {
           )}
 
           {dashboardTab === 'team' && (
-            <TeamManager
-              business={currentBusiness}
-              providers={currentProviders}
-            />
+            <TeamManager business={currentBusiness} providers={currentProviders} />
           )}
 
           {dashboardTab === 'analytics' && (
-            <AnalyticsReports
-              business={currentBusiness}
-              transactions={currentTransactions}
-            />
+            <AnalyticsReports business={currentBusiness} transactions={currentTransactions} />
           )}
 
           {dashboardTab === 'settings' && (
@@ -313,7 +519,7 @@ export function App() {
         </DashboardLayout>
       )}
 
-      {/* 4. Client Booking Microsite View */}
+      {/* 5. Client Booking Microsite View */}
       {activeRole === 'client_booking' && (
         <BookingMicrosite
           business={currentBusiness}
@@ -324,7 +530,7 @@ export function App() {
         />
       )}
 
-      {/* 5. Searchable Public Discovery Marketplace View */}
+      {/* 6. Searchable Public Discovery Marketplace View */}
       {activeRole === 'marketplace' && (
         <DirectoryView
           businesses={businesses}
@@ -339,9 +545,19 @@ export function App() {
       <OnboardingModal
         isOpen={showOnboarding}
         onClose={() => setShowOnboarding(false)}
+        onCreateBusiness={handleCreateBusiness}
         onBusinessCreated={handleBusinessCreated}
       />
 
+      {/* Cloud Auth Modal */}
+      <AuthModal
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+        onAuthSuccess={() => {
+          setActiveRole('solo_dashboard');
+          setDashboardTab('calendar');
+        }}
+      />
     </div>
   );
 }

@@ -17,9 +17,9 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
   // Competitor comparison estimates:
   // Vagaro: $30 base + $10 website + $10 forms + $10 custom booking + staff add-ons = ~$80/mo minimum
   // Fresha: 20% on ~25% new clients = 0.20 * (monthlyRevenue * 0.25) = 5% of gross revenue = $600/mo!
-  const luminaAnnualCost = 39.99 * 12;
+  const nextkeptAnnualCost = 39.99 * 12;
   const competitorTypicalAnnualCost = (monthlyRevenue * 0.035 * 12) + (50 * 12);
-  const annualSavings = Math.max(1200, Math.round(competitorTypicalAnnualCost - luminaAnnualCost));
+  const annualSavings = Math.max(1200, Math.round(competitorTypicalAnnualCost - nextkeptAnnualCost));
 
   return (
     <section id="pricing" className="py-20 md:py-28 bg-[#07130E] border-t border-[#1B362A] relative">
@@ -71,7 +71,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
-                  <span><strong>Backbar Pro™ Demand Engine:</strong> Mask open slots to appear booked-out & busy</span>
+                  <span><strong>Full Book Mode™ Demand Engine:</strong> Mask open slots to appear booked-out & busy</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
@@ -79,7 +79,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
-                  <span><strong>Personal Booking Microsite:</strong> Branded handle (e.g. <code>lumina.app/glow-skin</code>)</span>
+                  <span><strong>Personal Booking Microsite:</strong> Branded handle (e.g. <code>nextkept.app/glow-skin</code>)</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
@@ -146,7 +146,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
-                  <span><strong>Backbar Pro™ for All Chairs:</strong> Individual or salon-wide look-busy buffers</span>
+                  <span><strong>Full Book Mode™ for All Chairs:</strong> Individual or salon-wide look-busy buffers</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
@@ -239,7 +239,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 rounded-xl bg-[#091712] border border-white/20 shadow-xl flex justify-between items-center shadow-md">
                 <div>
-                  <p className="font-bold text-white text-sm">Lumina Solo</p>
+                  <p className="font-bold text-white text-sm">nextkept. Solo</p>
                   <p className="text-[#D5DFDA]">Flat $39.99/mo • 0% platform take</p>
                 </div>
                 <span className="font-mono font-bold text-[#C9A86A] text-sm">$479.88 / yr</span>

@@ -77,7 +77,7 @@ export const DashboardLayout: React.FC<Props> = ({
     { id: 'forms', label: 'Custom Intake & Waivers', icon: FileCheck2, badge: null },
     { id: 'team', label: business.tier === 'salon' ? 'Team & Booth Renters' : 'Staff & Renters', icon: Building, badge: null },
     { id: 'analytics', label: 'Reports & Revenue', icon: BarChart3, badge: null },
-    { id: 'settings', label: 'Policies & Backbar Pro™', icon: Settings, badge: null },
+    { id: 'settings', label: 'Policies & Full Book Mode™', icon: Settings, badge: null },
   ];
 
   return (

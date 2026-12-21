@@ -61,7 +61,7 @@ export const BookingMicrosite: React.FC<Props> = ({
     '05:00 PM'
   ];
 
-  // Backbar Pro™ Demand Engine: Mask slots based on pro's lookBusyMode setting
+  // Full Book Mode™ Demand Engine: Mask slots based on pro's lookBusyMode setting
   const getVisibleSlots = () => {
     const mode = business.lookBusyMode || 'off';
     if (mode === 'off') {
@@ -128,9 +128,9 @@ export const BookingMicrosite: React.FC<Props> = ({
     if (!submittedApt) return;
     const icsContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Lumina Beauty OS//Booking Confirmation//EN
+PRODID:-//nextkept.//Booking Confirmation//EN
 BEGIN:VEVENT
-UID:${submittedApt.id}@lumina.beauty
+UID:${submittedApt.id}@nextkept.app
 DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z
 SUMMARY:${submittedApt.serviceNames.join(', ')} with ${submittedApt.providerName}
 DESCRIPTION:Confirmed booking at ${business.name}. Address: ${business.address}, ${business.city}.
@@ -349,7 +349,7 @@ END:VCALENDAR`;
               </div>
             </div>
 
-            {/* Backbar Pro Scarcity Notice */}
+            {/* Full Book Mode Scarcity Notice */}
             {business.showScarcityBadge && (
               <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-between text-xs text-amber-200">
                 <div className="flex items-center gap-2">

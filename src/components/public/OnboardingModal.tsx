@@ -1,22 +1,29 @@
 import React, { useState } from 'react';
-import { X, Sparkles, ArrowRight, ShieldCheck, Building2, User, Flame } from 'lucide-react';
+import { X, Sparkles, ArrowRight, ShieldCheck, Building2, User, Flame, AlertCircle } from 'lucide-react';
 import { BusinessProfile, PlanTier, LookBusyMode } from '../../types';
-import { storageService } from '../../services/storage';
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
+  onCreateBusiness: (biz: BusinessProfile) => Promise<void>;
   onBusinessCreated: (newHandle: string, isSalon: boolean) => void;
 }
 
-export const OnboardingModal: React.FC<Props> = ({ isOpen, onClose, onBusinessCreated }) => {
+export const OnboardingModal: React.FC<Props> = ({
+  isOpen,
+  onClose,
+  onCreateBusiness,
+  onBusinessCreated,
+}) => {
   const [tier, setTier] = useState<PlanTier>('solo');
   const [businessName, setBusinessName] = useState('');
   const [category, setCategory] = useState('Esthetics & Skincare');
   const [handle, setHandle] = useState('');
   const [email, setEmail] = useState('');
-  const [approvalMode, setApprovalMode] = useState<'requires_approval' | 'instant'>('requires_approval');
+  const [approvalMode] = useState<'requires_approval' | 'instant'>('requires_approval');
   const [lookBusyMode, setLookBusyMode] = useState<LookBusyMode>('moderate');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
@@ -26,9 +33,11 @@ export const OnboardingModal: React.FC<Props> = ({ isOpen, onClose, onBusinessCr
     setHandle(slug);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!businessName.trim() || !handle.trim()) return;
+    if (!businessName.trim() || !handle.trim() || submitting) return;
+    setError(null);
+    setSubmitting(true);
 
     const newBiz: BusinessProfile = {
       id: `biz_${Date.now()}`,
@@ -78,9 +87,18 @@ export const OnboardingModal: React.FC<Props> = ({ isOpen, onClose, onBusinessCr
       ]
     };
 
-    storageService.addBusiness(newBiz);
-    onBusinessCreated(newBiz.handle, tier === 'salon');
-    onClose();
+    try {
+      await onCreateBusiness(newBiz);
+      onBusinessCreated(newBiz.handle, tier === 'salon');
+      setBusinessName('');
+      setHandle('');
+      setEmail('');
+      onClose();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not create business.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -188,7 +206,7 @@ export const OnboardingModal: React.FC<Props> = ({ isOpen, onClose, onBusinessCr
                   Custom Booking URL Handle
                 </label>
                 <div className="flex items-center bg-[#07130E] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-[#D5DFDA]/60">
-                  <span className="select-none text-[#D5DFDA]/40">lumina.app/</span>
+                  <span className="select-none text-[#D5DFDA]/40">nextkept.app/</span>
                   <input
                     type="text"
                     required
@@ -201,11 +219,11 @@ export const OnboardingModal: React.FC<Props> = ({ isOpen, onClose, onBusinessCr
               </div>
             </div>
 
-            {/* Backbar Pro™ Look Busy Option */}
+            {/* Full Book Mode™ Look Busy Option */}
             <div>
               <label className="block text-xs font-medium text-white mb-1 flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-[#C9A86A]" />
-                <span>Backbar Pro™ Demand Mode (Mask Open Slots)</span>
+                <span>Full Book Mode™ (Mask Open Slots)</span>
               </label>
               <select
                 value={lookBusyMode}
@@ -220,13 +238,20 @@ export const OnboardingModal: React.FC<Props> = ({ isOpen, onClose, onBusinessCr
             </div>
           </div>
 
+          {error && (
+            <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{error}</span>
+            </div>
+          )}
+
           <div className="pt-2">
             <button
               type="submit"
-              disabled={!businessName.trim() || !handle.trim()}
+              disabled={!businessName.trim() || !handle.trim() || submitting}
               className="w-full py-3.5 px-4 rounded-xl gold-gradient-bg text-[#07130E] font-extrabold text-sm transition-all shadow-lg shadow-[#C9A86A]/20 flex items-center justify-center gap-2 cursor-pointer hover:brightness-105 disabled:opacity-50"
             >
-              <span>Create Business & Open Dashboard</span>
+              <span>{submitting ? 'Creating Studio...' : 'Create Business & Open Dashboard'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <p className="text-[11px] text-center text-[#D5DFDA]/70 mt-2 flex items-center justify-center gap-1.5">
