@@ -1,6 +1,22 @@
 import React, { useState } from 'react';
-import { X, Sparkles, ArrowRight, ShieldCheck, Building2, User, Flame, AlertCircle, ChevronDown, Check } from 'lucide-react';
-import { BusinessProfile, PlanTier, LookBusyMode } from '../../types';
+import { X, Sparkles, ArrowRight, ShieldCheck, Building2, User, Flame, AlertCircle, ChevronDown, Check, Award, Upload } from 'lucide-react';
+import { BusinessProfile, PlanTier, LookBusyMode, ProfessionalLicense } from '../../types';
+
+const US_STATES = [
+  'AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD',
+  'MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC',
+  'SD','TN','TX','UT','VT','VA','WA','WV','WI','WY','DC'
+];
+
+const LICENSE_TYPES = [
+  'Esthetics / Skincare License',
+  'Cosmetology License',
+  'Tattoo / Body Art Permit',
+  'Permanent Makeup (PMU) License',
+  'Master Barber License',
+  'Nail Technician License',
+  'Massage Therapy License (LMT)',
+];
 
 const SPECIALTY_OPTIONS = [
   'Esthetics & Skincare',
@@ -44,8 +60,28 @@ export const OnboardingModal: React.FC<Props> = ({
   const [email, setEmail] = useState('');
   const [approvalMode] = useState<'requires_approval' | 'instant'>('requires_approval');
   const [lookBusyMode, setLookBusyMode] = useState<LookBusyMode>('moderate');
+  const [licenseType, setLicenseType] = useState(LICENSE_TYPES[0]);
+  const [issuingState, setIssuingState] = useState('GA');
+  const [licenseNumber, setLicenseNumber] = useState('');
+  const [licenseExpiration, setLicenseExpiration] = useState('2028-12-31');
+  const [licenseDocName, setLicenseDocName] = useState<string>('');
+  const [licenseDocDataUrl, setLicenseDocDataUrl] = useState<string>('');
+  const [licenseAttested, setLicenseAttested] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleLicenseFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setLicenseDocName(file.name);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string' && reader.result.length < 400000) {
+        setLicenseDocDataUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   if (!isOpen) return null;
 
@@ -58,8 +94,28 @@ export const OnboardingModal: React.FC<Props> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!businessName.trim() || !handle.trim() || submitting) return;
+    if (!licenseNumber.trim() || !licenseAttested) {
+      setError('Please enter your professional license/permit number and confirm the license attestation.');
+      return;
+    }
+    const todayIso = new Date().toISOString().split('T')[0];
+    if (licenseExpiration && licenseExpiration < todayIso) {
+      setError('Your professional license expiration date appears to be in the past. Please enter a valid active date.');
+      return;
+    }
     setError(null);
     setSubmitting(true);
+
+    const licenseInfo: ProfessionalLicense = {
+      licenseType,
+      licenseNumber: licenseNumber.trim().toUpperCase(),
+      issuingState,
+      expirationDate: licenseExpiration,
+      documentName: licenseDocName || undefined,
+      documentDataUrl: licenseDocDataUrl || undefined,
+      status: 'pending_review',
+      submittedAt: new Date().toISOString(),
+    };
 
     const combinedCategory = selectedCategories.join(', ');
 
@@ -112,7 +168,8 @@ export const OnboardingModal: React.FC<Props> = ({
           required: false,
           enabled: true
         }
-      ]
+      ],
+      licenseVerification: licenseInfo
     };
 
     try {
@@ -131,7 +188,7 @@ export const OnboardingModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in">
-      <div className="relative w-full max-w-xl rounded-3xl bg-[#10261E] border border-white/20 p-6 md:p-8 shadow-2xl text-white">
+      <div className="relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#10261E] border border-white/20 p-6 md:p-8 shadow-2xl text-white">
         
         {/* Close Button */}
         <button
@@ -360,6 +417,96 @@ export const OnboardingModal: React.FC<Props> = ({
                 <option value="off">Open Calendar: Show 100% of available slots</option>
               </select>
             </div>
+            {/* Step 3: Professional License Verification */}
+            <div className="p-4 rounded-2xl bg-[#0A0A0B] border border-[#C9A86A]/35 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-bold text-[#C9A86A] uppercase tracking-wider flex items-center gap-1.5">
+                  <Award className="w-4 h-4" />
+                  <span>3. Professional License Verification</span>
+                </label>
+                <span className="text-[10px] font-semibold text-[#D8D1C5]/70">Required for Pro Accounts</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[11px] font-medium text-white mb-1">License / Permit Type *</label>
+                  <select
+                    value={licenseType}
+                    onChange={(e) => setLicenseType(e.target.value)}
+                    className="w-full bg-[#10261E] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C9A86A]"
+                  >
+                    {LICENSE_TYPES.map((lt) => (
+                      <option key={lt} value={lt}>{lt}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-medium text-white mb-1">Issuing State *</label>
+                  <select
+                    value={issuingState}
+                    onChange={(e) => setIssuingState(e.target.value)}
+                    className="w-full bg-[#10261E] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C9A86A]"
+                  >
+                    {US_STATES.map((st) => (
+                      <option key={st} value={st}>{st}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-medium text-white mb-1">License / Permit Number *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. ES-104829 or BA-20419"
+                    value={licenseNumber}
+                    onChange={(e) => setLicenseNumber(e.target.value)}
+                    className="w-full bg-[#10261E] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono placeholder-[#F5F1E8]/40 focus:outline-none focus:border-[#C9A86A]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-medium text-white mb-1">Expiration Date *</label>
+                  <input
+                    type="date"
+                    required
+                    value={licenseExpiration}
+                    onChange={(e) => setLicenseExpiration(e.target.value)}
+                    className="w-full bg-[#10261E] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C9A86A]"
+                  />
+                </div>
+              </div>
+
+              <label className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-dashed border-white/20 hover:border-[#C9A86A] bg-[#0C1B15] text-[11px] text-[#D8D1C5] cursor-pointer transition-colors">
+                <span className="flex items-center gap-2 truncate">
+                  <Upload className="w-3.5 h-3.5 text-[#C9A86A] shrink-0" />
+                  <span className="truncate">
+                    {licenseDocName ? `Attached: ${licenseDocName}` : 'Upload photo or PDF of State License / Permit (optional)'}
+                  </span>
+                </span>
+                <span className="text-[#C9A86A] font-semibold shrink-0">Browse</span>
+                <input
+                  type="file"
+                  accept="image/*,.pdf"
+                  className="hidden"
+                  onChange={handleLicenseFileUpload}
+                />
+              </label>
+
+              <label className="flex items-start gap-2 text-[11px] text-[#D8D1C5] cursor-pointer">
+                <input
+                  type="checkbox"
+                  required
+                  checked={licenseAttested}
+                  onChange={(e) => setLicenseAttested(e.target.checked)}
+                  className="mt-0.5 accent-[#C9A86A] cursor-pointer"
+                />
+                <span>
+                  I attest that my professional license or body art permit is active and in good standing with my state board or health department.
+                </span>
+              </label>
+            </div>
           </div>
 
           {error && (
@@ -372,7 +519,7 @@ export const OnboardingModal: React.FC<Props> = ({
           <div className="pt-2">
             <button
               type="submit"
-              disabled={!businessName.trim() || !handle.trim() || submitting}
+              disabled={!businessName.trim() || !handle.trim() || !licenseNumber.trim() || !licenseAttested || submitting}
               className="w-full py-3.5 px-4 rounded-xl gold-gradient-bg text-[#0A0A0B] font-extrabold text-sm transition-all shadow-lg shadow-[#C9A86A]/20 flex items-center justify-center gap-2 cursor-pointer hover:brightness-105 disabled:opacity-50"
             >
               <span>{submitting ? 'Creating Studio...' : 'Create Business & Open Dashboard'}</span>

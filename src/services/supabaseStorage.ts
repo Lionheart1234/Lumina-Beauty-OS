@@ -30,6 +30,10 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     !Array.isArray(rawIntake) && rawIntake?.micrositeTheme
       ? rawIntake.micrositeTheme
       : undefined;
+  const licenseVerification =
+    !Array.isArray(rawIntake) && rawIntake?.licenseVerification
+      ? rawIntake.licenseVerification
+      : undefined;
 
   const extraSeats =
     !Array.isArray(rawIntake) && typeof rawIntake?.extraSeats === 'number'
@@ -76,6 +80,7 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     intakeFields,
     serviceConsentForms,
     micrositeTheme,
+    licenseVerification,
   };
 }
 
@@ -114,12 +119,16 @@ function mapBusinessToDb(b: BusinessProfile, ownerId: string) {
     custom_waiver_text: b.customWaiverText,
     require_signature: b.requireSignature,
     intake_fields:
-      (b.serviceConsentForms && b.serviceConsentForms.length > 0) || b.micrositeTheme || b.extraSeats
+      (b.serviceConsentForms && b.serviceConsentForms.length > 0) ||
+      b.micrositeTheme ||
+      b.extraSeats ||
+      b.licenseVerification
         ? {
             fields: b.intakeFields,
             serviceConsentForms: b.serviceConsentForms || [],
             micrositeTheme: b.micrositeTheme,
             extraSeats: b.extraSeats || 0,
+            licenseVerification: b.licenseVerification,
           }
         : b.intakeFields,
   };

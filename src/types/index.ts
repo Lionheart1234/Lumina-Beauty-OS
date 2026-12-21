@@ -42,6 +42,19 @@ export interface MicrositeTheme {
   fontStyle: MicrositeFont;
 }
 
+export type LicenseVerificationStatus = 'pending_review' | 'verified';
+
+export interface ProfessionalLicense {
+  licenseType: string;
+  licenseNumber: string;
+  issuingState: string;
+  expirationDate: string;
+  documentName?: string;
+  documentDataUrl?: string;
+  status: LicenseVerificationStatus;
+  submittedAt: string;
+}
+
 export interface BusinessProfile {
   id: string;
   name: string;
@@ -84,6 +97,9 @@ export interface BusinessProfile {
 
   // Customizable Booking Microsite Theme & Typography
   micrositeTheme?: MicrositeTheme;
+
+  // Professional License Verification
+  licenseVerification?: ProfessionalLicense;
 }
 
 export type ProviderRole = 'owner' | 'manager' | 'staff' | 'booth_renter';

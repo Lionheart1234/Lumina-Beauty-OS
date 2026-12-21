@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Settings, ShieldCheck, Check, Flame, DollarSign, Globe, Download, Database, Palette, Type } from 'lucide-react';
+import { Settings, ShieldCheck, Check, Flame, DollarSign, Globe, Download, Database, Palette, Type, Award } from 'lucide-react';
 import { BusinessProfile, MicrositeFont, MicrositeTheme } from '../../types';
 import { MICROSITE_FONTS, MICROSITE_PRESETS, resolveMicrositeTheme, isLightHex } from '../../lib/micrositeThemes';
 
@@ -451,7 +451,121 @@ export const BusinessSettings: React.FC<Props> = ({
           </div>
         </div>
 
-        {/* 5. Booking URL Handle */}
+        {/* 5. Professional License & State Board Verification */}
+        <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
+          <div className="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                <Award className="w-4 h-4 text-[#C9A86A]" />
+                <span>Professional License Verification</span>
+              </h4>
+              <p className="text-xs text-[#D8D1C5]/80 mt-1">
+                State board or health department credential on file for your verified pro badge.
+              </p>
+            </div>
+            <span className="text-[10px] uppercase font-bold px-2.5 py-1 rounded-full bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#C9A86A]">
+              {profile.licenseVerification
+                ? profile.licenseVerification.status === 'verified'
+                  ? 'Board Verified'
+                  : 'Submitted • Pending Review'
+                : 'Not Yet Submitted'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label className="block text-white/80 font-medium mb-1">License Type</label>
+              <input
+                type="text"
+                placeholder="e.g. Esthetics / Tattoo Permit"
+                value={profile.licenseVerification?.licenseType || ''}
+                onChange={(e) =>
+                  setProfile({
+                    ...profile,
+                    licenseVerification: {
+                      licenseType: e.target.value,
+                      licenseNumber: profile.licenseVerification?.licenseNumber || '',
+                      issuingState: profile.licenseVerification?.issuingState || profile.state || 'GA',
+                      expirationDate: profile.licenseVerification?.expirationDate || '2028-12-31',
+                      status: profile.licenseVerification?.status || 'pending_review',
+                      submittedAt: profile.licenseVerification?.submittedAt || new Date().toISOString(),
+                    },
+                  })
+                }
+                className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-white/80 font-medium mb-1">License / Permit #</label>
+              <input
+                type="text"
+                placeholder="e.g. ES-104829"
+                value={profile.licenseVerification?.licenseNumber || ''}
+                onChange={(e) =>
+                  setProfile({
+                    ...profile,
+                    licenseVerification: {
+                      licenseType: profile.licenseVerification?.licenseType || 'Professional License',
+                      licenseNumber: e.target.value.toUpperCase(),
+                      issuingState: profile.licenseVerification?.issuingState || profile.state || 'GA',
+                      expirationDate: profile.licenseVerification?.expirationDate || '2028-12-31',
+                      status: profile.licenseVerification?.status || 'pending_review',
+                      submittedAt: profile.licenseVerification?.submittedAt || new Date().toISOString(),
+                    },
+                  })
+                }
+                className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-[#C9A86A]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-white/80 font-medium mb-1">State &amp; Expiration</label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  maxLength={2}
+                  placeholder="GA"
+                  value={profile.licenseVerification?.issuingState || ''}
+                  onChange={(e) =>
+                    setProfile({
+                      ...profile,
+                      licenseVerification: {
+                        licenseType: profile.licenseVerification?.licenseType || 'Professional License',
+                        licenseNumber: profile.licenseVerification?.licenseNumber || '',
+                        issuingState: e.target.value.toUpperCase(),
+                        expirationDate: profile.licenseVerification?.expirationDate || '2028-12-31',
+                        status: profile.licenseVerification?.status || 'pending_review',
+                        submittedAt: profile.licenseVerification?.submittedAt || new Date().toISOString(),
+                      },
+                    })
+                  }
+                  className="w-14 bg-[#0A0A0B] border border-white/10 rounded-xl px-2.5 py-2 text-white font-mono text-center uppercase focus:outline-none focus:border-[#C9A86A]"
+                />
+                <input
+                  type="date"
+                  value={profile.licenseVerification?.expirationDate || ''}
+                  onChange={(e) =>
+                    setProfile({
+                      ...profile,
+                      licenseVerification: {
+                        licenseType: profile.licenseVerification?.licenseType || 'Professional License',
+                        licenseNumber: profile.licenseVerification?.licenseNumber || '',
+                        issuingState: profile.licenseVerification?.issuingState || profile.state || 'GA',
+                        expirationDate: e.target.value,
+                        status: profile.licenseVerification?.status || 'pending_review',
+                        submittedAt: profile.licenseVerification?.submittedAt || new Date().toISOString(),
+                      },
+                    })
+                  }
+                  className="flex-1 bg-[#0A0A0B] border border-white/10 rounded-xl px-2.5 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 6. Booking URL Handle */}
         <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
           <h4 className="text-sm font-bold text-white flex items-center gap-2">
             <Globe className="w-4 h-4 text-[#C9A86A]" />

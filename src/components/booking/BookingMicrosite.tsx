@@ -620,6 +620,15 @@ END:VCALENDAR`;
                 <Phone className="w-3.5 h-3.5" style={{ color: liveTheme.accentColor }} />
                 {business.phone}
               </span>
+              {business.licenseVerification?.licenseNumber && (
+                <>
+                  <span>•</span>
+                  <span className="flex items-center gap-1 font-semibold" style={{ color: liveTheme.accentColor }}>
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    Licensed ({business.licenseVerification.issuingState} #{business.licenseVerification.licenseNumber})
+                  </span>
+                </>
+              )}
             </div>
 
             {business.amenities && business.amenities.length > 0 && (
