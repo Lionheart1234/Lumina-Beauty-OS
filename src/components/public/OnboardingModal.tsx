@@ -1,6 +1,17 @@
 import React, { useState } from 'react';
-import { X, Sparkles, ArrowRight, ShieldCheck, Building2, User, Flame, AlertCircle } from 'lucide-react';
+import { X, Sparkles, ArrowRight, ShieldCheck, Building2, User, Flame, AlertCircle, ChevronDown, Check } from 'lucide-react';
 import { BusinessProfile, PlanTier, LookBusyMode } from '../../types';
+
+const SPECIALTY_OPTIONS = [
+  'Esthetics & Skincare',
+  'Hair Salon & Color',
+  'Barbershop & Grooming',
+  'Lashes & Brows',
+  'Nails & Spa',
+  'Massage Therapy',
+  'Tattoo Artist',
+  'Permanent Makeup Artist',
+];
 
 interface Props {
   isOpen: boolean;
@@ -17,8 +28,18 @@ export const OnboardingModal: React.FC<Props> = ({
 }) => {
   const [tier, setTier] = useState<PlanTier>('solo');
   const [businessName, setBusinessName] = useState('');
-  const [category, setCategory] = useState('Esthetics & Skincare');
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(['Esthetics & Skincare']);
+  const [specialtyDropdownOpen, setSpecialtyDropdownOpen] = useState(false);
   const [handle, setHandle] = useState('');
+
+  const toggleSpecialty = (option: string) => {
+    setSelectedCategories((prev) => {
+      if (prev.includes(option)) {
+        return prev.length > 1 ? prev.filter((item) => item !== option) : prev;
+      }
+      return [...prev, option];
+    });
+  };
   const [email, setEmail] = useState('');
   const [approvalMode] = useState<'requires_approval' | 'instant'>('requires_approval');
   const [lookBusyMode, setLookBusyMode] = useState<LookBusyMode>('moderate');
@@ -39,14 +60,16 @@ export const OnboardingModal: React.FC<Props> = ({
     setError(null);
     setSubmitting(true);
 
+    const combinedCategory = selectedCategories.join(', ');
+
     const newBiz: BusinessProfile = {
       id: `biz_${Date.now()}`,
       name: businessName,
       handle: handle,
       tier: tier,
       planPrice: tier === 'solo' ? 39.99 : 89.99,
-      category: category,
-      tagline: `Premier ${category} services tailored for you.`,
+      category: combinedCategory,
+      tagline: `Premier ${combinedCategory} services tailored for you.`,
       bio: `Welcome to ${businessName}. We specialize in precision service, personalized care, and tailored treatments.`,
       phone: '(555) 000-1234',
       email: email || 'contact@mybusiness.com',
@@ -183,24 +206,80 @@ export const OnboardingModal: React.FC<Props> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
+              <div className="relative">
                 <label className="block text-xs font-medium text-white mb-1">
-                  Specialty Category
+                  Specialty Categories (Select 1 or more)
                 </label>
-                <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/30"
+                <button
+                  type="button"
+                  onClick={() => setSpecialtyDropdownOpen((open) => !open)}
+                  className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-white/30 flex items-center justify-between gap-2 cursor-pointer text-left"
                 >
-                  <option>Esthetics & Skincare</option>
-                  <option>Hair Salon & Color</option>
-                  <option>Barbershop & Grooming</option>
-                  <option>Lashes & Brows</option>
-                  <option>Nails & Spa</option>
-                  <option>Massage Therapy</option>
-                  <option>Tattoo Artist</option>
-                  <option>Permanent Makeup Artist</option>
-                </select>
+                  <span className="truncate">
+                    {selectedCategories.length === 1
+                      ? selectedCategories[0]
+                      : `${selectedCategories.length} selected: ${selectedCategories.join(', ')}`}
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#C9A86A] shrink-0 transition-transform ${
+                      specialtyDropdownOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {specialtyDropdownOpen && (
+                  <div className="absolute z-30 mt-1.5 w-full rounded-xl bg-[#091712] border border-white/15 shadow-2xl p-1.5 max-h-52 overflow-y-auto space-y-0.5">
+                    {SPECIALTY_OPTIONS.map((option) => {
+                      const isChecked = selectedCategories.includes(option);
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => toggleSpecialty(option)}
+                          className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs text-left transition-colors cursor-pointer ${
+                            isChecked
+                              ? 'bg-[#C9A86A]/15 text-white font-semibold'
+                              : 'text-[#D5DFDA] hover:bg-white/5'
+                          }`}
+                        >
+                          <span>{option}</span>
+                          <span
+                            className={`w-4 h-4 rounded flex items-center justify-center border ${
+                              isChecked
+                                ? 'bg-[#C9A86A] border-[#C9A86A] text-[#07130E]'
+                                : 'border-white/25'
+                            }`}
+                          >
+                            {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {selectedCategories.length > 0 && (
+                  <div className="flex flex-wrap gap-1 mt-1.5">
+                    {selectedCategories.map((cat) => (
+                      <span
+                        key={cat}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#C9A86A]/15 border border-[#C9A86A]/30 text-[10px] text-[#C9A86A] font-medium"
+                      >
+                        <span>{cat}</span>
+                        {selectedCategories.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => toggleSpecialty(cat)}
+                            className="hover:text-white cursor-pointer"
+                            aria-label={`Remove ${cat}`}
+                          >
+                            <X className="w-2.5 h-2.5" />
+                          </button>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div>

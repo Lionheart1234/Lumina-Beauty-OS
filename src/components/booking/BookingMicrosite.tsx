@@ -38,9 +38,19 @@ export const BookingMicrosite: React.FC<Props> = ({
   const [selectedProvider, setSelectedProvider] = useState<Provider | undefined>(providers[0]);
   const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().split('T')[0]);
   const [selectedTime, setSelectedTime] = useState('11:00 AM');
-  const [qualificationFilter, setQualificationFilter] = useState<string>('All');
+  const [qualificationFilters, setQualificationFilters] = useState<string[]>([]);
   const [hoursFilter, setHoursFilter] = useState<'any' | 'morning' | 'afternoon' | 'evening'>('any');
   const [onlyAvailableOnDate, setOnlyAvailableOnDate] = useState<boolean>(true);
+
+  const toggleQualification = (qual: string) => {
+    if (qual === 'All') {
+      setQualificationFilters([]);
+      return;
+    }
+    setQualificationFilters((prev) =>
+      prev.includes(qual) ? prev.filter((q) => q !== qual) : [...prev, qual]
+    );
+  };
 
   // Client form states
   const [clientName, setClientName] = useState('');
@@ -112,13 +122,15 @@ export const BookingMicrosite: React.FC<Props> = ({
     return ['All', ...Array.from(set)];
   }, [serviceQualifiedProviders]);
 
-  // 2. Apply qualification + working day + hours window filters
+  // 2. Apply qualification (multi-select) + working day + hours window filters
   const filteredProviders = useMemo(() => {
     return serviceQualifiedProviders.filter((prov) => {
-      // Qualification / specialty match
+      // Qualification / specialty match (matches if provider has ANY of the selected qualifications)
       if (
-        qualificationFilter !== 'All' &&
-        !prov.specialties?.some((s) => s.toLowerCase() === qualificationFilter.toLowerCase())
+        qualificationFilters.length > 0 &&
+        !qualificationFilters.some((qf) =>
+          prov.specialties?.some((s) => s.toLowerCase() === qf.toLowerCase())
+        )
       ) {
         return false;
       }
@@ -136,7 +148,7 @@ export const BookingMicrosite: React.FC<Props> = ({
 
       return true;
     });
-  }, [serviceQualifiedProviders, qualificationFilter, onlyAvailableOnDate, selectedDate, hoursFilter]);
+  }, [serviceQualifiedProviders, qualificationFilters, onlyAvailableOnDate, selectedDate, hoursFilter]);
 
   // Keep selectedProvider synced with filteredProviders
   useEffect(() => {
@@ -147,9 +159,9 @@ export const BookingMicrosite: React.FC<Props> = ({
     }
   }, [filteredProviders, selectedProvider]);
 
-  // Reset qualification filter when service changes
+  // Reset qualification filters when service changes
   useEffect(() => {
-    setQualificationFilter('All');
+    setQualificationFilters([]);
   }, [selectedService]);
 
   // Raw slots across the day (filtered to the chosen provider's working hours)
@@ -553,26 +565,32 @@ END:VCALENDAR`;
                   </label>
                 </div>
 
-                {/* Qualification / Specialty Filter Chips */}
+                {/* Qualification / Specialty Filter Chips (Multi-Select) */}
                 {availableQualifications.length > 2 && (
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="text-[10px] uppercase tracking-wider text-white/50 font-semibold mr-1">
-                      Qualification:
+                      Qualifications:
                     </span>
-                    {availableQualifications.map((qual) => (
-                      <button
-                        key={qual}
-                        type="button"
-                        onClick={() => setQualificationFilter(qual)}
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
-                          qualificationFilter === qual
-                            ? 'bg-[#C9A86A] text-[#07130E] font-bold'
-                            : 'bg-[#091712] text-white/75 border border-white/10 hover:border-white/25'
-                        }`}
-                      >
-                        {qual}
-                      </button>
-                    ))}
+                    {availableQualifications.map((qual) => {
+                      const isActive =
+                        qual === 'All'
+                          ? qualificationFilters.length === 0
+                          : qualificationFilters.includes(qual);
+                      return (
+                        <button
+                          key={qual}
+                          type="button"
+                          onClick={() => toggleQualification(qual)}
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                            isActive
+                              ? 'bg-[#C9A86A] text-[#07130E] font-bold'
+                              : 'bg-[#091712] text-white/75 border border-white/10 hover:border-white/25'
+                          }`}
+                        >
+                          {qual}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
 

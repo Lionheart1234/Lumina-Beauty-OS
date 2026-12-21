@@ -9,7 +9,7 @@ interface Props {
 
 export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToBook }) => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [cityFilter, setCityFilter] = useState('Valdosta, GA');
 
   const categories = [
@@ -24,6 +24,16 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
     'Permanent Makeup Artist'
   ];
 
+  const toggleCategory = (cat: string) => {
+    if (cat === 'All') {
+      setSelectedCategories([]);
+      return;
+    }
+    setSelectedCategories((prev) =>
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
+    );
+  };
+
   const filtered = businesses.filter((b) => {
     const matchesSearch =
       b.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -31,10 +41,13 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
       b.category.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesCategory =
-      selectedCategory === 'All' ||
-      b.category.toLowerCase().includes(selectedCategory.toLowerCase()) ||
-      (selectedCategory === 'Hair Salon & Color' && b.category.includes('Salon')) ||
-      (selectedCategory === 'Esthetics & Skincare' && b.category.includes('Esthetics'));
+      selectedCategories.length === 0 ||
+      selectedCategories.some(
+        (cat) =>
+          b.category.toLowerCase().includes(cat.toLowerCase()) ||
+          (cat === 'Hair Salon & Color' && b.category.includes('Salon')) ||
+          (cat === 'Esthetics & Skincare' && b.category.includes('Esthetics'))
+      );
 
     return matchesSearch && matchesCategory;
   });
@@ -94,21 +107,38 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-8">
         
-        {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                selectedCategory === cat
-                  ? 'gold-gradient-bg text-[#07130E] shadow-md font-bold'
-                  : 'bg-[#0D221A] text-[#D5DFDA] border border-white/10 hover:border-white/30/50'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Category Pills (Multi-Select) */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-[11px] text-[#D5DFDA]/70">
+            <span>Select one or more specialties to filter studios:</span>
+            {selectedCategories.length > 0 && (
+              <button
+                onClick={() => setSelectedCategories([])}
+                className="text-[#C9A86A] hover:underline cursor-pointer"
+              >
+                Clear filters ({selectedCategories.length})
+              </button>
+            )}
+          </div>
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+            {categories.map((cat) => {
+              const isSelected =
+                cat === 'All' ? selectedCategories.length === 0 : selectedCategories.includes(cat);
+              return (
+                <button
+                  key={cat}
+                  onClick={() => toggleCategory(cat)}
+                  className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                    isSelected
+                      ? 'gold-gradient-bg text-[#07130E] shadow-md font-bold'
+                      : 'bg-[#0D221A] text-[#D5DFDA] border border-white/10 hover:border-white/30/50'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Directory Business Cards Grid */}
