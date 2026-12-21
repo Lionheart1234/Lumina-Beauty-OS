@@ -61,10 +61,10 @@ export const AuthModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-      <div className="relative w-full max-w-md rounded-3xl bg-[#151519] border border-white/20 p-6 md:p-8 shadow-2xl text-white">
+      <div className="relative w-full max-w-md rounded-3xl bg-[#10261E] border border-white/20 p-6 md:p-8 shadow-2xl text-white">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-[#D8D1C5]/70 hover:text-white p-1 rounded-lg hover:bg-[#111114] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 text-[#D8D1C5]/70 hover:text-white p-1 rounded-lg hover:bg-[#0C1B15] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -117,7 +117,7 @@ export const AuthModal: React.FC<Props> = ({
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-[#1B1B20] border border-[#C9A86A]/40 text-[#F5F1E8] text-xs flex items-start gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-[#163328] border border-[#C9A86A]/40 text-[#F5F1E8] text-xs flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>

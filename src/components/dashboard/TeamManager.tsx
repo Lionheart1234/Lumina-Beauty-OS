@@ -72,7 +72,7 @@ export const TeamManager: React.FC<Props> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#151519] p-4 rounded-3xl border border-white/10 shadow-xl">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#10261E] p-4 rounded-3xl border border-white/10 shadow-xl">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <Building className="w-5 h-5 text-[#C9A86A]" />
@@ -104,7 +104,7 @@ export const TeamManager: React.FC<Props> = ({
       </div>
 
       {/* Booth Renter Isolation Banner */}
-      <div className="p-4 rounded-3xl bg-[#151519] border border-white/10 flex items-start gap-3 shadow-md">
+      <div className="p-4 rounded-3xl bg-[#10261E] border border-white/10 flex items-start gap-3 shadow-md">
         <Lock className="w-5 h-5 text-[#C9A86A] shrink-0 mt-0.5" />
         <div className="text-xs text-[#D8D1C5] space-y-1">
           <p className="font-bold text-white">Active Booth Renter Data Isolation</p>
@@ -115,7 +115,7 @@ export const TeamManager: React.FC<Props> = ({
       </div>
 
       {/* Role-Based Permissions Matrix */}
-      <div className="bg-[#151519] rounded-3xl border border-white/10 p-5 shadow-xl overflow-x-auto">
+      <div className="bg-[#10261E] rounded-3xl border border-white/10 p-5 shadow-xl overflow-x-auto">
         <h4 className="text-xs font-bold uppercase tracking-wider text-[#C9A86A] mb-3 flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4" />
           <span>Role Permissions Matrix</span>
@@ -179,7 +179,7 @@ export const TeamManager: React.FC<Props> = ({
           return (
             <div
               key={prov.id}
-              className={`bg-[#151519] rounded-3xl border p-6 shadow-xl space-y-5 flex flex-col justify-between transition-all ${
+              className={`bg-[#10261E] rounded-3xl border p-6 shadow-xl space-y-5 flex flex-col justify-between transition-all ${
                 isPreviewingThis ? 'border-[#C9A86A] ring-1 ring-[#C9A86A]/40' : 'border-white/10'
               }`}
             >
@@ -230,7 +230,7 @@ export const TeamManager: React.FC<Props> = ({
                             isolateData: nextRole === 'booth_renter' ? true : false
                           });
                         }}
-                        className="bg-[#151519] border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs focus:outline-none focus:border-[#C9A86A]"
+                        className="bg-[#10261E] border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs focus:outline-none focus:border-[#C9A86A]"
                       >
                         {ROLE_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -279,7 +279,7 @@ export const TeamManager: React.FC<Props> = ({
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
                     isPreviewingThis
                       ? 'bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#E7D0A1]'
-                      : 'bg-[#151519] hover:bg-[#1E1D21] border border-white/15 text-[#C9A86A]'
+                      : 'bg-[#10261E] hover:bg-[#163328] border border-white/15 text-[#C9A86A]'
                   }`}
                 >
                   {isPreviewingThis ? (
@@ -303,7 +303,7 @@ export const TeamManager: React.FC<Props> = ({
       {/* Add Team Member / Booth Renter Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-          <div className="relative w-full max-w-md rounded-3xl bg-[#151519] border border-white/20 p-6 shadow-2xl text-white space-y-4">
+          <div className="relative w-full max-w-md rounded-3xl bg-[#10261E] border border-white/20 p-6 shadow-2xl text-white space-y-4">
             <button
               onClick={() => setShowAddModal(false)}
               className="absolute top-5 right-5 text-white/60 hover:text-white p-1 cursor-pointer"

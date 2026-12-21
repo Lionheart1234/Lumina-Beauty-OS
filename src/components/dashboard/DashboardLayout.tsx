@@ -103,13 +103,13 @@ export const DashboardLayout: React.FC<Props> = ({
       
       {/* Sidebar Navigation */}
       <aside
-        className={`fixed md:sticky top-9 md:top-9 z-30 h-[calc(100vh-2.25rem)] w-64 bg-[#0E0E11] border-r border-[#272522] p-4 flex flex-col justify-between transition-transform duration-200 ease-in-out ${
+        className={`fixed md:sticky top-9 md:top-9 z-30 h-[calc(100vh-2.25rem)] w-64 bg-[#0B1A14] border-r border-[#1F3D30] p-4 flex flex-col justify-between transition-transform duration-200 ease-in-out ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
         <div className="space-y-6">
           {/* Business Workspace Card & Switcher in Sidebar */}
-          <div className="p-3.5 rounded-2xl bg-[#151519] border border-white/10 space-y-2.5 shadow-md">
+          <div className="p-3.5 rounded-2xl bg-[#10261E] border border-white/10 space-y-2.5 shadow-md">
             <div className="flex items-center gap-3 overflow-hidden">
               <img
                 src={business.avatar}
@@ -184,7 +184,7 @@ export const DashboardLayout: React.FC<Props> = ({
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                     isActive
                       ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
-                      : 'text-[#D8D1C5] hover:text-white hover:bg-[#111114]'
+                      : 'text-[#D8D1C5] hover:text-white hover:bg-[#0C1B15]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -203,10 +203,10 @@ export const DashboardLayout: React.FC<Props> = ({
         </div>
 
         {/* Sidebar Footer: View Client Microsite */}
-        <div className="pt-4 border-t border-[#272522] space-y-2">
+        <div className="pt-4 border-t border-[#1F3D30] space-y-2">
           <button
             onClick={onOpenBookingSite}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#151519] hover:bg-[#111114] text-xs font-semibold text-white border border-white/10 transition-colors cursor-pointer group"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#10261E] hover:bg-[#0C1B15] text-xs font-semibold text-white border border-white/10 transition-colors cursor-pointer group"
           >
             <span>View Client Booking Site</span>
             <ExternalLink className="w-3.5 h-3.5 text-[#C9A86A] group-hover:translate-x-0.5 transition-transform" />
@@ -221,11 +221,11 @@ export const DashboardLayout: React.FC<Props> = ({
       <div className="flex-1 flex flex-col min-w-0">
         
         {/* Top Header Bar */}
-        <header className="h-16 bg-[#0E0E11]/90 backdrop-blur-md border-b border-[#272522] px-4 sm:px-6 flex items-center justify-between sticky top-9 z-20">
+        <header className="h-16 bg-[#0B1A14]/90 backdrop-blur-md border-b border-[#1F3D30] px-4 sm:px-6 flex items-center justify-between sticky top-9 z-20">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-[#151519] md:hidden text-slate-300 hover:text-white border border-white/10"
+              className="p-2 rounded-lg bg-[#10261E] md:hidden text-slate-300 hover:text-white border border-white/10"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -258,7 +258,7 @@ export const DashboardLayout: React.FC<Props> = ({
 
         {/* Active Role / Booth Renter Isolation Banner */}
         {activeMember && (
-          <div className="bg-[#151519] border-b border-[#C9A86A]/30 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="bg-[#10261E] border-b border-[#C9A86A]/30 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 text-[#D8D1C5]">
               <ShieldCheck className="w-4 h-4 text-[#C9A86A] shrink-0" />
               <span>

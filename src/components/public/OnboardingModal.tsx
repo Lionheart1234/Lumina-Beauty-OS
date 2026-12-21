@@ -131,12 +131,12 @@ export const OnboardingModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in">
-      <div className="relative w-full max-w-xl rounded-3xl bg-[#151519] border border-white/20 p-6 md:p-8 shadow-2xl text-white">
+      <div className="relative w-full max-w-xl rounded-3xl bg-[#10261E] border border-white/20 p-6 md:p-8 shadow-2xl text-white">
         
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-[#D8D1C5]/70 hover:text-white p-1 rounded-lg hover:bg-[#111114] transition-colors"
+          className="absolute top-5 right-5 text-[#D8D1C5]/70 hover:text-white p-1 rounded-lg hover:bg-[#0C1B15] transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
@@ -165,7 +165,7 @@ export const OnboardingModal: React.FC<Props> = ({
                 className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
                   tier === 'solo'
                     ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white shadow-md'
-                    : 'border-[#272522] bg-[#0A0A0B] hover:border-white/30 text-[#D8D1C5]'
+                    : 'border-[#1F3D30] bg-[#0A0A0B] hover:border-white/30 text-[#D8D1C5]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
@@ -181,7 +181,7 @@ export const OnboardingModal: React.FC<Props> = ({
                 className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
                   tier === 'solo_plus'
                     ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white shadow-md'
-                    : 'border-[#272522] bg-[#0A0A0B] hover:border-white/30 text-[#D8D1C5]'
+                    : 'border-[#1F3D30] bg-[#0A0A0B] hover:border-white/30 text-[#D8D1C5]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
@@ -197,7 +197,7 @@ export const OnboardingModal: React.FC<Props> = ({
                 className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
                   tier === 'salon'
                     ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white shadow-md'
-                    : 'border-[#272522] bg-[#0A0A0B] hover:border-white/30 text-[#D8D1C5]'
+                    : 'border-[#1F3D30] bg-[#0A0A0B] hover:border-white/30 text-[#D8D1C5]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
@@ -221,7 +221,7 @@ export const OnboardingModal: React.FC<Props> = ({
                       className={`px-2.5 py-1 rounded-lg font-bold text-[11px] cursor-pointer ${
                         extraSeats === n
                           ? 'bg-[#C9A86A] text-[#0A0A0B]'
-                          : 'bg-[#151519] text-[#D8D1C5] border border-white/10'
+                          : 'bg-[#10261E] text-[#D8D1C5] border border-white/10'
                       }`}
                     >
                       +{n} Pro (${(39.99 + n * 15).toFixed(2)})
@@ -271,7 +271,7 @@ export const OnboardingModal: React.FC<Props> = ({
                 </button>
 
                 {specialtyDropdownOpen && (
-                  <div className="absolute z-30 mt-1.5 w-full rounded-xl bg-[#111114] border border-white/15 shadow-2xl p-1.5 max-h-52 overflow-y-auto space-y-0.5">
+                  <div className="absolute z-30 mt-1.5 w-full rounded-xl bg-[#0C1B15] border border-white/15 shadow-2xl p-1.5 max-h-52 overflow-y-auto space-y-0.5">
                     {SPECIALTY_OPTIONS.map((option) => {
                       const isChecked = selectedCategories.includes(option);
                       return (
@@ -363,7 +363,7 @@ export const OnboardingModal: React.FC<Props> = ({
           </div>
 
           {error && (
-            <div className="p-3 rounded-xl bg-[#1B1B20] border border-[#C9A86A]/40 text-[#F5F1E8] text-xs flex items-start gap-2">
+            <div className="p-3 rounded-xl bg-[#163328] border border-[#C9A86A]/40 text-[#F5F1E8] text-xs flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>

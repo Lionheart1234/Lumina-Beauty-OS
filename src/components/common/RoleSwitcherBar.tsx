@@ -43,7 +43,7 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
               activeRole === 'public_marketing'
                 ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
-                : 'bg-[#151519] hover:bg-[#111114] text-[#D8D1C5] border border-white/10'
+                : 'bg-[#10261E] hover:bg-[#0C1B15] text-[#D8D1C5] border border-white/10'
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -58,7 +58,7 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 relative cursor-pointer ${
               activeRole === 'solo_dashboard'
                 ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
-                : 'bg-[#151519] hover:bg-[#111114] text-[#D8D1C5] border border-white/10'
+                : 'bg-[#10261E] hover:bg-[#0C1B15] text-[#D8D1C5] border border-white/10'
             }`}
           >
             <User className="w-3.5 h-3.5" />
@@ -78,7 +78,7 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
               activeRole === 'salon_dashboard'
                 ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
-                : 'bg-[#151519] hover:bg-[#111114] text-[#D8D1C5] border border-white/10'
+                : 'bg-[#10261E] hover:bg-[#0C1B15] text-[#D8D1C5] border border-white/10'
             }`}
           >
             <Users className="w-3.5 h-3.5" />
@@ -90,7 +90,7 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
               activeRole === 'client_booking'
                 ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
-                : 'bg-[#151519] hover:bg-[#111114] text-[#D8D1C5] border border-white/10'
+                : 'bg-[#10261E] hover:bg-[#0C1B15] text-[#D8D1C5] border border-white/10'
             }`}
           >
             <Smartphone className="w-3.5 h-3.5" />
@@ -102,7 +102,7 @@ export const RoleSwitcherBar: React.FC<Props> = ({
             className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
               activeRole === 'marketplace'
                 ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
-                : 'bg-[#151519] hover:bg-[#111114] text-[#D8D1C5] border border-white/10'
+                : 'bg-[#10261E] hover:bg-[#0C1B15] text-[#D8D1C5] border border-white/10'
             }`}
           >
             <Compass className="w-3.5 h-3.5" />

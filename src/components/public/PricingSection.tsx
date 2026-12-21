@@ -24,7 +24,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
   const annualSavings = Math.max(1200, Math.round(competitorTypicalAnnualCost - nextkeptAnnualCost));
 
   return (
-    <section id="pricing" className="py-20 md:py-28 bg-[#0A0A0B] border-t border-[#272522] relative">
+    <section id="pricing" className="py-20 md:py-28 bg-[#0A0A0B] border-t border-[#1F3D30] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
@@ -115,7 +115,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
           </div>
 
           {/* Card 2: Solo + Extra Pros Add-On ($39.99 + $15/pro) */}
-          <div className="relative rounded-3xl bg-[#151519] border border-[#C9A86A]/60 p-8 shadow-2xl flex flex-col justify-between hover:border-[#C9A86A] transition-colors">
+          <div className="relative rounded-3xl bg-[#10261E] border border-[#C9A86A]/60 p-8 shadow-2xl flex flex-col justify-between hover:border-[#C9A86A] transition-colors">
             <div className="absolute -top-3.5 left-8 px-3.5 py-0.5 rounded-full gold-gradient-bg text-[#0A0A0B] text-[11px] font-bold uppercase tracking-wider shadow-md">
               Growing Solo Studios
             </div>
@@ -158,11 +158,11 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
                 </div>
               </div>
 
-              <p className="text-xs text-[#D8D1C5] font-medium bg-[#111114] border border-white/10 rounded-xl p-3">
+              <p className="text-xs text-[#D8D1C5] font-medium bg-[#0C1B15] border border-white/10 rounded-xl p-3">
                 ✓ Everything in Solo, plus individual calendars &amp; logins for {extraPros} additional pro{extraPros > 1 ? 's' : ''}.
               </p>
 
-              <div className="space-y-3 pt-4 border-t border-[#272522] text-sm text-[#D8D1C5]">
+              <div className="space-y-3 pt-4 border-t border-[#1F3D30] text-sm text-[#D8D1C5]">
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
                   <span><strong>{1 + extraPros} Total Professionals:</strong> Owner + {extraPros} team member{extraPros > 1 ? 's' : ''}</span>
@@ -198,8 +198,8 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
             </div>
           </div>
 
-          {/* Card 3: Salon & Teams Plan */}
-          <div className="relative rounded-3xl bg-[#151519] border border-white/10 p-8 shadow-2xl flex flex-col justify-between hover:border-white/30 transition-colors">
+          {/* Card 3: Salon & Teams Plan — Matte Obsidian Black & Brushed Gold */}
+          <div className="relative rounded-3xl bg-[#0D0D10] border border-[#1F3D30] p-8 shadow-2xl flex flex-col justify-between hover:border-[#C9A86A]/60 transition-colors">
             <div className="space-y-6">
               <div>
                 <h3 className="text-2xl font-bold text-white">Salon & Teams</h3>
@@ -213,11 +213,11 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
                 <span className="text-[#D8D1C5]/70 text-sm font-medium">/ month</span>
               </div>
 
-              <p className="text-xs text-[#D8D1C5] font-medium bg-[#111114] border border-white/10 rounded-xl p-3">
+              <p className="text-xs text-[#D8D1C5] font-medium bg-[#0C1B15] border border-white/10 rounded-xl p-3">
                 ✓ Includes everything in Solo, upgraded for collaborative teams & booth renters.
               </p>
 
-              <div className="space-y-3 pt-4 border-t border-[#272522] text-sm text-[#D8D1C5]">
+              <div className="space-y-3 pt-4 border-t border-[#1F3D30] text-sm text-[#D8D1C5]">
                 <div className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
                   <span><strong>Up to 10 Team Members:</strong> Stylists, assistants, therapists</span>
@@ -252,7 +252,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
             <div className="pt-8">
               <button
                 onClick={onOpenOnboarding}
-                className="w-full py-4 px-4 rounded-xl bg-[#111114] hover:bg-[#272522] text-white font-bold text-sm transition-all border border-white/20/40 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-4 px-4 rounded-xl bg-[#0C1B15] hover:bg-[#1F3D30] text-white font-bold text-sm transition-all border border-white/20/40 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Get Started with Salon & Teams</span>
                 <ArrowRight className="w-4 h-4" />
@@ -264,8 +264,8 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
         </div>
 
         {/* Section 2: Interactive ROI & Fee Comparison Calculator */}
-        <div id="calculator" className="max-w-4xl mx-auto rounded-3xl bg-[#151519] border border-white/10 p-8 shadow-2xl">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-[#272522]">
+        <div id="calculator" className="max-w-4xl mx-auto rounded-3xl bg-[#10261E] border border-white/10 p-8 shadow-2xl">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-[#1F3D30]">
             <div>
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-5 h-5 text-[#C9A86A]" />
@@ -323,7 +323,7 @@ export const PricingSection: React.FC<Props> = ({ onOpenOnboarding }) => {
 
             {/* Comparison breakdown table */}
             <div className="space-y-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-[#111114] border border-white/20 shadow-xl flex justify-between items-center shadow-md">
+              <div className="p-3.5 rounded-xl bg-[#0C1B15] border border-white/20 shadow-xl flex justify-between items-center shadow-md">
                 <div>
                   <p className="font-bold text-white text-sm">nextkept. Solo</p>
                   <p className="text-[#D8D1C5]">Flat $39.99/mo • 0% platform take</p>

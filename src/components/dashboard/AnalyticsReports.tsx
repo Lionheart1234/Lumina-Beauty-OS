@@ -22,7 +22,7 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
     <div className="space-y-6">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#151519] p-4 rounded-3xl border border-white/10 shadow-xl">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#10261E] p-4 rounded-3xl border border-white/10 shadow-xl">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <BarChart3 className="w-5 h-5 text-[#C9A86A]" />
@@ -42,7 +42,7 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-[#151519] border border-white/10 shadow-xl space-y-2">
+        <div className="p-5 rounded-3xl bg-[#10261E] border border-white/10 shadow-xl space-y-2">
           <div className="flex items-center justify-between text-[#D8D1C5]/70 text-xs">
             <span>Gross Sales</span>
             <DollarSign className="w-4 h-4 text-[#C9A86A]" />
@@ -51,7 +51,7 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
           <p className="text-[11px] text-[#C9A86A] font-medium">↑ +14% vs last month</p>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#151519] border border-white/10 shadow-xl space-y-2">
+        <div className="p-5 rounded-3xl bg-[#10261E] border border-white/10 shadow-xl space-y-2">
           <div className="flex items-center justify-between text-[#D8D1C5]/70 text-xs">
             <span>Collected Tips</span>
             <Award className="w-4 h-4 text-[#C9A86A]" />
@@ -60,7 +60,7 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
           <p className="text-[11px] text-[#D8D1C5]/70">Avg tip rate: <strong className="text-white">{avgTipPct}%</strong></p>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#151519] border border-white/10 shadow-xl space-y-2">
+        <div className="p-5 rounded-3xl bg-[#10261E] border border-white/10 shadow-xl space-y-2">
           <div className="flex items-center justify-between text-[#D8D1C5]/70 text-xs">
             <span>Client Rebooking Rate</span>
             <Users className="w-4 h-4 text-[#C9A86A]" />
@@ -69,7 +69,7 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
           <p className="text-[11px] text-[#C9A86A] font-medium">Top 5% of industry benchmark</p>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#151519] border border-[#C9A86A]/40 bg-[#C9A86A]/15/20 shadow-xl space-y-2">
+        <div className="p-5 rounded-3xl bg-[#10261E] border border-[#C9A86A]/40 bg-[#C9A86A]/15/20 shadow-xl space-y-2">
           <div className="flex items-center justify-between text-[#C9A86A] text-xs">
             <span>Commission Fees Saved</span>
             <TrendingUp className="w-4 h-4 text-[#C9A86A]" />
@@ -80,7 +80,7 @@ export const AnalyticsReports: React.FC<Props> = ({ business, transactions }) =>
       </div>
 
       {/* Recent Transactions List */}
-      <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 shadow-xl space-y-4">
+      <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 shadow-xl space-y-4">
         <h4 className="text-sm font-bold text-white flex items-center gap-2">
           <Calendar className="w-4 h-4 text-[#C9A86A]" />
           <span>Completed Transaction Ledger</span>

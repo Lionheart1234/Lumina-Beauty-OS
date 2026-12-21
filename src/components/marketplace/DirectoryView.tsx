@@ -56,7 +56,7 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
     <div className="min-h-screen bg-[#0A0A0B] text-[#FFFFFF] pb-24">
       
       {/* Directory Hero Banner */}
-      <div className="relative py-16 md:py-20 border-b border-[#272522] bg-gradient-to-b from-[#151519] to-[#0A0A0B]">
+      <div className="relative py-16 md:py-20 border-b border-[#1F3D30] bg-gradient-to-b from-[#10261E] to-[#0A0A0B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <span className="text-xs font-bold uppercase tracking-widest text-[#C9A86A] px-3.5 py-1 rounded-full bg-[#C9A86A]/15 border border-white/10">
             Public Consumer Marketplace
@@ -71,7 +71,7 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
           </p>
 
           {/* Search Strip */}
-          <div className="max-w-3xl mx-auto mt-8 bg-[#151519] rounded-3xl border border-white/10 p-2 shadow-2xl flex flex-col sm:flex-row items-center gap-2">
+          <div className="max-w-3xl mx-auto mt-8 bg-[#10261E] rounded-3xl border border-white/10 p-2 shadow-2xl flex flex-col sm:flex-row items-center gap-2">
             <div className="relative flex-1 w-full">
               <Search className="w-4 h-4 text-[#C9A86A] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -83,7 +83,7 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
               />
             </div>
 
-            <div className="h-6 w-px bg-[#272522] hidden sm:block"></div>
+            <div className="h-6 w-px bg-[#1F3D30] hidden sm:block"></div>
 
             <div className="relative w-full sm:w-56">
               <MapPin className="w-4 h-4 text-[#C9A86A] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -131,7 +131,7 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
                   className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                     isSelected
                       ? 'gold-gradient-bg text-[#0A0A0B] shadow-md font-bold'
-                      : 'bg-[#151519] text-[#D8D1C5] border border-white/10 hover:border-white/30/50'
+                      : 'bg-[#10261E] text-[#D8D1C5] border border-white/10 hover:border-white/30/50'
                   }`}
                 >
                   {cat}
@@ -146,7 +146,7 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
           {filtered.map((biz) => (
             <div
               key={biz.id}
-              className="bg-[#151519] rounded-3xl border border-white/10 overflow-hidden shadow-xl hover:border-white/30 transition-all flex flex-col justify-between group"
+              className="bg-[#10261E] rounded-3xl border border-white/10 overflow-hidden shadow-xl hover:border-white/30 transition-all flex flex-col justify-between group"
             >
               <div>
                 {/* Cover Image & Rating Badge */}
@@ -156,7 +156,7 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
                     alt={biz.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#151519] via-transparent to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#10261E] via-transparent to-transparent"></div>
 
                   <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#0A0A0B]/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20/40 text-xs font-bold text-white">
                     <Star className="w-3.5 h-3.5 fill-[#C9A86A] text-[#C9A86A]" />
@@ -168,7 +168,7 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
                     <img
                       src={biz.avatar}
                       alt={biz.name}
-                      className="w-14 h-14 rounded-2xl object-cover border-2 border-[#151519] shadow-md"
+                      className="w-14 h-14 rounded-2xl object-cover border-2 border-[#10261E] shadow-md"
                     />
                   </div>
                 </div>
@@ -188,7 +188,7 @@ export const DirectoryView: React.FC<Props> = ({ businesses, onSelectBusinessToB
                     {biz.tagline}
                   </p>
 
-                  <div className="flex items-center gap-2 text-xs text-[#D8D1C5]/80 pt-2 border-t border-[#272522]">
+                  <div className="flex items-center gap-2 text-xs text-[#D8D1C5]/80 pt-2 border-t border-[#1F3D30]">
                     <MapPin className="w-3.5 h-3.5 text-[#C9A86A]" />
                     <span>{biz.address}, {biz.city}</span>
                   </div>

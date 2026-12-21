@@ -6,7 +6,7 @@
     --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Plus Jakarta Sans', sans-serif;
     --bg-obsidian: #0A0A0B;
-    --bg-card: #151519;
+    --bg-forest: #10261E;
     --ivory-primary: #F5F1E8;
     --ivory-muted: #D8D1C5;
     --gold-champagne: #C9A86A;
@@ -28,7 +28,7 @@
   font-family: var(--font-serif);
 }
 
-/* Custom scrollbars — Obsidian & Brushed Gold */
+/* Custom scrollbars — Obsidian, Forest & Brushed Gold */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -37,26 +37,26 @@
   background: #0A0A0B;
 }
 ::-webkit-scrollbar-thumb {
-  background: #272522;
+  background: #1F3D30;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #C9A86A;
 }
 
-/* Editorial Glassmorphism — Obsidian Black, Warm Ivory & Brushed Champagne Gold */
+/* Editorial Glassmorphism — Obsidian Black, Velvet Forest Green, Warm Ivory & Champagne Gold */
 .glass-panel {
-  background: rgba(21, 21, 25, 0.92);
+  background: rgba(16, 38, 30, 0.90);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(245, 241, 232, 0.12);
+  border: 1px solid rgba(201, 168, 106, 0.28);
 }
 
 .glass-panel-subtle {
-  background: rgba(14, 14, 17, 0.85);
+  background: rgba(11, 26, 20, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(201, 168, 106, 0.18);
+  border: 1px solid rgba(201, 168, 106, 0.20);
 }
 
 .gold-gradient-text {
@@ -79,8 +79,8 @@
   box-shadow: 0 0 24px -4px rgba(201, 168, 106, 0.18);
 }
 
-.satin-obsidian-card {
-  background: radial-gradient(120% 120% at 50% 0%, #1D1C20 0%, #121215 100%);
-  border: 1px solid rgba(245, 241, 232, 0.10);
+.satin-forest-card {
+  background: radial-gradient(120% 120% at 50% 0%, #17382B 0%, #10261E 100%);
+  border: 1px solid rgba(201, 168, 106, 0.25);
   box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(245, 241, 232, 0.08);
 }

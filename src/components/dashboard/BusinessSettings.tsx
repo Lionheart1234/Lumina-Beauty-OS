@@ -40,7 +40,7 @@ export const BusinessSettings: React.FC<Props> = ({
     <div className="space-y-6 max-w-4xl">
       
       {/* Header */}
-      <div className="flex items-center justify-between bg-[#151519] p-4 rounded-3xl border border-white/10 shadow-xl">
+      <div className="flex items-center justify-between bg-[#10261E] p-4 rounded-3xl border border-white/10 shadow-xl">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <Settings className="w-5 h-5 text-[#C9A86A]" />
@@ -61,7 +61,7 @@ export const BusinessSettings: React.FC<Props> = ({
       <form onSubmit={handleSave} className="space-y-6">
         
         {/* 1. Full Book Mode™ Strategic Scheduling Control */}
-        <div className="bg-[#151519] rounded-3xl border border-white/20 shadow-xl p-6 space-y-4 shadow-xl relative overflow-hidden">
+        <div className="bg-[#10261E] rounded-3xl border border-white/20 shadow-xl p-6 space-y-4 shadow-xl relative overflow-hidden">
           <div className="flex items-center justify-between">
             <div>
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
@@ -83,7 +83,7 @@ export const BusinessSettings: React.FC<Props> = ({
               className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                 profile.lookBusyMode === 'off'
                   ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white shadow-md'
-                  : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
+                  : 'border-[#1F3D30] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -100,7 +100,7 @@ export const BusinessSettings: React.FC<Props> = ({
               className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                 profile.lookBusyMode === 'conservative'
                   ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white shadow-md'
-                  : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
+                  : 'border-[#1F3D30] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -117,7 +117,7 @@ export const BusinessSettings: React.FC<Props> = ({
               className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                 profile.lookBusyMode === 'moderate'
                   ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white shadow-md'
-                  : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
+                  : 'border-[#1F3D30] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -134,7 +134,7 @@ export const BusinessSettings: React.FC<Props> = ({
               className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                 profile.lookBusyMode === 'aggressive'
                   ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white shadow-md'
-                  : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
+                  : 'border-[#1F3D30] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -147,7 +147,7 @@ export const BusinessSettings: React.FC<Props> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 pt-3 border-t border-[#272522]">
+          <div className="flex items-center gap-3 pt-3 border-t border-[#1F3D30]">
             <input
               type="checkbox"
               id="scarcity_badge"
@@ -162,7 +162,7 @@ export const BusinessSettings: React.FC<Props> = ({
         </div>
 
         {/* 2. Appointment Approval Control */}
-        <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
+        <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
           <div className="flex items-center justify-between">
             <div>
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
@@ -181,7 +181,7 @@ export const BusinessSettings: React.FC<Props> = ({
               className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                 profile.bookingApprovalMode === 'requires_approval'
                   ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white'
-                  : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
+                  : 'border-[#1F3D30] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -200,7 +200,7 @@ export const BusinessSettings: React.FC<Props> = ({
               className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                 profile.bookingApprovalMode === 'instant'
                   ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white'
-                  : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
+                  : 'border-[#1F3D30] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -217,7 +217,7 @@ export const BusinessSettings: React.FC<Props> = ({
         </div>
 
         {/* 3. Cancellation & Deposit Rules */}
-        <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
+        <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
           <h4 className="text-sm font-bold text-white flex items-center gap-2">
             <DollarSign className="w-4 h-4 text-[#C9A86A]" />
             <span>Deposits & Cancellation Protections</span>
@@ -275,7 +275,7 @@ export const BusinessSettings: React.FC<Props> = ({
         </div>
 
         {/* 4. Booking Microsite Design Studio (Colors & Fonts) */}
-        <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 space-y-5 shadow-xl">
+        <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 space-y-5 shadow-xl">
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
@@ -306,7 +306,7 @@ export const BusinessSettings: React.FC<Props> = ({
                     className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
                         ? 'border-[#C9A86A] bg-[#C9A86A]/15'
-                        : 'border-[#272522] bg-[#0A0A0B] hover:border-white/25'
+                        : 'border-[#1F3D30] bg-[#0A0A0B] hover:border-white/25'
                     }`}
                   >
                     <div className="min-w-0">
@@ -383,7 +383,7 @@ export const BusinessSettings: React.FC<Props> = ({
                     className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                       isSelected
                         ? 'border-[#C9A86A] bg-[#C9A86A]/15'
-                        : 'border-[#272522] bg-[#0A0A0B] hover:border-white/25'
+                        : 'border-[#1F3D30] bg-[#0A0A0B] hover:border-white/25'
                     }`}
                   >
                     <p
@@ -452,7 +452,7 @@ export const BusinessSettings: React.FC<Props> = ({
         </div>
 
         {/* 5. Booking URL Handle */}
-        <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
+        <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
           <h4 className="text-sm font-bold text-white flex items-center gap-2">
             <Globe className="w-4 h-4 text-[#C9A86A]" />
             <span>Personalized Booking URL Handle</span>
@@ -474,7 +474,7 @@ export const BusinessSettings: React.FC<Props> = ({
 
         {/* 5. Data Portability & Studio Backups */}
         {onExportBackup && (
-          <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
+          <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
             <div className="flex items-start justify-between gap-3 flex-wrap">
               <div>
                 <h4 className="text-sm font-bold text-white flex items-center gap-2">
@@ -499,7 +499,7 @@ export const BusinessSettings: React.FC<Props> = ({
                   onExportBackup('json');
                   setLastBackupTime(new Date().toLocaleTimeString());
                 }}
-                className="px-4 py-2.5 rounded-xl bg-[#0A0A0B] hover:bg-[#1E1D21] border border-[#C9A86A]/40 text-[#C9A86A] font-bold text-xs flex items-center gap-2 cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-[#0A0A0B] hover:bg-[#163328] border border-[#C9A86A]/40 text-[#C9A86A] font-bold text-xs flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Full Studio Backup (.json)</span>
@@ -511,7 +511,7 @@ export const BusinessSettings: React.FC<Props> = ({
                   onExportBackup('csv');
                   setLastBackupTime(new Date().toLocaleTimeString());
                 }}
-                className="px-4 py-2.5 rounded-xl bg-[#0A0A0B] hover:bg-[#1E1D21] border border-white/15 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-[#0A0A0B] hover:bg-[#163328] border border-white/15 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <Download className="w-4 h-4 text-white/70" />
                 <span>Export Client Directory (.csv)</span>

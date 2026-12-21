@@ -95,7 +95,7 @@ export const CheckoutPOS: React.FC<Props> = ({
     <div className="space-y-6">
       
       {/* Top Header */}
-      <div className="flex items-center justify-between bg-[#151519] p-4 rounded-3xl border border-white/10 shadow-xl">
+      <div className="flex items-center justify-between bg-[#10261E] p-4 rounded-3xl border border-white/10 shadow-xl">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <CreditCard className="w-5 h-5 text-[#C9A86A]" />
@@ -117,8 +117,8 @@ export const CheckoutPOS: React.FC<Props> = ({
         <div className="lg:col-span-7 space-y-6">
           
           {/* Cart Items Table */}
-          <div className="bg-[#151519] rounded-3xl border border-white/10 p-5 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between pb-3 border-b border-[#272522]">
+          <div className="bg-[#10261E] rounded-3xl border border-white/10 p-5 space-y-4 shadow-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#1F3D30]">
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
                 <ShoppingBag className="w-4 h-4 text-[#C9A86A]" />
                 <span>Ticket Items</span>
@@ -158,7 +158,7 @@ export const CheckoutPOS: React.FC<Props> = ({
           </div>
 
           {/* Retail Inventory Upsell Grid */}
-          <div className="bg-[#151519] rounded-3xl border border-white/10 p-5 space-y-4 shadow-xl">
+          <div className="bg-[#10261E] rounded-3xl border border-white/10 p-5 space-y-4 shadow-xl">
             <h4 className="text-sm font-bold text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#C9A86A]" />
               <span>Add Retail Products to Cart</span>
@@ -175,7 +175,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                     <p className="text-xs font-semibold text-white group-hover:text-[#C9A86A] transition-colors">{prod.name}</p>
                     <p className="text-[10px] text-[#D8D1C5]/70 font-mono">${prod.price} • Stock: {prod.stock}</p>
                   </div>
-                  <span className="w-6 h-6 rounded-lg bg-[#111114] group-hover:bg-[#C9A86A] group-hover:text-[#0A0A0B] flex items-center justify-center text-white text-xs transition-colors shrink-0">
+                  <span className="w-6 h-6 rounded-lg bg-[#0C1B15] group-hover:bg-[#C9A86A] group-hover:text-[#0A0A0B] flex items-center justify-center text-white text-xs transition-colors shrink-0">
                     <Plus className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -187,7 +187,7 @@ export const CheckoutPOS: React.FC<Props> = ({
 
         {/* Right Column: Tipping Presets, Payment & Checkout */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 shadow-2xl space-y-6">
+          <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 shadow-2xl space-y-6">
             
             {/* Tipping Presets Section (18%, 20%, 25%, Custom) */}
             <div className="space-y-3">
@@ -253,7 +253,7 @@ export const CheckoutPOS: React.FC<Props> = ({
             </div>
 
             {/* Payment Method Selector */}
-            <div className="space-y-3 pt-4 border-t border-[#272522]">
+            <div className="space-y-3 pt-4 border-t border-[#1F3D30]">
               <label className="text-xs font-bold text-white uppercase tracking-wider block">
                 Payment Method
               </label>
@@ -265,7 +265,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                   className={`p-3 rounded-2xl border flex items-center gap-2 cursor-pointer transition-all ${
                     paymentMethod === 'card'
                       ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white'
-                      : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
+                      : 'border-[#1F3D30] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
                   }`}
                 >
                   <CreditCard className="w-4 h-4 text-[#C9A86A]" />
@@ -278,7 +278,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                   className={`p-3 rounded-2xl border flex items-center gap-2 cursor-pointer transition-all ${
                     paymentMethod === 'apple_pay'
                       ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white'
-                      : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
+                      : 'border-[#1F3D30] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
                   }`}
                 >
                   <Smartphone className="w-4 h-4 text-[#C9A86A]" />
@@ -291,7 +291,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                   className={`p-3 rounded-2xl border flex items-center gap-2 cursor-pointer transition-all ${
                     paymentMethod === 'cash'
                       ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white'
-                      : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
+                      : 'border-[#1F3D30] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
                   }`}
                 >
                   <Banknote className="w-4 h-4 text-[#C9A86A]" />
@@ -304,7 +304,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                   className={`p-3 rounded-2xl border flex items-center gap-2 cursor-pointer transition-all ${
                     paymentMethod === 'card_on_file'
                       ? 'border-[#C9A86A] bg-[#C9A86A]/15 text-white'
-                      : 'border-[#272522] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
+                      : 'border-[#1F3D30] bg-[#0A0A0B] text-[#D8D1C5] hover:border-white/30/40'
                   }`}
                 >
                   <CreditCard className="w-4 h-4 text-[#C9A86A]" />
@@ -314,7 +314,7 @@ export const CheckoutPOS: React.FC<Props> = ({
             </div>
 
             {/* Calculations Breakdown */}
-            <div className="space-y-2 pt-4 border-t border-[#272522] text-xs text-[#D8D1C5]">
+            <div className="space-y-2 pt-4 border-t border-[#1F3D30] text-xs text-[#D8D1C5]">
               <div className="flex justify-between">
                 <span className="text-[#D8D1C5]/70">Subtotal:</span>
                 <span className="font-mono text-white">${subtotal.toFixed(2)}</span>
@@ -333,7 +333,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                   <span className="font-mono">-${depositAlreadyPaid.toFixed(2)}</span>
                 </div>
               )}
-              <div className="flex justify-between text-base font-bold text-white pt-2 border-t border-[#272522]">
+              <div className="flex justify-between text-base font-bold text-white pt-2 border-t border-[#1F3D30]">
                 <span>{depositAlreadyPaid > 0 ? 'Balance Due Today:' : 'Total Due:'}</span>
                 <span className="font-mono text-[#C9A86A] text-xl">${balanceDue.toFixed(2)}</span>
               </div>
@@ -356,7 +356,7 @@ export const CheckoutPOS: React.FC<Props> = ({
       {/* 4. Digital Receipt Modal */}
       {completedTx && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-sm rounded-3xl bg-[#151519] border border-white/20 p-6 shadow-2xl text-white space-y-4">
+          <div className="relative w-full max-w-sm rounded-3xl bg-[#10261E] border border-white/20 p-6 shadow-2xl text-white space-y-4">
             <div className="text-center space-y-1">
               <div className="w-12 h-12 rounded-full bg-[#C9A86A]/15 text-[#C9A86A] mx-auto flex items-center justify-center">
                 <CheckCircle2 className="w-6 h-6" />
@@ -379,7 +379,7 @@ export const CheckoutPOS: React.FC<Props> = ({
                 <span className="text-white capitalize">{completedTx.paymentMethod.replace('_', ' ')}</span>
               </div>
 
-              <div className="border-t border-[#272522] pt-2 space-y-1">
+              <div className="border-t border-[#1F3D30] pt-2 space-y-1">
                 {completedTx.items.map((item, idx) => (
                   <div key={idx} className="flex justify-between">
                     <span className="text-white">{item.name}</span>
@@ -388,12 +388,12 @@ export const CheckoutPOS: React.FC<Props> = ({
                 ))}
               </div>
 
-              <div className="border-t border-[#272522] pt-2 space-y-1">
+              <div className="border-t border-[#1F3D30] pt-2 space-y-1">
                 <div className="flex justify-between text-[#D8D1C5]/70">
                   <span>Tip:</span>
                   <span className="text-[#C9A86A] font-mono font-bold">+${completedTx.tipAmount.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between font-bold text-white text-sm pt-1 border-t border-[#272522]">
+                <div className="flex justify-between font-bold text-white text-sm pt-1 border-t border-[#1F3D30]">
                   <span>Total Paid:</span>
                   <span className="text-[#C9A86A] font-mono">${completedTx.total.toFixed(2)}</span>
                 </div>
@@ -402,7 +402,7 @@ export const CheckoutPOS: React.FC<Props> = ({
 
             <button
               onClick={() => setCompletedTx(null)}
-              className="w-full py-3 rounded-xl bg-[#111114] hover:bg-[#272522] text-white font-bold text-xs transition-colors border border-white/10 cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#0C1B15] hover:bg-[#1F3D30] text-white font-bold text-xs transition-colors border border-white/10 cursor-pointer"
             >
               Done & Close Ticket
             </button>

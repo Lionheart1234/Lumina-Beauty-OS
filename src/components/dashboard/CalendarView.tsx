@@ -335,7 +335,7 @@ export const CalendarView: React.FC<Props> = ({
             {pendingRequests.map((req) => (
               <div
                 key={req.id}
-                className="bg-[#111114] rounded-xl p-4 border border-amber-500/25 shadow-md space-y-3"
+                className="bg-[#0C1B15] rounded-xl p-4 border border-amber-500/25 shadow-md space-y-3"
               >
                 <div className="flex items-start justify-between">
                   <div>
@@ -347,7 +347,7 @@ export const CalendarView: React.FC<Props> = ({
                   </span>
                 </div>
 
-                <div className="text-xs text-white/80 space-y-1 bg-[#1B1B20] p-2.5 rounded-xl border border-white/5">
+                <div className="text-xs text-white/80 space-y-1 bg-[#163328] p-2.5 rounded-xl border border-white/5">
                   <p><strong className="text-white">Services:</strong> {req.serviceNames.join(', ')}</p>
                   <p><strong className="text-white">Requested:</strong> {req.date} at {req.startTime} ({req.durationMinutes} mins)</p>
                   {req.notes && <p className="italic text-white/70">"{req.notes}"</p>}
@@ -370,7 +370,7 @@ export const CalendarView: React.FC<Props> = ({
 
                   <button
                     onClick={() => setDeclineModalApt(req)}
-                    className="py-2.5 px-3 rounded-xl bg-[#1B1B20] hover:bg-[#272522] border border-[#F5F1E8]/25 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="py-2.5 px-3 rounded-xl bg-[#163328] hover:bg-[#1F3D30] border border-[#F5F1E8]/25 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                     <span>Decline Request</span>
@@ -384,7 +384,7 @@ export const CalendarView: React.FC<Props> = ({
 
       {/* Full Book Mode Status Notification */}
       {business.lookBusyMode && business.lookBusyMode !== 'off' && (
-        <div className="p-3 bg-[#151519] border border-white/10 rounded-xl flex items-center justify-between text-xs text-white/80">
+        <div className="p-3 bg-[#10261E] border border-white/10 rounded-xl flex items-center justify-between text-xs text-white/80">
           <div className="flex items-center gap-2">
             <Flame className="w-4 h-4 text-amber-400" />
             <span>
@@ -398,11 +398,11 @@ export const CalendarView: React.FC<Props> = ({
       )}
 
       {/* 2. Calendar Header Controls */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#151519] p-4 rounded-2xl border border-white/10 shadow-lg">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#10261E] p-4 rounded-2xl border border-white/10 shadow-lg">
         
         {/* Date Selector with dynamic navigation */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 bg-[#111114] p-1 rounded-xl border border-white/10">
+          <div className="flex items-center gap-1 bg-[#0C1B15] p-1 rounded-xl border border-white/10">
             <button
               onClick={handlePrevDate}
               title="Previous"
@@ -427,7 +427,7 @@ export const CalendarView: React.FC<Props> = ({
             </button>
           </div>
 
-          <div className="px-3.5 py-1.5 rounded-xl bg-[#111114] border border-white/10 text-xs sm:text-sm font-bold text-white font-mono flex items-center gap-2">
+          <div className="px-3.5 py-1.5 rounded-xl bg-[#0C1B15] border border-white/10 text-xs sm:text-sm font-bold text-white font-mono flex items-center gap-2">
             <CalendarIcon className="w-3.5 h-3.5 text-white/60" />
             <span>{getHeaderTitle()}</span>
           </div>
@@ -435,7 +435,7 @@ export const CalendarView: React.FC<Props> = ({
 
         {/* View Switcher (Day, Week, Month, Staff) & New Appointment */}
         <div className="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end">
-          <div className="flex items-center bg-[#111114] rounded-xl p-1 border border-white/10">
+          <div className="flex items-center bg-[#0C1B15] rounded-xl p-1 border border-white/10">
             <button
               onClick={() => setViewMode('day')}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
@@ -489,7 +489,7 @@ export const CalendarView: React.FC<Props> = ({
 
       {/* VIEW A: WEEK VIEW (7 COLUMNS) */}
       {viewMode === 'week' && (
-        <div className="rounded-2xl bg-[#151519] border border-white/10 p-4 md:p-5 overflow-x-auto shadow-xl">
+        <div className="rounded-2xl bg-[#10261E] border border-white/10 p-4 md:p-5 overflow-x-auto shadow-xl">
           <div className="min-w-[850px] grid grid-cols-7 gap-3">
             {getWeekDays(selectedDate).map((day) => {
               const dayApts = appointments.filter(
@@ -507,8 +507,8 @@ export const CalendarView: React.FC<Props> = ({
                   key={day.date}
                   className={`rounded-xl p-3 border transition-all flex flex-col justify-between min-h-[460px] ${
                     isSelectedDay
-                      ? 'bg-[#1E1D21] border-white/30 shadow-md ring-1 ring-white/15'
-                      : 'bg-[#111114] border-white/5 hover:border-white/15'
+                      ? 'bg-[#163328] border-white/30 shadow-md ring-1 ring-white/15'
+                      : 'bg-[#0C1B15] border-white/5 hover:border-white/15'
                   }`}
                 >
                   {/* Column Header */}
@@ -544,7 +544,7 @@ export const CalendarView: React.FC<Props> = ({
                           <div
                             key={apt.id}
                             onClick={() => setSelectedApt(apt)}
-                            className="p-2.5 rounded-xl bg-[#151519] border border-white/10 hover:border-white/30 cursor-pointer transition-all space-y-1.5 shadow-sm group"
+                            className="p-2.5 rounded-xl bg-[#10261E] border border-white/10 hover:border-white/30 cursor-pointer transition-all space-y-1.5 shadow-sm group"
                           >
                             <div className="flex items-center justify-between">
                               <span className="text-[10px] font-mono text-white/80 font-bold">
@@ -590,7 +590,7 @@ export const CalendarView: React.FC<Props> = ({
 
       {/* VIEW B: MONTH VIEW (FULL 7x5 or 7x6 GRID) */}
       {viewMode === 'month' && (
-        <div className="rounded-2xl bg-[#151519] border border-white/10 p-4 md:p-6 shadow-xl space-y-4">
+        <div className="rounded-2xl bg-[#10261E] border border-white/10 p-4 md:p-6 shadow-xl space-y-4">
           <div className="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-white/60 pb-2 border-b border-white/10">
             <span>Sun</span>
             <span>Mon</span>
@@ -617,9 +617,9 @@ export const CalendarView: React.FC<Props> = ({
                   onClick={() => setSelectedDate(cell.date)}
                   className={`min-h-[105px] p-2 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                     cell.isSelected
-                      ? 'bg-[#1E1D21] border-white/30 shadow-md ring-1 ring-white/20'
+                      ? 'bg-[#163328] border-white/30 shadow-md ring-1 ring-white/20'
                       : cell.inCurrentMonth
-                      ? 'bg-[#111114] border-white/5 hover:border-white/20'
+                      ? 'bg-[#0C1B15] border-white/5 hover:border-white/20'
                       : 'bg-[#0A0A0B]/60 border-transparent opacity-40 hover:opacity-70'
                   }`}
                 >
@@ -652,7 +652,7 @@ export const CalendarView: React.FC<Props> = ({
                           e.stopPropagation();
                           setSelectedApt(apt);
                         }}
-                        className="px-1.5 py-0.5 rounded bg-[#151519] hover:bg-[#1E1D21] border border-white/10 text-[10px] text-white truncate transition-colors flex items-center justify-between"
+                        className="px-1.5 py-0.5 rounded bg-[#10261E] hover:bg-[#163328] border border-white/10 text-[10px] text-white truncate transition-colors flex items-center justify-between"
                         title={`${apt.startTime} - ${apt.clientName}`}
                       >
                         <span className="truncate">{apt.clientName.split(' ')[0]}</span>
@@ -688,12 +688,12 @@ export const CalendarView: React.FC<Props> = ({
 
       {/* VIEW C: MULTI-STAFF COLUMNS (FOR SALONS) */}
       {viewMode === 'staff' && business.tier === 'salon' && (
-        <div className="rounded-2xl bg-[#151519] border border-white/10 p-4 overflow-x-auto shadow-xl">
+        <div className="rounded-2xl bg-[#10261E] border border-white/10 p-4 overflow-x-auto shadow-xl">
           <div className="min-w-[700px] grid grid-cols-4 gap-4">
             {providers.slice(0, 4).map((provider) => {
               const staffApts = dayAppointments.filter((a) => a.providerId === provider.id);
               return (
-                <div key={provider.id} className="bg-[#111114] rounded-xl p-3 border border-white/5 space-y-3">
+                <div key={provider.id} className="bg-[#0C1B15] rounded-xl p-3 border border-white/5 space-y-3">
                   <div className="flex items-center gap-2 pb-2 border-b border-white/10">
                     <img src={provider.avatar} alt={provider.name} className="w-8 h-8 rounded-full object-cover border border-white/10" />
                     <div className="truncate">
@@ -710,7 +710,7 @@ export const CalendarView: React.FC<Props> = ({
                         <div
                           key={apt.id}
                           onClick={() => setSelectedApt(apt)}
-                          className="p-3 rounded-xl bg-[#151519] border border-white/10 hover:border-white/30 cursor-pointer transition-all space-y-1.5 shadow-sm"
+                          className="p-3 rounded-xl bg-[#10261E] border border-white/10 hover:border-white/30 cursor-pointer transition-all space-y-1.5 shadow-sm"
                         >
                           <div className="flex justify-between items-start">
                             <span className="text-[10px] font-mono text-white font-bold">{apt.startTime}</span>
@@ -737,7 +737,7 @@ export const CalendarView: React.FC<Props> = ({
 
       {/* VIEW D: STANDARD DAY TIMELINE */}
       {viewMode === 'day' && (
-        <div className="rounded-2xl bg-[#151519] border border-white/10 p-4 sm:p-6 space-y-3 shadow-xl">
+        <div className="rounded-2xl bg-[#10261E] border border-white/10 p-4 sm:p-6 space-y-3 shadow-xl">
           {timeSlots.map((time) => {
             const slotApt = dayAppointments.find((a) => a.startTime === time);
             return (
@@ -750,7 +750,7 @@ export const CalendarView: React.FC<Props> = ({
                   {slotApt ? (
                     <div
                       onClick={() => setSelectedApt(slotApt)}
-                      className="p-4 rounded-xl bg-[#111114] border border-white/15 hover:border-white/30 cursor-pointer transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm"
+                      className="p-4 rounded-xl bg-[#0C1B15] border border-white/15 hover:border-white/30 cursor-pointer transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
@@ -803,7 +803,7 @@ export const CalendarView: React.FC<Props> = ({
       {/* 4. Appointment Detail Modal Drawer */}
       {selectedApt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-lg rounded-2xl bg-[#151519] border border-white/20 p-6 shadow-2xl text-white space-y-5">
+          <div className="relative w-full max-w-lg rounded-2xl bg-[#10261E] border border-white/20 p-6 shadow-2xl text-white space-y-5">
             <button
               onClick={() => {
                 setSelectedApt(null);
@@ -826,7 +826,7 @@ export const CalendarView: React.FC<Props> = ({
             </div>
 
             <div className="space-y-3 text-xs text-white/80">
-              <div className="bg-[#111114] p-4 rounded-xl border border-white/5 space-y-1.5">
+              <div className="bg-[#0C1B15] p-4 rounded-xl border border-white/5 space-y-1.5">
                 <p><strong className="text-white">Services:</strong> {selectedApt.serviceNames.join(', ')}</p>
                 <p><strong className="text-white">Scheduled:</strong> {selectedApt.date} at {selectedApt.startTime} ({selectedApt.durationMinutes} min)</p>
                 <p><strong className="text-white">Provider:</strong> {selectedApt.providerName}</p>
@@ -845,7 +845,7 @@ export const CalendarView: React.FC<Props> = ({
               </div>
 
               {selectedApt.notes && (
-                <div className="bg-[#111114] p-3.5 rounded-xl border border-white/5">
+                <div className="bg-[#0C1B15] p-3.5 rounded-xl border border-white/5">
                   <p className="text-white font-medium mb-1">Client Consultation Notes:</p>
                   <p className="text-white/70 italic">{selectedApt.notes}</p>
                 </div>
@@ -853,7 +853,7 @@ export const CalendarView: React.FC<Props> = ({
 
               {/* Cancellation & Deposit Disposition Panel */}
               {showCancelFlow && (
-                <div className="bg-[#1B1B20] border border-[#F5F1E8]/25 rounded-xl p-4 space-y-3">
+                <div className="bg-[#163328] border border-[#F5F1E8]/25 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <p className="font-bold text-[#F5F1E8] flex items-center gap-1.5">
                       <AlertCircle className="w-4 h-4 text-[#C9A86A]" />
@@ -882,7 +882,7 @@ export const CalendarView: React.FC<Props> = ({
                         className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border cursor-pointer ${
                           cancelType === opt.id
                             ? 'bg-[#F5F1E8]/15 border-[#C9A86A] text-white'
-                            : 'bg-[#111114] border-white/10 text-white/70'
+                            : 'bg-[#0C1B15] border-white/10 text-white/70'
                         }`}
                       >
                         {opt.label}
@@ -900,7 +900,7 @@ export const CalendarView: React.FC<Props> = ({
                         onChange={(e) =>
                           setDepositAction(e.target.value as 'refund' | 'transfer_credit' | 'forfeit')
                         }
-                        className="w-full bg-[#111114] border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#C9A86A]"
+                        className="w-full bg-[#0C1B15] border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#C9A86A]"
                       >
                         <option value="refund">
                           Refund ${selectedApt.depositPaid.toFixed(2)} Deposit to Client
@@ -984,7 +984,7 @@ export const CalendarView: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => setShowCancelFlow(true)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#1B1B20] hover:bg-[#272522] border border-[#F5F1E8]/20 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#163328] hover:bg-[#1F3D30] border border-[#F5F1E8]/20 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <AlertCircle className="w-3.5 h-3.5" />
                     <span>Cancel / Mark No-Show & Manage Deposit</span>
@@ -999,7 +999,7 @@ export const CalendarView: React.FC<Props> = ({
       {/* 5. Decline Reason Dialog Modal */}
       {declineModalApt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-md rounded-2xl bg-[#151519] border border-[#F5F1E8]/25 p-6 shadow-2xl text-white space-y-4">
+          <div className="relative w-full max-w-md rounded-2xl bg-[#10261E] border border-[#F5F1E8]/25 p-6 shadow-2xl text-white space-y-4">
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
               <AlertCircle className="w-5 h-5 text-[#C9A86A]" />
               <span>Decline Appointment Request</span>
@@ -1017,7 +1017,7 @@ export const CalendarView: React.FC<Props> = ({
               <select
                 value={declineReason}
                 onChange={(e) => setDeclineReason(e.target.value)}
-                className="w-full bg-[#111114] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-white/40"
+                className="w-full bg-[#0C1B15] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-white/40"
               >
                 <option>Schedule conflict at requested time</option>
                 <option>Service requires in-person pre-consultation</option>
@@ -1049,7 +1049,7 @@ export const CalendarView: React.FC<Props> = ({
       {/* 6. New Appointment Modal */}
       {showNewAptModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-md rounded-2xl bg-[#151519] border border-white/20 p-6 shadow-2xl text-white space-y-4">
+          <div className="relative w-full max-w-md rounded-2xl bg-[#10261E] border border-white/20 p-6 shadow-2xl text-white space-y-4">
             <button
               onClick={() => setShowNewAptModal(false)}
               className="absolute top-4 right-4 text-white/50 hover:text-white p-1"
@@ -1069,7 +1069,7 @@ export const CalendarView: React.FC<Props> = ({
                   type="date"
                   value={modalDate}
                   onChange={(e) => setModalDate(e.target.value)}
-                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
+                  className="w-full bg-[#0C1B15] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
                 />
               </div>
 
@@ -1081,7 +1081,7 @@ export const CalendarView: React.FC<Props> = ({
                   placeholder="e.g. Rachel Adams"
                   value={newClientName}
                   onChange={(e) => setNewClientName(e.target.value)}
-                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
+                  className="w-full bg-[#0C1B15] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
                 />
               </div>
 
@@ -1092,7 +1092,7 @@ export const CalendarView: React.FC<Props> = ({
                   placeholder="(555) 000-0000"
                   value={newClientPhone}
                   onChange={(e) => setNewClientPhone(e.target.value)}
-                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
+                  className="w-full bg-[#0C1B15] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
                 />
               </div>
 
@@ -1101,7 +1101,7 @@ export const CalendarView: React.FC<Props> = ({
                 <select
                   value={newServiceId}
                   onChange={(e) => setNewServiceId(e.target.value)}
-                  className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
+                  className="w-full bg-[#0C1B15] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
                 >
                   {services.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -1117,7 +1117,7 @@ export const CalendarView: React.FC<Props> = ({
                   <select
                     value={newProviderId}
                     onChange={(e) => setNewProviderId(e.target.value)}
-                    className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
+                    className="w-full bg-[#0C1B15] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
                   >
                     {providers.map((p) => (
                       <option key={p.id} value={p.id}>{p.name}</option>
@@ -1130,7 +1130,7 @@ export const CalendarView: React.FC<Props> = ({
                   <select
                     value={newTime}
                     onChange={(e) => setNewTime(e.target.value)}
-                    className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
+                    className="w-full bg-[#0C1B15] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30"
                   >
                     {timeSlots.map((t) => (
                       <option key={t} value={t}>{t}</option>

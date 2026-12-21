@@ -492,7 +492,7 @@ export function App() {
 
       {/* Cloud Sync Error Banner */}
       {syncError && (
-        <div className="bg-[#1B1B20] border-b border-[#C9A86A]/40 px-4 py-2 text-xs text-[#F5F1E8] flex items-center justify-between">
+        <div className="bg-[#163328] border-b border-[#C9A86A]/40 px-4 py-2 text-xs text-[#F5F1E8] flex items-center justify-between">
           <span>
             <strong>Cloud Sync Notice:</strong> {syncError}
           </span>
@@ -530,7 +530,7 @@ export function App() {
           </main>
 
           {/* Footer */}
-          <footer className="border-t border-[#272522] bg-[#0A0A0B] py-12 text-center text-xs text-[#D8D1C5]/60 space-y-3">
+          <footer className="border-t border-[#1F3D30] bg-[#0A0A0B] py-12 text-center text-xs text-[#D8D1C5]/60 space-y-3">
             <div className="flex items-center justify-center gap-2 font-bold text-white text-sm">
               <span className="w-6 h-6 rounded-lg gold-gradient-bg text-[#0A0A0B] flex items-center justify-center text-xs font-black">
                 n.
@@ -551,7 +551,7 @@ export function App() {
       {/* 3a. Cloud Auth Gate if signed out while trying to open Cloud Dashboard */}
       {isCloudSignedOutDashboard && (
         <div className="flex-1 flex items-center justify-center p-6">
-          <div className="max-w-md w-full rounded-3xl bg-[#151519] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
+          <div className="max-w-md w-full rounded-3xl bg-[#10261E] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
             <h2 className="text-2xl font-bold text-white">Sign In to Your Private Workspace</h2>
             <p className="text-sm text-[#D8D1C5]/80">
               Each business workspace is isolated and protected by account authentication and Row Level Security.
@@ -569,7 +569,7 @@ export function App() {
       {/* 3b. First-time Cloud Account Prompt (no studios created yet) */}
       {isCloudEmpty && (
         <div className="flex-1 flex items-center justify-center p-6">
-          <div className="max-w-md w-full rounded-3xl bg-[#151519] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
+          <div className="max-w-md w-full rounded-3xl bg-[#10261E] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
             <h2 className="text-2xl font-bold text-white">Welcome to Your Private Cloud Workspace</h2>
             <p className="text-sm text-[#D8D1C5]/80">
               You are signed in as <span className="text-[#C9A86A] font-mono">{user?.email}</span>.

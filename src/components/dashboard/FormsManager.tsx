@@ -291,7 +291,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
   return (
     <div className="space-y-6 max-w-5xl">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#151519] p-4 rounded-3xl border border-white/10 shadow-xl">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#10261E] p-4 rounded-3xl border border-white/10 shadow-xl">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <FileCheck2 className="w-5 h-5 text-[#C9A86A]" />
@@ -326,7 +326,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'service_forms'
               ? 'gold-gradient-bg text-[#0A0A0B] shadow-md'
-              : 'bg-[#151519] text-[#D8D1C5] border border-white/10 hover:border-white/30'
+              : 'bg-[#10261E] text-[#D8D1C5] border border-white/10 hover:border-white/30'
           }`}
         >
           <Layers className="w-3.5 h-3.5" />
@@ -338,7 +338,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'default_form'
               ? 'gold-gradient-bg text-[#0A0A0B] shadow-md'
-              : 'bg-[#151519] text-[#D8D1C5] border border-white/10 hover:border-white/30'
+              : 'bg-[#10261E] text-[#D8D1C5] border border-white/10 hover:border-white/30'
           }`}
         >
           <Settings2 className="w-3.5 h-3.5" />
@@ -350,7 +350,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'preview'
               ? 'gold-gradient-bg text-[#0A0A0B] shadow-md'
-              : 'bg-[#151519] text-[#D8D1C5] border border-white/10 hover:border-white/30'
+              : 'bg-[#10261E] text-[#D8D1C5] border border-white/10 hover:border-white/30'
           }`}
         >
           <Eye className="w-3.5 h-3.5" />
@@ -362,7 +362,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
       {activeTab === 'service_forms' && (
         <div className="space-y-6">
           {/* Quick-Add Templates Bar */}
-          <div className="bg-[#151519] rounded-3xl border border-white/10 p-5 space-y-3 shadow-xl">
+          <div className="bg-[#10261E] rounded-3xl border border-white/10 p-5 space-y-3 shadow-xl">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
                 <h4 className="text-sm font-bold text-white flex items-center gap-2">
@@ -375,7 +375,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
               </div>
               <button
                 onClick={() => handleCreateFromTemplate('blank')}
-                className="px-3.5 py-2 rounded-xl bg-[#111114] hover:bg-[#272522] border border-white/15 text-[#C9A86A] font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#0C1B15] hover:bg-[#1F3D30] border border-white/15 text-[#C9A86A] font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Blank Consent Form</span>
@@ -387,7 +387,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                 <button
                   key={tpl.key}
                   onClick={() => handleCreateFromTemplate(tpl.key)}
-                  className="px-3 py-1.5 rounded-xl bg-[#0A0A0B] hover:bg-[#1E1D21] border border-white/10 hover:border-[#C9A86A]/50 text-xs text-[#D8D1C5] hover:text-white font-medium transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#0A0A0B] hover:bg-[#163328] border border-white/10 hover:border-[#C9A86A]/50 text-xs text-[#D8D1C5] hover:text-white font-medium transition-colors cursor-pointer"
                 >
                   {tpl.label}
                 </button>
@@ -396,7 +396,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
           </div>
 
           {serviceForms.length === 0 ? (
-            <div className="bg-[#151519] rounded-3xl border border-dashed border-white/15 p-10 text-center space-y-2">
+            <div className="bg-[#10261E] rounded-3xl border border-dashed border-white/15 p-10 text-center space-y-2">
               <FileSignature className="w-8 h-8 text-[#C9A86A]/70 mx-auto" />
               <h4 className="text-sm font-bold text-white">No service-specific consent forms yet</h4>
               <p className="text-xs text-[#D8D1C5]/70 max-w-md mx-auto">
@@ -408,9 +408,9 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
               {serviceForms.map((form) => (
                 <div
                   key={form.id}
-                  className="bg-[#151519] rounded-3xl border border-white/15 p-6 space-y-5 shadow-xl"
+                  className="bg-[#10261E] rounded-3xl border border-white/15 p-6 space-y-5 shadow-xl"
                 >
-                  <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#272522]">
+                  <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#1F3D30]">
                     <div className="flex-1 space-y-2">
                       <label className="text-[10px] uppercase tracking-wider font-bold text-[#C9A86A]">
                         Consent Form Title
@@ -425,7 +425,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                     <button
                       onClick={() => handleDeleteServiceForm(form.id)}
                       title="Delete consent form"
-                      className="p-2 rounded-xl bg-[#1B1B20] hover:bg-[#272522] border border-[#F5F1E8]/20 text-[#D8D1C5] cursor-pointer mt-5"
+                      className="p-2 rounded-xl bg-[#163328] hover:bg-[#1F3D30] border border-[#F5F1E8]/20 text-[#D8D1C5] cursor-pointer mt-5"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -499,7 +499,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                           setQuestionTargetFormId(form.id);
                           setShowAddQuestionModal(true);
                         }}
-                        className="px-3 py-1 rounded-lg bg-[#111114] hover:bg-[#272522] border border-white/15 text-[#C9A86A] text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1 rounded-lg bg-[#0C1B15] hover:bg-[#1F3D30] border border-white/15 text-[#C9A86A] text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
                       >
                         <Plus className="w-3 h-3" />
                         <span>Add Question</span>
@@ -535,7 +535,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                   </div>
 
                   {/* Digital Signature Toggle */}
-                  <div className="flex items-center gap-2.5 pt-2 border-t border-[#272522]">
+                  <div className="flex items-center gap-2.5 pt-2 border-t border-[#1F3D30]">
                     <input
                       type="checkbox"
                       id={`sig_${form.id}`}
@@ -563,8 +563,8 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
       {activeTab === 'default_form' && (
         <div className="space-y-6">
           {/* Section 1: Custom Questionnaire Fields */}
-          <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 md:p-8 space-y-6 shadow-xl">
-            <div className="flex items-center justify-between pb-4 border-b border-[#272522]">
+          <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 md:p-8 space-y-6 shadow-xl">
+            <div className="flex items-center justify-between pb-4 border-b border-[#1F3D30]">
               <div>
                 <h4 className="text-base font-bold text-white flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#C9A86A]" />
@@ -580,7 +580,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                   setQuestionTargetFormId(null);
                   setShowAddQuestionModal(true);
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-[#111114] hover:bg-[#272522] border border-white/20/40 text-[#C9A86A] font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-[#0C1B15] hover:bg-[#1F3D30] border border-white/20/40 text-[#C9A86A] font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Question</span>
@@ -594,17 +594,17 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                   className={`p-4 rounded-2xl border transition-all flex items-center justify-between gap-4 text-xs ${
                     field.enabled
                       ? 'bg-[#0A0A0B] border-white/10'
-                      : 'bg-[#0A0A0B]/50 border-[#272522] opacity-60'
+                      : 'bg-[#0A0A0B]/50 border-[#1F3D30] opacity-60'
                   }`}
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-white text-sm">{field.label}</span>
-                      <span className="text-[10px] font-mono uppercase bg-[#111114] text-[#C9A86A] px-2 py-0.5 rounded border border-white/10">
+                      <span className="text-[10px] font-mono uppercase bg-[#0C1B15] text-[#C9A86A] px-2 py-0.5 rounded border border-white/10">
                         {field.type}
                       </span>
                       {field.required && (
-                        <span className="text-[10px] font-bold text-[#C9A86A] bg-[#1B1B20] px-1.5 py-0.2 rounded">
+                        <span className="text-[10px] font-bold text-[#C9A86A] bg-[#163328] px-1.5 py-0.2 rounded">
                           Required
                         </span>
                       )}
@@ -641,8 +641,8 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
           </div>
 
           {/* Section 2: Custom Liability Waiver & Signature */}
-          <div className="bg-[#151519] rounded-3xl border border-white/10 p-6 md:p-8 space-y-6 shadow-xl">
-            <div className="pb-4 border-b border-[#272522]">
+          <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 md:p-8 space-y-6 shadow-xl">
+            <div className="pb-4 border-b border-[#1F3D30]">
               <h4 className="text-base font-bold text-white flex items-center gap-2">
                 <FileSignature className="w-4 h-4 text-[#C9A86A]" />
                 <span>Default Studio Liability Waiver & Consent Text</span>
@@ -694,8 +694,8 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
 
       {/* TAB 3: LIVE PREVIEW OF MICROSITE INTAKE SECTION */}
       {activeTab === 'preview' && (
-        <div className="bg-[#151519] rounded-3xl border border-white/20 p-6 md:p-8 space-y-6 shadow-2xl">
-          <div className="pb-4 border-b border-[#272522] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-[#10261E] rounded-3xl border border-white/20 p-6 md:p-8 space-y-6 shadow-2xl">
+          <div className="pb-4 border-b border-[#1F3D30] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-[10px] font-bold text-[#C9A86A] uppercase tracking-wider">
                 {activePreviewForm ? 'Service-Specific Consent Form' : 'Studio Default Waiver'}
@@ -730,7 +730,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                   {field.label} {field.required && <span className="text-[#C9A86A]">*</span>}
                 </label>
                 {field.type === 'select' ? (
-                  <select className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white">
+                  <select className="w-full bg-[#0C1B15] border border-white/10 rounded-xl px-3 py-2 text-white">
                     {field.options?.map((opt, i) => (
                       <option key={i}>{opt}</option>
                     ))}
@@ -738,19 +738,19 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                 ) : field.type === 'textarea' ? (
                   <textarea
                     rows={2}
-                    className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-[#0C1B15] border border-white/10 rounded-xl px-3 py-2 text-white"
                   />
                 ) : (
                   <input
                     type="text"
                     placeholder="Client answer..."
-                    className="w-full bg-[#111114] border border-white/10 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-[#0C1B15] border border-white/10 rounded-xl px-3 py-2 text-white"
                   />
                 )}
               </div>
             ))}
 
-            <div className="p-4 bg-[#111114] rounded-xl border border-white/10 space-y-2">
+            <div className="p-4 bg-[#0C1B15] rounded-xl border border-white/10 space-y-2">
               <p className="font-bold text-white">{previewTitle}</p>
               <p className="text-[#D8D1C5] leading-relaxed text-[11px]">{previewWaiver}</p>
             </div>
@@ -760,7 +760,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                 <span className="font-bold text-white text-xs block">
                   Client Digital Touch Signature *
                 </span>
-                <div className="h-14 rounded-lg bg-[#111114] border border-dashed border-white/15 flex items-center justify-center font-serif italic text-[#C9A86A] text-base select-none">
+                <div className="h-14 rounded-lg bg-[#0C1B15] border border-dashed border-white/15 flex items-center justify-center font-serif italic text-[#C9A86A] text-base select-none">
                   Taylor Morgan (Digitally Signed)
                 </div>
               </div>
@@ -772,7 +772,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
       {/* Add Custom Question Modal */}
       {showAddQuestionModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-md rounded-3xl bg-[#151519] border border-white/20 p-6 shadow-2xl text-white space-y-4">
+          <div className="relative w-full max-w-md rounded-3xl bg-[#10261E] border border-white/20 p-6 shadow-2xl text-white space-y-4">
             <h4 className="text-base font-bold text-white flex items-center gap-2">
               <Plus className="w-4 h-4 text-[#C9A86A]" />
               <span>Add Custom Consent Question</span>
@@ -824,7 +824,7 @@ export const FormsManager: React.FC<Props> = ({ business, services, onUpdateBusi
                     setShowAddQuestionModal(false);
                     setQuestionTargetFormId(null);
                   }}
-                  className="py-2.5 rounded-xl bg-[#111114] text-[#D8D1C5] font-medium cursor-pointer"
+                  className="py-2.5 rounded-xl bg-[#0C1B15] text-[#D8D1C5] font-medium cursor-pointer"
                 >
                   Cancel
                 </button>

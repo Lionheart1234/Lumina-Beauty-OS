@@ -12,21 +12,21 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
 
   return (
     <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28 bg-[#0A0A0B]">
-      {/* Background Glow Elements - Subtle Warm Champagne & Ivory Aura */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[380px] bg-[#C9A86A]/10 blur-[160px] rounded-full pointer-events-none"></div>
-      <div className="absolute -top-24 right-10 w-96 h-96 bg-[#F5F1E8]/5 blur-[140px] rounded-full pointer-events-none"></div>
+      {/* Background Glow Elements - Velvet Forest Green & Champagne Gold Aura */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[400px] bg-[#16382B]/45 blur-[160px] rounded-full pointer-events-none"></div>
+      <div className="absolute -top-24 right-10 w-96 h-96 bg-[#C9A86A]/10 blur-[140px] rounded-full pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Column: Headline & Value Prop */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151519] border border-white/10 text-xs font-medium text-slate-200 shadow-sm">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10261E] border border-white/10 text-xs font-medium text-slate-200 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#C9A86A] animate-pulse"></span>
               <span className="text-[#C9A86A] font-semibold">Solo $39.99/mo</span>
-              <span className="text-[#272522]">•</span>
+              <span className="text-[#1F3D30]">•</span>
               <span className="text-[#F5F1E8]">+$15/extra pro</span>
-              <span className="text-[#272522]">•</span>
+              <span className="text-[#1F3D30]">•</span>
               <span className="text-white">Salon &amp; Teams $89.99/mo</span>
             </div>
 
@@ -97,12 +97,12 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
           {/* Right Column: Interactive Live App Mockup Card */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md">
-              <div className="relative rounded-3xl bg-[#151519] border border-white/15 p-6 shadow-2xl text-left space-y-4">
+              <div className="relative rounded-3xl bg-[#10261E] border border-white/15 p-6 shadow-2xl text-left space-y-4">
                 
                 {/* Header of Simulated Card */}
-                <div className="flex items-center justify-between pb-4 border-b border-[#272522]">
+                <div className="flex items-center justify-between pb-4 border-b border-[#1F3D30]">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#111114] border border-white/20/50 flex items-center justify-center text-[#C9A86A] font-bold">
+                    <div className="w-10 h-10 rounded-full bg-[#0C1B15] border border-white/20/50 flex items-center justify-center text-[#C9A86A] font-bold">
                       SL
                     </div>
                     <div>
@@ -116,7 +116,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
                 </div>
 
                 {/* Full Book Mode Strategic Scheduling Banner */}
-                <div className="bg-[#111114] rounded-xl p-3 border border-white/10 flex items-center justify-between text-xs">
+                <div className="bg-[#0C1B15] rounded-xl p-3 border border-white/10 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
                     <Flame className="w-4 h-4 text-[#C9A86A]" />
                     <div>
@@ -151,7 +151,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
                       </span>
                     </div>
 
-                    <div className="text-xs text-[#D8D1C5] space-y-1 border-t border-[#272522] pt-2.5">
+                    <div className="text-xs text-[#D8D1C5] space-y-1 border-t border-[#1F3D30] pt-2.5">
                       <div className="flex justify-between">
                         <span className="text-[#D8D1C5]/70">Service:</span>
                         <span className="font-medium text-white">Bespoke Clinical Glow + LED</span>
@@ -185,7 +185,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
                             </button>
                             <button
                               onClick={() => setDemoActionState('declined')}
-                              className="py-2 px-3 rounded-lg bg-[#1B1B20] hover:bg-[#272522] border border-[#F5F1E8]/25 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                              className="py-2 px-3 rounded-lg bg-[#163328] hover:bg-[#1F3D30] border border-[#F5F1E8]/25 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                             >
                               <X className="w-3.5 h-3.5" />
                               <span>Decline</span>
@@ -208,7 +208,7 @@ export const Hero: React.FC<Props> = ({ onOpenOnboarding, onNavigateToRole }) =>
                           </button>
                         </div>
                       ) : (
-                        <div className="bg-[#1B1B20] border border-[#F5F1E8]/25 rounded-lg p-2.5 text-center">
+                        <div className="bg-[#163328] border border-[#F5F1E8]/25 rounded-lg p-2.5 text-center">
                           <p className="text-xs font-semibold text-[#D8D1C5] flex items-center justify-center gap-1.5">
                             <X className="w-4 h-4" /> Request Declined
                           </p>

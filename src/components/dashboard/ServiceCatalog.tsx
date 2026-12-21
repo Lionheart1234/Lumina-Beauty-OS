@@ -102,7 +102,7 @@ export const ServiceCatalog: React.FC<Props> = ({
     <div className="space-y-6">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#151519] p-4 rounded-3xl border border-white/10 shadow-xl">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#10261E] p-4 rounded-3xl border border-white/10 shadow-xl">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <Scissors className="w-5 h-5 text-[#C9A86A]" />
@@ -136,7 +136,7 @@ export const ServiceCatalog: React.FC<Props> = ({
                 {catServices.map((service) => (
                   <div
                     key={service.id}
-                    className="bg-[#151519] rounded-3xl border border-white/10 p-5 shadow-lg flex flex-col justify-between hover:border-white/30 transition-colors"
+                    className="bg-[#10261E] rounded-3xl border border-white/10 p-5 shadow-lg flex flex-col justify-between hover:border-white/30 transition-colors"
                   >
                     <div className="space-y-2">
                       <div className="flex items-start justify-between">
@@ -162,7 +162,7 @@ export const ServiceCatalog: React.FC<Props> = ({
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-4 mt-4 border-t border-[#272522] text-xs text-[#D8D1C5]/70">
+                    <div className="flex items-center justify-between pt-4 mt-4 border-t border-[#1F3D30] text-xs text-[#D8D1C5]/70">
                       <span className="flex items-center gap-1 text-[#C9A86A] font-medium">
                         <Shield className="w-3.5 h-3.5" />
                         Deposit: ${service.depositAmount}
@@ -196,7 +196,7 @@ export const ServiceCatalog: React.FC<Props> = ({
       {/* Add Service Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-md rounded-3xl bg-[#151519] border border-white/20 p-6 shadow-2xl text-white space-y-4">
+          <div className="relative w-full max-w-md rounded-3xl bg-[#10261E] border border-white/20 p-6 shadow-2xl text-white space-y-4">
             <button
               onClick={() => {
                 setShowAddModal(false);

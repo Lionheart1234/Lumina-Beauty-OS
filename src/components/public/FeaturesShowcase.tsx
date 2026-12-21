@@ -113,7 +113,7 @@ export const FeaturesShowcase: React.FC = () => {
             className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'busy'
                 ? 'gold-gradient-bg text-[#0A0A0B] shadow-lg shadow-[#C9A86A]/20 font-extrabold'
-                : 'bg-[#151519] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
+                : 'bg-[#10261E] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
             }`}
           >
             <Flame className="w-4 h-4 text-[#C9A86A]" />
@@ -125,7 +125,7 @@ export const FeaturesShowcase: React.FC = () => {
             className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'booking'
                 ? 'gold-gradient-bg text-[#0A0A0B] shadow-lg shadow-[#C9A86A]/20'
-                : 'bg-[#151519] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
+                : 'bg-[#10261E] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
             }`}
           >
             <Calendar className="w-4 h-4" />
@@ -137,7 +137,7 @@ export const FeaturesShowcase: React.FC = () => {
             className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'crm'
                 ? 'gold-gradient-bg text-[#0A0A0B] shadow-lg shadow-[#C9A86A]/20'
-                : 'bg-[#151519] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
+                : 'bg-[#10261E] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -149,7 +149,7 @@ export const FeaturesShowcase: React.FC = () => {
             className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'checkout'
                 ? 'gold-gradient-bg text-[#0A0A0B] shadow-lg shadow-[#C9A86A]/20'
-                : 'bg-[#151519] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
+                : 'bg-[#10261E] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
             }`}
           >
             <CreditCard className="w-4 h-4" />
@@ -161,7 +161,7 @@ export const FeaturesShowcase: React.FC = () => {
             className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'microsite'
                 ? 'gold-gradient-bg text-[#0A0A0B] shadow-lg shadow-[#C9A86A]/20'
-                : 'bg-[#151519] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
+                : 'bg-[#10261E] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
             }`}
           >
             <Smartphone className="w-4 h-4" />
@@ -173,7 +173,7 @@ export const FeaturesShowcase: React.FC = () => {
             className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'teams'
                 ? 'gold-gradient-bg text-[#0A0A0B] shadow-lg shadow-[#C9A86A]/20'
-                : 'bg-[#151519] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
+                : 'bg-[#10261E] border border-white/10 text-[#D8D1C5] hover:text-white hover:border-white/30/50'
             }`}
           >
             <Layers className="w-4 h-4" />
@@ -182,7 +182,7 @@ export const FeaturesShowcase: React.FC = () => {
         </div>
 
         {/* Feature Detail Showcase Card */}
-        <div className="rounded-3xl bg-[#151519] border border-white/10 p-8 md:p-12 shadow-2xl">
+        <div className="rounded-3xl bg-[#10261E] border border-white/10 p-8 md:p-12 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <div className="lg:col-span-7 space-y-6">
