@@ -220,7 +220,14 @@ export const BusinessSettings: React.FC<Props> = ({
               </label>
               <select
                 value={profile.depositPercentage}
-                onChange={(e) => setProfile({ ...profile, depositPercentage: Number(e.target.value) })}
+                onChange={(e) => {
+                  const pct = Number(e.target.value);
+                  setProfile({
+                    ...profile,
+                    depositPercentage: pct,
+                    depositRequired: pct > 0,
+                  });
+                }}
                 className="w-full bg-[#07130E] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-white/30"
               >
                 <option value={0}>No Deposit Required (0%)</option>
@@ -242,8 +249,18 @@ export const BusinessSettings: React.FC<Props> = ({
                 <option value={12}>12 Hours Notice</option>
                 <option value={24}>24 Hours Notice (Standard)</option>
                 <option value={48}>48 Hours Notice (Strict)</option>
+                <option value={72}>72 Hours Notice (Tattoo / PMU Sessions)</option>
               </select>
             </div>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[#07130E] border border-white/10 text-[11px] text-[#D5DFDA]/80 space-y-1">
+            <p className="font-semibold text-white">Active Client-Facing Policy Summary:</p>
+            <p>
+              {profile.depositPercentage > 0
+                ? `${profile.depositPercentage}% booking deposit is automatically deducted from the final POS balance at checkout. Free cancellation or deposit transfer up to ${profile.cancellationHours} hours prior; late cancellations or no-shows forfeit the deposit.`
+                : `No booking deposit required. Clients may cancel up to ${profile.cancellationHours} hours prior to their appointment.`}
+            </p>
           </div>
         </div>
 

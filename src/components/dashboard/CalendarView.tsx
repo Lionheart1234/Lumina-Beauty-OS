@@ -44,6 +44,9 @@ export const CalendarView: React.FC<Props> = ({
   );
   const [selectedDate, setSelectedDate] = useState('2026-10-28');
   const [selectedApt, setSelectedApt] = useState<Appointment | null>(null);
+  const [showCancelFlow, setShowCancelFlow] = useState(false);
+  const [cancelType, setCancelType] = useState<'in_policy' | 'late_cancel' | 'no_show'>('in_policy');
+  const [depositAction, setDepositAction] = useState<'refund' | 'transfer_credit' | 'forfeit'>('refund');
   const [declineModalApt, setDeclineModalApt] = useState<Appointment | null>(null);
   const [declineReason, setDeclineReason] = useState('Schedule conflict at requested time');
   const [showNewAptModal, setShowNewAptModal] = useState(false);
@@ -802,8 +805,11 @@ export const CalendarView: React.FC<Props> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
           <div className="relative w-full max-w-lg rounded-2xl bg-[#0D221A] border border-white/20 p-6 shadow-2xl text-white space-y-5">
             <button
-              onClick={() => setSelectedApt(null)}
-              className="absolute top-4 right-4 text-white/50 hover:text-white p-1"
+              onClick={() => {
+                setSelectedApt(null);
+                setShowCancelFlow(false);
+              }}
+              className="absolute top-4 right-4 text-white/50 hover:text-white p-1 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -824,7 +830,18 @@ export const CalendarView: React.FC<Props> = ({
                 <p><strong className="text-white">Services:</strong> {selectedApt.serviceNames.join(', ')}</p>
                 <p><strong className="text-white">Scheduled:</strong> {selectedApt.date} at {selectedApt.startTime} ({selectedApt.durationMinutes} min)</p>
                 <p><strong className="text-white">Provider:</strong> {selectedApt.providerName}</p>
-                <p><strong className="text-white">Deposit Paid:</strong> ${selectedApt.depositPaid}</p>
+                <div className="flex items-center justify-between pt-2 mt-2 border-t border-white/10">
+                  <span>
+                    <strong className="text-emerald-400">Deposit Paid:</strong>{' '}
+                    <span className="font-mono font-bold text-emerald-300">${selectedApt.depositPaid.toFixed(2)}</span>
+                  </span>
+                  <span>
+                    <strong className="text-white">Remaining Balance:</strong>{' '}
+                    <span className="font-mono font-bold text-[#C9A86A]">
+                      ${Math.max(0, selectedApt.totalPrice - selectedApt.depositPaid).toFixed(2)}
+                    </span>
+                  </span>
+                </div>
               </div>
 
               {selectedApt.notes && (
@@ -833,32 +850,148 @@ export const CalendarView: React.FC<Props> = ({
                   <p className="text-white/70 italic">{selectedApt.notes}</p>
                 </div>
               )}
+
+              {/* Cancellation & Deposit Disposition Panel */}
+              {showCancelFlow && (
+                <div className="bg-rose-950/30 border border-rose-500/40 rounded-xl p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <p className="font-bold text-rose-200 flex items-center gap-1.5">
+                      <AlertCircle className="w-4 h-4 text-rose-400" />
+                      <span>Cancel Appointment & Deposit Disposition</span>
+                    </p>
+                    <span className="text-[10px] text-white/60">
+                      Policy: {business.cancellationHours}h notice
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {(
+                      [
+                        { id: 'in_policy', label: 'In Policy', defaultAction: 'refund' as const },
+                        { id: 'late_cancel', label: 'Late Cancel', defaultAction: 'forfeit' as const },
+                        { id: 'no_show', label: 'No-Show', defaultAction: 'forfeit' as const }
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => {
+                          setCancelType(opt.id);
+                          setDepositAction(opt.defaultAction);
+                        }}
+                        className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                          cancelType === opt.id
+                            ? 'bg-rose-500/30 border-rose-400 text-white'
+                            : 'bg-[#091712] border-white/10 text-white/70'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {selectedApt.depositPaid > 0 && (
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] text-white/80 font-medium block">
+                        Deposit (${selectedApt.depositPaid.toFixed(2)}) Action:
+                      </label>
+                      <select
+                        value={depositAction}
+                        onChange={(e) =>
+                          setDepositAction(e.target.value as 'refund' | 'transfer_credit' | 'forfeit')
+                        }
+                        className="w-full bg-[#091712] border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-rose-400"
+                      >
+                        <option value="refund">
+                          Refund ${selectedApt.depositPaid.toFixed(2)} Deposit to Client
+                        </option>
+                        <option value="transfer_credit">
+                          Hold ${selectedApt.depositPaid.toFixed(2)} as Reschedule Credit
+                        </option>
+                        <option value="forfeit">
+                          Forfeit / Retain ${selectedApt.depositPaid.toFixed(2)} Deposit (Policy Enforced)
+                        </option>
+                      </select>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-end gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setShowCancelFlow(false)}
+                      className="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs cursor-pointer"
+                    >
+                      Keep Booking
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const typeLabel =
+                          cancelType === 'no_show'
+                            ? 'No-Show'
+                            : cancelType === 'late_cancel'
+                            ? 'Late Cancellation'
+                            : 'Cancelled Within Policy';
+                        const depLabel =
+                          selectedApt.depositPaid > 0
+                            ? depositAction === 'refund'
+                              ? `Deposit $${selectedApt.depositPaid.toFixed(2)} Refunded`
+                              : depositAction === 'transfer_credit'
+                              ? `Deposit $${selectedApt.depositPaid.toFixed(2)} Held for Reschedule`
+                              : `Deposit $${selectedApt.depositPaid.toFixed(2)} Forfeited`
+                            : 'No Deposit';
+                        onUpdateStatus(selectedApt.id, 'cancelled', `${typeLabel} • ${depLabel}`);
+                        setShowCancelFlow(false);
+                        setSelectedApt(null);
+                      }}
+                      className="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer"
+                    >
+                      Confirm Cancellation & Free Slot
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Actions: POS or Mark Completed */}
-            <div className="grid grid-cols-2 gap-2 pt-2">
-              <button
-                onClick={() => {
-                  onOpenPOSForAppointment(selectedApt);
-                  setSelectedApt(null);
-                }}
-                className="py-3 px-4 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#07130E] font-bold text-xs flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-all"
-              >
-                <CreditCard className="w-4 h-4" />
-                <span>Open POS Checkout</span>
-              </button>
+            {/* Actions: POS, Mark Completed, or Cancel/No-Show */}
+            {!showCancelFlow && (
+              <div className="space-y-2 pt-2">
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    onClick={() => {
+                      onOpenPOSForAppointment(selectedApt);
+                      setSelectedApt(null);
+                    }}
+                    className="py-3 px-4 rounded-xl bg-[#C9A86A] hover:bg-[#D4B26F] text-[#07130E] font-bold text-xs flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-all"
+                  >
+                    <CreditCard className="w-4 h-4" />
+                    <span>POS Checkout (Less Deposit)</span>
+                  </button>
 
-              <button
-                onClick={() => {
-                  onUpdateStatus(selectedApt.id, 'completed');
-                  setSelectedApt(null);
-                }}
-                className="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer border border-white/15 transition-colors"
-              >
-                <Check className="w-4 h-4" />
-                <span>Mark Completed</span>
-              </button>
-            </div>
+                  <button
+                    onClick={() => {
+                      onUpdateStatus(selectedApt.id, 'completed');
+                      setSelectedApt(null);
+                    }}
+                    className="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer border border-white/15 transition-colors"
+                  >
+                    <Check className="w-4 h-4" />
+                    <span>Mark Completed</span>
+                  </button>
+                </div>
+
+                {selectedApt.status !== 'completed' && selectedApt.status !== 'cancelled' && (
+                  <button
+                    type="button"
+                    onClick={() => setShowCancelFlow(true)}
+                    className="w-full py-2.5 px-4 rounded-xl bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 text-rose-200 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  >
+                    <AlertCircle className="w-3.5 h-3.5" />
+                    <span>Cancel / Mark No-Show & Manage Deposit</span>
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

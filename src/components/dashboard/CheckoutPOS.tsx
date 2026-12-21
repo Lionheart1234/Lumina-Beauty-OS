@@ -52,7 +52,9 @@ export const CheckoutPOS: React.FC<Props> = ({
   else tipAmount = 0;
 
   const tax = subtotal * 0.07; // 7% local sales tax
-  const total = subtotal + tipAmount + tax;
+  const grossTotal = subtotal + tipAmount + tax;
+  const depositAlreadyPaid = initialAppointment?.depositPaid || 0;
+  const balanceDue = Math.max(0, grossTotal - depositAlreadyPaid);
 
   const handleAddProduct = (product: RetailProduct) => {
     const existing = cartItems.find((i) => i.name === product.name);
@@ -78,7 +80,7 @@ export const CheckoutPOS: React.FC<Props> = ({
       tipPercentage: typeof selectedTip === 'number' ? selectedTip : 0,
       tipAmount: Math.round(tipAmount * 100) / 100,
       tax: Math.round(tax * 100) / 100,
-      total: Math.round(total * 100) / 100,
+      total: Math.round(balanceDue * 100) / 100,
       paymentMethod: paymentMethod,
       items: cartItems,
       receiptNumber: `REC-${Date.now().toString().slice(-6)}`
@@ -325,9 +327,15 @@ export const CheckoutPOS: React.FC<Props> = ({
                 <span className="text-[#D5DFDA]/70">Estimated Tax (7%):</span>
                 <span className="font-mono text-white">${tax.toFixed(2)}</span>
               </div>
+              {depositAlreadyPaid > 0 && (
+                <div className="flex justify-between text-emerald-400 font-semibold">
+                  <span>Less Deposit Already Paid:</span>
+                  <span className="font-mono">-${depositAlreadyPaid.toFixed(2)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-base font-bold text-white pt-2 border-t border-[#1B362A]">
-                <span>Total Due:</span>
-                <span className="font-mono text-[#C9A86A] text-xl">${total.toFixed(2)}</span>
+                <span>{depositAlreadyPaid > 0 ? 'Balance Due Today:' : 'Total Due:'}</span>
+                <span className="font-mono text-[#C9A86A] text-xl">${balanceDue.toFixed(2)}</span>
               </div>
             </div>
 
@@ -338,7 +346,7 @@ export const CheckoutPOS: React.FC<Props> = ({
               className="w-full py-4 rounded-xl gold-gradient-bg text-[#07130E] font-extrabold text-sm shadow-xl shadow-[#C9A86A]/20 transition-all flex items-center justify-center gap-2 cursor-pointer hover:brightness-105 disabled:opacity-50"
             >
               <CheckCircle2 className="w-5 h-5" />
-              <span>Charge ${total.toFixed(2)} & Print Receipt</span>
+              <span>Charge ${balanceDue.toFixed(2)} & Print Receipt</span>
             </button>
           </div>
         </div>
