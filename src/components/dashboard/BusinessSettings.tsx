@@ -1,15 +1,23 @@
 import React, { useState } from 'react';
-import { Settings, ShieldCheck, Check, Flame, DollarSign, Globe, Sparkles } from 'lucide-react';
-import { BusinessProfile, LookBusyMode } from '../../types';
+import { Settings, ShieldCheck, Check, Flame, DollarSign, Globe, Download, Database } from 'lucide-react';
+import { BusinessProfile } from '../../types';
 
 interface Props {
   business: BusinessProfile;
   onUpdateBusiness: (updated: BusinessProfile) => void;
+  onExportBackup?: (format: 'json' | 'csv') => void;
+  isCloudMode?: boolean;
 }
 
-export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }) => {
+export const BusinessSettings: React.FC<Props> = ({
+  business,
+  onUpdateBusiness,
+  onExportBackup,
+  isCloudMode = false,
+}) => {
   const [profile, setProfile] = useState<BusinessProfile>({ ...business });
   const [savedSuccess, setSavedSuccess] = useState(false);
+  const [lastBackupTime, setLastBackupTime] = useState<string | null>(null);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -259,6 +267,60 @@ export const BusinessSettings: React.FC<Props> = ({ business, onUpdateBusiness }
             </div>
           </div>
         </div>
+
+        {/* 5. Data Portability & Studio Backups */}
+        {onExportBackup && (
+          <div className="bg-[#0D221A] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
+            <div className="flex items-start justify-between gap-3 flex-wrap">
+              <div>
+                <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Database className="w-4 h-4 text-[#C9A86A]" />
+                  <span>Database Persistence & Studio Backups</span>
+                </h4>
+                <p className="text-xs text-[#D5DFDA]/80 mt-1">
+                  {isCloudMode
+                    ? 'Connected to your persistent Supabase PostgreSQL database with nightly keep-alive & backup automation.'
+                    : 'Currently in Demo Mode. Sign in to Live Cloud to persist records to Supabase PostgreSQL.'}
+                </p>
+              </div>
+              <span className="text-[10px] uppercase font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                {isCloudMode ? 'Cloud Persistent' : 'Demo Local'}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  onExportBackup('json');
+                  setLastBackupTime(new Date().toLocaleTimeString());
+                }}
+                className="px-4 py-2.5 rounded-xl bg-[#07130E] hover:bg-[#143327] border border-[#C9A86A]/40 text-[#C9A86A] font-bold text-xs flex items-center gap-2 cursor-pointer transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download Full Studio Backup (.json)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onExportBackup('csv');
+                  setLastBackupTime(new Date().toLocaleTimeString());
+                }}
+                className="px-4 py-2.5 rounded-xl bg-[#07130E] hover:bg-[#143327] border border-white/15 text-white font-semibold text-xs flex items-center gap-2 cursor-pointer transition-colors"
+              >
+                <Download className="w-4 h-4 text-white/70" />
+                <span>Export Client Directory (.csv)</span>
+              </button>
+
+              {lastBackupTime && (
+                <span className="text-[11px] text-emerald-400 font-medium">
+                  Exported at {lastBackupTime}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
 
         <div className="pt-2">
           <button

@@ -333,6 +333,74 @@ export function App() {
     void refreshData();
   };
 
+  // 1-Click Studio Backup Export (Full JSON or Client Directory CSV)
+  const handleExportBackup = (format: 'json' | 'csv') => {
+    const dateStamp = new Date().toISOString().split('T')[0];
+    const safeHandle = currentBusiness.handle || 'studio';
+
+    if (format === 'json') {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        source: dataMode === 'cloud' ? 'supabase_cloud' : 'demo_local',
+        business: currentBusiness,
+        providers: currentProviders,
+        services: currentServices,
+        clients: currentClients,
+        appointments: scopedAppointments,
+        transactions: currentTransactions,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nextkept-backup-${safeHandle}-${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      return;
+    }
+
+    const csvEscape = (val: unknown) => {
+      const str = String(val ?? '');
+      return `"${str.replace(/"/g, '""')}"`;
+    };
+    const headers = [
+      'Name',
+      'Email',
+      'Phone',
+      'Tags',
+      'Allergies',
+      'Formula Notes',
+      'Total Visits',
+      'Total Spend',
+      'Last Visit',
+      'Treatment Docs Count',
+    ];
+    const rows = currentClients.map((c) => [
+      c.name,
+      c.email,
+      c.phone,
+      c.tags.join('; '),
+      c.allergies || '',
+      c.formulaNotes,
+      c.totalVisits,
+      c.totalSpend,
+      c.lastVisitDate,
+      c.treatmentRecords?.length || 0,
+    ]);
+    const csv = [headers, ...rows].map((row) => row.map(csvEscape).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nextkept-clients-${safeHandle}-${dateStamp}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   // Update Business Settings
   const handleUpdateBusinessProfile = (updated: BusinessProfile) => {
     if (dataMode === 'cloud' && user) {
@@ -635,6 +703,8 @@ export function App() {
             <BusinessSettings
               business={currentBusiness}
               onUpdateBusiness={handleUpdateBusinessProfile}
+              onExportBackup={handleExportBackup}
+              isCloudMode={dataMode === 'cloud' && Boolean(user)}
             />
           )}
         </DashboardLayout>

@@ -1,0 +1,49 @@
+name: Nightly Database Backup & Keep-Alive
+
+on:
+  schedule:
+    # Runs every day at 02:00 UTC (9:00 PM EST / 8:00 PM CST)
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep Supabase free-tier database active
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_KEY" ]; then
+            curl -fsS "$SUPABASE_URL/rest/v1/businesses?select=id&limit=1" \
+              -H "apikey: $SUPABASE_KEY" \
+              -H "Authorization: Bearer $SUPABASE_KEY" > /dev/null
+            echo "Supabase keep-alive ping succeeded."
+          else
+            echo "VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY not set; skipping ping."
+          fi
+
+      - name: Run full PostgreSQL backup (when SUPABASE_DB_URL secret is set)
+        id: dump
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "SUPABASE_DB_URL secret not configured yet. Add it in Repo Settings -> Secrets -> Actions to enable nightly SQL snapshots."
+            echo "has_dump=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          STAMP=$(date -u +%Y-%m-%d_%H%M)
+          pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges | gzip > "nextkept-db-$STAMP.sql.gz"
+          echo "file=nextkept-db-$STAMP.sql.gz" >> "$GITHUB_OUTPUT"
+          echo "has_dump=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload private 30-day backup artifact
+        if: steps.dump.outputs.has_dump == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-backup-${{ github.run_id }}
+          path: ${{ steps.dump.outputs.file }}
+          retention-days: 30
