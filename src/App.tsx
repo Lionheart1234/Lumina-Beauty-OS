@@ -98,7 +98,8 @@ export function App() {
   const [syncError, setSyncError] = useState<string | null>(null);
 
   // Reactive Data Store State
-  const [businesses, setBusinesses] = useState<BusinessProfile[]>([]);
+  const [directoryBusinesses, setDirectoryBusinesses] = useState<BusinessProfile[]>([]);
+  const [myBusinesses, setMyBusinesses] = useState<BusinessProfile[]>([]);
   const [providers, setProviders] = useState<Provider[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [clients, setClients] = useState<Client[]>([]);
@@ -126,7 +127,9 @@ export function App() {
     setSyncError(null);
 
     if (dataMode === 'demo' || !isConfigured) {
-      setBusinesses(storageService.getBusinesses());
+      const demoBiz = storageService.getBusinesses();
+      setDirectoryBusinesses(demoBiz);
+      setMyBusinesses(demoBiz);
       setProviders(storageService.getProviders());
       setAppointments(storageService.getAppointments());
       setClients(storageService.getClients());
@@ -138,34 +141,41 @@ export function App() {
 
     setSyncLoading(true);
     try {
-      const [bizList, provList, srvList] = await Promise.all([
+      const [publicBizList, provList, srvList] = await Promise.all([
         supabaseStorageService.getBusinesses(),
         supabaseStorageService.getProviders(),
         supabaseStorageService.getServices(),
       ]);
 
-      setBusinesses(bizList);
+      setDirectoryBusinesses(publicBizList);
       setProviders(provList);
       setServices(srvList);
 
-      // Only signed-in owners can read private tables (RLS enforced)
+      // Strictly isolate dashboard workspaces & private data to the authenticated owner's user.id
       if (user) {
-        const [aptList, clientList, prodList, txList] = await Promise.all([
+        const [ownedBizList, aptList, clientList, prodList, txList] = await Promise.all([
+          supabaseStorageService.getBusinesses(user.id),
           supabaseStorageService.getAppointments(),
           supabaseStorageService.getClients(),
           supabaseStorageService.getProducts(),
           supabaseStorageService.getTransactions(),
         ]);
+        setMyBusinesses(ownedBizList);
         setAppointments(aptList);
         setClients(clientList);
         setProducts(prodList);
         setTransactions(txList);
 
-        // Select the owner's first business if currentHandle isn't in cloud list
-        if (bizList.length > 0 && !bizList.some((b) => b.handle === currentHandle)) {
-          setCurrentHandle(bizList[0].handle);
+        // In dashboard views, keep currentHandle scoped to an owned workspace
+        if (
+          ownedBizList.length > 0 &&
+          !ownedBizList.some((b) => b.handle.toLowerCase() === currentHandle.toLowerCase()) &&
+          (activeRole === 'solo_dashboard' || activeRole === 'salon_dashboard')
+        ) {
+          setCurrentHandle(ownedBizList[0].handle);
         }
       } else {
+        setMyBusinesses([]);
         setAppointments([]);
         setClients([]);
         setProducts([]);
@@ -178,16 +188,19 @@ export function App() {
     } finally {
       setSyncLoading(false);
     }
-  }, [dataMode, isConfigured, user, currentHandle]);
+  }, [dataMode, isConfigured, user, currentHandle, activeRole]);
 
   useEffect(() => {
     refreshData();
   }, [refreshData]);
 
+  const isDashboardRole = activeRole === 'solo_dashboard' || activeRole === 'salon_dashboard';
+  const activeBusinessPool = isDashboardRole ? myBusinesses : directoryBusinesses;
+
   // Current Business & Scoped Slices
   const currentBusiness =
-    businesses.find((b) => b.handle.toLowerCase() === currentHandle.toLowerCase()) ||
-    businesses[0] ||
+    activeBusinessPool.find((b) => b.handle.toLowerCase() === currentHandle.toLowerCase()) ||
+    activeBusinessPool[0] ||
     FALLBACK_BUSINESS;
 
   const currentProviders = providers.filter((p) => p.businessId === currentBusiness.id);
@@ -316,12 +329,24 @@ export function App() {
     }
   };
 
+  const isCloudSignedOutDashboard = dataMode === 'cloud' && !user && isDashboardRole;
+
   const isCloudEmpty =
     dataMode === 'cloud' &&
-    user &&
+    Boolean(user) &&
     !syncLoading &&
-    businesses.length === 0 &&
-    (activeRole === 'solo_dashboard' || activeRole === 'salon_dashboard');
+    myBusinesses.length === 0 &&
+    isDashboardRole;
+
+  const handleSecureSignOut = async () => {
+    await signOut();
+    setMyBusinesses([]);
+    setAppointments([]);
+    setClients([]);
+    setProducts([]);
+    setTransactions([]);
+    setActiveRole('public_marketing');
+  };
 
   return (
     <div className="min-h-screen bg-[#07130E] text-slate-100 flex flex-col font-sans selection:bg-[#C9A86A]/30 selection:text-white">
@@ -334,12 +359,12 @@ export function App() {
           onResetData={handleResetData}
           currentHandle={currentHandle}
           onSelectHandle={(h) => setCurrentHandle(h)}
-          handles={businesses.map((b) => ({ handle: b.handle, name: b.name }))}
+          handles={directoryBusinesses.map((b) => ({ handle: b.handle, name: b.name }))}
           dataMode={dataMode}
           userEmail={user?.email}
           onOpenAuth={() => setShowAuthModal(true)}
           onSignOut={() => {
-            void signOut();
+            void handleSecureSignOut();
           }}
           onToggleMode={(mode) => setDataMode(mode)}
         />
@@ -403,29 +428,51 @@ export function App() {
         </div>
       )}
 
-      {/* 3. First-time Cloud Account Prompt (no studios created yet) */}
+      {/* 3a. Cloud Auth Gate if signed out while trying to open Cloud Dashboard */}
+      {isCloudSignedOutDashboard && (
+        <div className="flex-1 flex items-center justify-center p-6">
+          <div className="max-w-md w-full rounded-3xl bg-[#0D221A] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
+            <h2 className="text-2xl font-bold text-white">Sign In to Your Private Workspace</h2>
+            <p className="text-sm text-[#D5DFDA]/80">
+              Each business workspace is isolated and protected by account authentication and Row Level Security.
+            </p>
+            <button
+              onClick={() => setShowAuthModal(true)}
+              className="w-full py-3 rounded-xl gold-gradient-bg text-[#07130E] font-extrabold text-sm cursor-pointer hover:brightness-105"
+            >
+              Sign In or Create Account
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 3b. First-time Cloud Account Prompt (no studios created yet) */}
       {isCloudEmpty && (
         <div className="flex-1 flex items-center justify-center p-6">
           <div className="max-w-md w-full rounded-3xl bg-[#0D221A] border border-white/15 p-8 text-center space-y-4 shadow-2xl">
-            <h2 className="text-2xl font-bold text-white">Welcome to Your Live Cloud Studio</h2>
+            <h2 className="text-2xl font-bold text-white">Welcome to Your Private Cloud Workspace</h2>
             <p className="text-sm text-[#D5DFDA]/80">
               You are signed in as <span className="text-[#C9A86A] font-mono">{user?.email}</span>.
-              Create your first business profile to start accepting real bookings.
+              Create your isolated business workspace to manage services, clients, consent forms, and bookings.
             </p>
             <button
               onClick={() => setShowOnboarding(true)}
               className="w-full py-3 rounded-xl gold-gradient-bg text-[#07130E] font-extrabold text-sm cursor-pointer hover:brightness-105"
             >
-              Create My Business Profile
+              Create My Business Workspace
             </button>
           </div>
         </div>
       )}
 
       {/* 4. Professional Business Management Dashboard (Solo or Salon) */}
-      {(activeRole === 'solo_dashboard' || activeRole === 'salon_dashboard') && !isCloudEmpty && (
+      {isDashboardRole && !isCloudEmpty && !isCloudSignedOutDashboard && (
         <DashboardLayout
           business={currentBusiness}
+          workspaces={myBusinesses}
+          onSelectWorkspace={(handle) => setCurrentHandle(handle)}
+          onCreateWorkspace={() => setShowOnboarding(true)}
+          isCloudWorkspace={dataMode === 'cloud' && Boolean(user)}
           activeTab={dashboardTab}
           onSelectTab={(tab) => setDashboardTab(tab)}
           pendingCount={pendingCount}
@@ -540,7 +587,7 @@ export function App() {
       {/* 6. Searchable Public Discovery Marketplace View */}
       {activeRole === 'marketplace' && (
         <DirectoryView
-          businesses={businesses}
+          businesses={directoryBusinesses}
           onSelectBusinessToBook={(handle) => {
             setCurrentHandle(handle);
             setActiveRole('client_booking');

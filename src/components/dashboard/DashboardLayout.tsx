@@ -12,7 +12,8 @@ import {
   Bell,
   Menu,
   X,
-  Flame
+  ShieldCheck,
+  Plus
 } from 'lucide-react';
 import { BusinessProfile } from '../../types';
 
@@ -28,6 +29,10 @@ export type DashboardTab =
 
 interface Props {
   business: BusinessProfile;
+  workspaces?: BusinessProfile[];
+  onSelectWorkspace?: (handle: string) => void;
+  onCreateWorkspace?: () => void;
+  isCloudWorkspace?: boolean;
   activeTab: DashboardTab;
   onSelectTab: (tab: DashboardTab) => void;
   pendingCount: number;
@@ -37,6 +42,10 @@ interface Props {
 
 export const DashboardLayout: React.FC<Props> = ({
   business,
+  workspaces = [],
+  onSelectWorkspace,
+  onCreateWorkspace,
+  isCloudWorkspace = false,
   activeTab,
   onSelectTab,
   pendingCount,
@@ -90,15 +99,15 @@ export const DashboardLayout: React.FC<Props> = ({
         }`}
       >
         <div className="space-y-6">
-          {/* Business Profile Card in Sidebar */}
-          <div className="p-3.5 rounded-2xl bg-[#0D221A] border border-white/10 flex items-center justify-between shadow-md">
+          {/* Business Workspace Card & Switcher in Sidebar */}
+          <div className="p-3.5 rounded-2xl bg-[#0D221A] border border-white/10 space-y-2.5 shadow-md">
             <div className="flex items-center gap-3 overflow-hidden">
               <img
                 src={business.avatar}
                 alt={business.name}
                 className="w-10 h-10 rounded-xl object-cover border border-white/20/50 shrink-0"
               />
-              <div className="truncate">
+              <div className="truncate flex-1">
                 <h3 className="font-bold text-sm text-white truncate">{business.name}</h3>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="text-[10px] font-bold text-[#C9A86A] uppercase tracking-wider bg-[#C9A86A]/15 px-2 py-0.2 rounded border border-white/10">
@@ -107,6 +116,40 @@ export const DashboardLayout: React.FC<Props> = ({
                 </div>
               </div>
             </div>
+
+            {isCloudWorkspace && (
+              <div className="space-y-1.5 pt-2 border-t border-white/10">
+                <div className="flex items-center justify-between text-[10px]">
+                  <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3" />
+                    Private Workspace
+                  </span>
+                  {onCreateWorkspace && (
+                    <button
+                      type="button"
+                      onClick={onCreateWorkspace}
+                      className="text-[#C9A86A] hover:underline flex items-center gap-0.5 cursor-pointer"
+                    >
+                      <Plus className="w-3 h-3" /> New
+                    </button>
+                  )}
+                </div>
+
+                {workspaces.length > 1 && onSelectWorkspace && (
+                  <select
+                    value={business.handle}
+                    onChange={(e) => onSelectWorkspace(e.target.value)}
+                    className="w-full bg-[#07130E] border border-white/15 rounded-lg px-2 py-1 text-[11px] text-white focus:outline-none focus:border-[#C9A86A]"
+                  >
+                    {workspaces.map((ws) => (
+                      <option key={ws.id} value={ws.handle}>
+                        {ws.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Nav links */}
