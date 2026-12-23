@@ -14,7 +14,9 @@ import {
   Package,
   Edit3,
   X,
-  AlertTriangle
+  AlertTriangle,
+  FlaskConical,
+  Calculator
 } from 'lucide-react';
 import { Appointment, BusinessProfile, GiftCertificate, RetailProduct, Service, TipChoice, Transaction } from '../../types';
 import confetti from 'canvas-confetti';
@@ -40,7 +42,84 @@ export const CheckoutPOS: React.FC<Props> = ({
   onDeleteProduct,
   onCompleteCheckout
 }) => {
-  const [posTab, setPosTab] = useState<'checkout' | 'inventory'>('checkout');
+  const [posTab, setPosTab] = useState<'checkout' | 'inventory' | 'backbar'>('checkout');
+
+  // Backbar Supplies & Treatment Cost Calculator state (persisted per business)
+  interface BackbarSupply {
+    id: string;
+    name: string;
+    category: string;
+    containerCost: number;
+    usesPerContainer: number;
+    containersInStock: number;
+  }
+
+  const backbarStorageKey = `nextkept_backbar_${business.id}`;
+  const defaultBackbar: BackbarSupply[] = [
+    { id: 'bb_1', name: 'Nitrile Gloves (Box of 100)', category: 'Sanitation', containerCost: 14, usesPerContainer: 25, containersInStock: 4 },
+    { id: 'bb_2', name: 'Sterile Cartridges / Peel Applicators', category: 'Consumables', containerCost: 36, usesPerContainer: 20, containersInStock: 3 },
+    { id: 'bb_3', name: 'Active Treatment Solution / Pigment Bottle', category: 'Backbar Formula', containerCost: 68, usesPerContainer: 16, containersInStock: 2 },
+    { id: 'bb_4', name: 'Hospital-Grade Disinfectant & Drapes', category: 'Sanitation', containerCost: 22, usesPerContainer: 40, containersInStock: 5 }
+  ];
+
+  const [backbarSupplies, setBackbarSupplies] = useState<BackbarSupply[]>(() => {
+    try {
+      const saved = localStorage.getItem(backbarStorageKey);
+      return saved ? JSON.parse(saved) : defaultBackbar;
+    } catch {
+      return defaultBackbar;
+    }
+  });
+  const [bbName, setBbName] = useState('');
+  const [bbCategory, setBbCategory] = useState('Backbar Formula');
+  const [bbCost, setBbCost] = useState(48);
+  const [bbUses, setBbUses] = useState(20);
+  const [bbStock, setBbStock] = useState(3);
+
+  const [calcServiceId, setCalcServiceId] = useState<string>(services[0]?.id || '');
+  const [calcUsageMap, setCalcUsageMap] = useState<Record<string, number>>({
+    bb_1: 1,
+    bb_2: 1,
+    bb_3: 1,
+    bb_4: 1
+  });
+
+  const saveBackbar = (next: BackbarSupply[]) => {
+    setBackbarSupplies(next);
+    try {
+      localStorage.setItem(backbarStorageKey, JSON.stringify(next));
+    } catch {
+      // ignore quota
+    }
+  };
+
+  const handleAddBackbarSupply = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!bbName.trim()) return;
+    const item: BackbarSupply = {
+      id: `bb_${Date.now()}`,
+      name: bbName.trim(),
+      category: bbCategory.trim() || 'Backbar',
+      containerCost: Math.max(0.01, Number(bbCost) || 0),
+      usesPerContainer: Math.max(1, Number(bbUses) || 1),
+      containersInStock: Math.max(0, Number(bbStock) || 0)
+    };
+    saveBackbar([item, ...backbarSupplies]);
+    setBbName('');
+  };
+
+  const calcService = services.find((s) => s.id === calcServiceId) || services[0];
+  const calcServicePrice = calcService?.price || 150;
+  const calcDurationMins = calcService?.durationMinutes || 60;
+  const calcBackbarCost = backbarSupplies.reduce((sum, s) => {
+    const qty = calcUsageMap[s.id] || 0;
+    const unitCost = s.containerCost / Math.max(1, s.usesPerContainer);
+    return sum + unitCost * qty;
+  }, 0);
+  const calcProcessingFee = calcServicePrice * 0.029 + 0.3;
+  const calcNetProfit = Math.max(0, calcServicePrice - calcBackbarCost - calcProcessingFee);
+  const calcMarginPct = calcServicePrice > 0 ? Math.round((calcNetProfit / calcServicePrice) * 100) : 0;
+  const calcHourlyProfit = calcDurationMins > 0 ? (calcNetProfit / calcDurationMins) * 60 : 0;
   const [showProductModal, setShowProductModal] = useState(false);
   const [editingProduct, setEditingProduct] = useState<RetailProduct | null>(null);
   const [prodName, setProdName] = useState('');
@@ -235,8 +314,231 @@ export const CheckoutPOS: React.FC<Props> = ({
               </span>
             )}
           </button>
+          <button
+            type="button"
+            onClick={() => setPosTab('backbar')}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+              posTab === 'backbar'
+                ? 'gold-gradient-bg text-[#0A0A0B] shadow-md'
+                : 'bg-[#0A0A0B] text-[#D8D1C5] border border-white/10 hover:border-white/30'
+            }`}
+          >
+            <FlaskConical className="w-3.5 h-3.5" />
+            <span>Backbar &amp; Cost Calc</span>
+          </button>
         </div>
       </div>
+
+      {/* TAB C: BACKBAR INVENTORY & TREATMENT COST CALCULATOR */}
+      {posTab === 'backbar' && (
+        <div className="space-y-6">
+          {/* Interactive Treatment Cost & Margin Calculator */}
+          <div className="bg-[#10261E] rounded-3xl border border-[#C9A86A]/40 p-5 sm:p-6 space-y-5 shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#1F3D30]">
+              <div>
+                <h4 className="text-base font-bold text-white flex items-center gap-2">
+                  <Calculator className="w-5 h-5 text-[#C9A86A]" />
+                  <span>Treatment Cost &amp; Net Profit Calculator</span>
+                </h4>
+                <p className="text-xs text-[#D8D1C5]/75 mt-0.5">
+                  Select any service and dial in exact backbar usage to see true per-appointment cost, net profit, and hourly rate.
+                </p>
+              </div>
+              {services.length > 0 && (
+                <select
+                  value={calcService?.id || ''}
+                  onChange={(e) => setCalcServiceId(e.target.value)}
+                  className="bg-[#0A0A0B] border border-[#C9A86A]/40 rounded-xl px-3.5 py-2 text-xs text-white font-semibold focus:outline-none"
+                >
+                  {services.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name} (${s.price} • {s.durationMinutes}m)
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+
+            {/* Live Margin KPIs */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="p-3.5 rounded-2xl bg-[#0A0A0B] border border-white/10">
+                <span className="text-[10px] uppercase font-bold text-[#D8D1C5]/70">Backbar Cost (COGS)</span>
+                <p className="text-xl font-bold text-white font-mono mt-1">${calcBackbarCost.toFixed(2)}</p>
+                <span className="text-[10px] text-[#D8D1C5]/50">+${calcProcessingFee.toFixed(2)} est. card fee</span>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#0A0A0B] border border-[#C9A86A]/40">
+                <span className="text-[10px] uppercase font-bold text-[#C9A86A]">Net Profit / Appt</span>
+                <p className="text-xl font-bold text-[#C9A86A] font-mono mt-1">${calcNetProfit.toFixed(2)}</p>
+                <span className="text-[10px] text-[#D8D1C5]/60">From ${calcServicePrice.toFixed(2)} ticket</span>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#0A0A0B] border border-white/10">
+                <span className="text-[10px] uppercase font-bold text-[#D8D1C5]/70">Profit Margin</span>
+                <p className="text-xl font-bold text-white font-mono mt-1">{calcMarginPct}%</p>
+                <span className="text-[10px] text-[#C9A86A]">{calcMarginPct >= 75 ? 'Healthy Studio Margin' : 'Consider Price Review'}</span>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#0A0A0B] border border-white/10">
+                <span className="text-[10px] uppercase font-bold text-[#D8D1C5]/70">Net Hourly Rate</span>
+                <p className="text-xl font-bold text-white font-mono mt-1">${calcHourlyProfit.toFixed(2)}/hr</p>
+                <span className="text-[10px] text-[#D8D1C5]/60">Based on {calcDurationMins}m duration</span>
+              </div>
+            </div>
+
+            {/* Per-Supply Usage Selector */}
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-white">Units / Uses Consumed Per Appointment:</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                {backbarSupplies.map((s) => {
+                  const unitCost = s.containerCost / Math.max(1, s.usesPerContainer);
+                  const qty = calcUsageMap[s.id] || 0;
+                  return (
+                    <div
+                      key={s.id}
+                      className="p-3 rounded-xl bg-[#0A0A0B] border border-white/10 flex items-center justify-between gap-2 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-semibold text-white truncate">{s.name}</p>
+                        <p className="text-[10px] text-[#D8D1C5]/65 font-mono">
+                          ${unitCost.toFixed(2)} / use • Subtotal: ${(unitCost * qty).toFixed(2)}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCalcUsageMap((prev) => ({ ...prev, [s.id]: Math.max(0, (prev[s.id] || 0) - 1) }))
+                          }
+                          className="w-6 h-6 rounded bg-[#10261E] border border-white/15 text-white cursor-pointer"
+                        >
+                          -
+                        </button>
+                        <span className="font-mono font-bold text-white w-5 text-center">{qty}</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCalcUsageMap((prev) => ({ ...prev, [s.id]: (prev[s.id] || 0) + 1 }))
+                          }
+                          className="w-6 h-6 rounded bg-[#C9A86A] text-[#0A0A0B] font-bold cursor-pointer"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Backbar Supply Inventory & Add Form */}
+          <div className="bg-[#10261E] rounded-3xl border border-white/10 p-5 space-y-4 shadow-xl">
+            <h4 className="text-sm font-bold text-white flex items-center gap-2">
+              <FlaskConical className="w-4 h-4 text-[#C9A86A]" />
+              <span>Backbar Supply Inventory ({backbarSupplies.length} Items)</span>
+            </h4>
+
+            <form onSubmit={handleAddBackbarSupply} className="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+              <input
+                type="text"
+                required
+                placeholder="Supply name (e.g. Dynamic Ink) *"
+                value={bbName}
+                onChange={(e) => setBbName(e.target.value)}
+                className="sm:col-span-2 bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+              />
+              <input
+                type="number"
+                min="0.01"
+                step="0.01"
+                placeholder="Bottle Cost ($)"
+                value={bbCost}
+                onChange={(e) => setBbCost(Number(e.target.value))}
+                className="bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white"
+                title="Cost per container/box"
+              />
+              <input
+                type="number"
+                min="1"
+                placeholder="Uses / Box"
+                value={bbUses}
+                onChange={(e) => setBbUses(Number(e.target.value))}
+                className="bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white"
+                title="Number of treatments per container/box"
+              />
+              <button
+                type="submit"
+                className="py-2 px-3 rounded-xl gold-gradient-bg text-[#0A0A0B] font-extrabold cursor-pointer"
+              >
+                + Add Supply
+              </button>
+            </form>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              {backbarSupplies.map((s) => {
+                const unitCost = s.containerCost / Math.max(1, s.usesPerContainer);
+                return (
+                  <div
+                    key={s.id}
+                    className="p-3.5 rounded-2xl bg-[#0A0A0B] border border-white/10 flex items-center justify-between gap-3"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-white">{s.name}</span>
+                        {s.containersInStock <= 2 && (
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C9A86A]/20 text-[#E7D0A1]">
+                            Reorder Soon
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-[#D8D1C5]/70 font-mono mt-0.5">
+                        ${s.containerCost.toFixed(2)} / {s.usesPerContainer} uses ={' '}
+                        <strong className="text-[#C9A86A]">${unitCost.toFixed(2)}/use</strong>
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          saveBackbar(
+                            backbarSupplies.map((x) =>
+                              x.id === s.id
+                                ? { ...x, containersInStock: Math.max(0, x.containersInStock - 1) }
+                                : x
+                            )
+                          )
+                        }
+                        className="px-2 py-0.5 rounded bg-[#10261E] border border-white/15 text-white cursor-pointer"
+                      >
+                        -1
+                      </button>
+                      <span className="font-mono font-bold text-white px-1">{s.containersInStock}</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          saveBackbar(
+                            backbarSupplies.map((x) =>
+                              x.id === s.id ? { ...x, containersInStock: x.containersInStock + 1 } : x
+                            )
+                          )
+                        }
+                        className="px-2 py-0.5 rounded bg-[#10261E] border border-[#C9A86A]/40 text-[#C9A86A] font-bold cursor-pointer"
+                      >
+                        +1
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => saveBackbar(backbarSupplies.filter((x) => x.id !== s.id))}
+                        className="text-white/40 hover:text-white p-1 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* TAB B: RETAIL INVENTORY MANAGER */}
       {posTab === 'inventory' && (
