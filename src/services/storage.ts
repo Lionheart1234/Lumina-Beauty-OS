@@ -175,6 +175,25 @@ class StorageService {
     return businessId ? all.filter((p) => p.businessId === businessId) : all;
   }
 
+  saveProduct(product: RetailProduct): void {
+    const all = load<RetailProduct[]>(STORAGE_KEYS.PRODUCTS, initialRetailProducts);
+    const idx = all.findIndex((p) => p.id === product.id);
+    if (idx >= 0) {
+      all[idx] = product;
+    } else {
+      all.unshift(product);
+    }
+    save(STORAGE_KEYS.PRODUCTS, all);
+  }
+
+  deleteProduct(productId: string): void {
+    const all = load<RetailProduct[]>(STORAGE_KEYS.PRODUCTS, initialRetailProducts);
+    save(
+      STORAGE_KEYS.PRODUCTS,
+      all.filter((p) => p.id !== productId)
+    );
+  }
+
   // Transactions
   getTransactions(businessId?: string): Transaction[] {
     const all = load<Transaction[]>(STORAGE_KEYS.TRANSACTIONS, initialTransactions);

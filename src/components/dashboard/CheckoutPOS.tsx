@@ -10,7 +10,11 @@ import {
   Smartphone,
   Banknote,
   DollarSign,
-  Gift
+  Gift,
+  Package,
+  Edit3,
+  X,
+  AlertTriangle
 } from 'lucide-react';
 import { Appointment, BusinessProfile, GiftCertificate, RetailProduct, Service, TipChoice, Transaction } from '../../types';
 import confetti from 'canvas-confetti';
@@ -21,6 +25,8 @@ interface Props {
   services: Service[];
   initialAppointment?: Appointment | null;
   onUpdateBusiness?: (updated: BusinessProfile) => void;
+  onSaveProduct?: (product: RetailProduct) => void;
+  onDeleteProduct?: (productId: string) => void;
   onCompleteCheckout: (transaction: Transaction) => void;
 }
 
@@ -30,8 +36,63 @@ export const CheckoutPOS: React.FC<Props> = ({
   services,
   initialAppointment,
   onUpdateBusiness,
+  onSaveProduct,
+  onDeleteProduct,
   onCompleteCheckout
 }) => {
+  const [posTab, setPosTab] = useState<'checkout' | 'inventory'>('checkout');
+  const [showProductModal, setShowProductModal] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<RetailProduct | null>(null);
+  const [prodName, setProdName] = useState('');
+  const [prodCategory, setProdCategory] = useState('Skincare');
+  const [prodSku, setProdSku] = useState('');
+  const [prodPrice, setProdPrice] = useState(45);
+  const [prodCost, setProdCost] = useState(18);
+  const [prodStock, setProdStock] = useState(12);
+
+  const openCreateProduct = () => {
+    setEditingProduct(null);
+    setProdName('');
+    setProdCategory('Skincare');
+    setProdSku(`SKU-${Date.now().toString().slice(-4)}`);
+    setProdPrice(45);
+    setProdCost(18);
+    setProdStock(12);
+    setShowProductModal(true);
+  };
+
+  const openEditProduct = (p: RetailProduct) => {
+    setEditingProduct(p);
+    setProdName(p.name);
+    setProdCategory(p.category);
+    setProdSku(p.sku);
+    setProdPrice(p.price);
+    setProdCost(p.cost);
+    setProdStock(p.stock);
+    setShowProductModal(true);
+  };
+
+  const handleSaveProductSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!prodName.trim() || !onSaveProduct) return;
+    const item: RetailProduct = {
+      id: editingProduct?.id || `prod_${Date.now()}`,
+      businessId: business.id,
+      name: prodName.trim(),
+      category: prodCategory.trim() || 'Retail',
+      sku: prodSku.trim() || `SKU-${Date.now().toString().slice(-4)}`,
+      price: Number(prodPrice) || 0,
+      cost: Number(prodCost) || 0,
+      stock: Math.max(0, Number(prodStock) || 0)
+    };
+    onSaveProduct(item);
+    setShowProductModal(false);
+    setEditingProduct(null);
+  };
+
+  const lowStockCount = products.filter((p) => p.stock <= 5).length;
+  const totalRetailUnits = products.reduce((sum, p) => sum + p.stock, 0);
+  const totalInventoryValue = products.reduce((sum, p) => sum + p.price * p.stock, 0);
   const [clientName, setClientName] = useState(initialAppointment?.clientName || 'Walk-in Client');
   const [cartItems, setCartItems] = useState<{ name: string; type: 'service' | 'retail'; price: number; quantity: number }[]>(
     initialAppointment
@@ -80,8 +141,10 @@ export const CheckoutPOS: React.FC<Props> = ({
   };
 
   const handleAddProduct = (product: RetailProduct) => {
+    if (product.stock <= 0) return;
     const existing = cartItems.find((i) => i.name === product.name);
     if (existing) {
+      if (existing.quantity >= product.stock) return;
       setCartItems(cartItems.map((i) => i.name === product.name ? { ...i, quantity: i.quantity + 1 } : i));
     } else {
       setCartItems([...cartItems, { name: product.name, type: 'retail', price: product.price, quantity: 1 }]);
@@ -131,23 +194,200 @@ export const CheckoutPOS: React.FC<Props> = ({
   return (
     <div className="space-y-6">
       
-      {/* Top Header */}
-      <div className="flex items-center justify-between bg-[#10261E] p-4 rounded-3xl border border-white/10 shadow-xl">
+      {/* Top Header + Sub-Tab Switcher */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#10261E] p-4 sm:p-5 rounded-3xl border border-white/10 shadow-xl">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <CreditCard className="w-5 h-5 text-[#C9A86A]" />
-            <span>Point of Sale Terminal</span>
+            <span>POS Checkout &amp; Retail Inventory</span>
           </h3>
           <p className="text-xs text-[#D8D1C5]">
-            Checkout services, add retail products, and collect custom tips with zero platform markups.
+            Ring up services and retail products with automatic stock tracking, deposit deductions, and gift card redemption.
           </p>
         </div>
-        <div className="text-right">
-          <span className="text-[10px] uppercase font-bold text-[#C9A86A]">Client Ticket:</span>
-          <p className="text-sm font-semibold text-white">{clientName}</p>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={() => setPosTab('checkout')}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+              posTab === 'checkout'
+                ? 'gold-gradient-bg text-[#0A0A0B] shadow-md'
+                : 'bg-[#0A0A0B] text-[#D8D1C5] border border-white/10 hover:border-white/30'
+            }`}
+          >
+            <CreditCard className="w-3.5 h-3.5" />
+            <span>Checkout Terminal</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setPosTab('inventory')}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+              posTab === 'inventory'
+                ? 'gold-gradient-bg text-[#0A0A0B] shadow-md'
+                : 'bg-[#0A0A0B] text-[#D8D1C5] border border-white/10 hover:border-white/30'
+            }`}
+          >
+            <Package className="w-3.5 h-3.5" />
+            <span>Retail Inventory ({products.length})</span>
+            {lowStockCount > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-amber-400 text-black text-[10px] font-bold">
+                {lowStockCount}
+              </span>
+            )}
+          </button>
         </div>
       </div>
 
+      {/* TAB B: RETAIL INVENTORY MANAGER */}
+      {posTab === 'inventory' && (
+        <div className="space-y-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="p-4 rounded-2xl bg-[#10261E] border border-white/10">
+              <span className="text-[10px] uppercase font-bold text-[#C9A86A]">Total SKUs</span>
+              <p className="text-2xl font-bold text-white font-mono mt-1">{products.length}</p>
+            </div>
+            <div className="p-4 rounded-2xl bg-[#10261E] border border-white/10">
+              <span className="text-[10px] uppercase font-bold text-[#C9A86A]">Units In Stock</span>
+              <p className="text-2xl font-bold text-white font-mono mt-1">{totalRetailUnits}</p>
+            </div>
+            <div className="p-4 rounded-2xl bg-[#10261E] border border-white/10">
+              <span className="text-[10px] uppercase font-bold text-[#C9A86A]">Retail Value</span>
+              <p className="text-2xl font-bold text-[#C9A86A] font-mono mt-1">
+                ${totalInventoryValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </p>
+            </div>
+            <div className="p-4 rounded-2xl bg-[#10261E] border border-white/10">
+              <span className="text-[10px] uppercase font-bold text-[#C9A86A]">Low Stock (≤5)</span>
+              <p className="text-2xl font-bold text-white font-mono mt-1 flex items-center gap-1.5">
+                {lowStockCount}
+                {lowStockCount > 0 && <AlertTriangle className="w-4 h-4 text-[#C9A86A]" />}
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-[#10261E] rounded-3xl border border-white/10 p-5 space-y-4 shadow-xl">
+            <div className="flex items-center justify-between gap-3 flex-wrap pb-3 border-b border-[#1F3D30]">
+              <div>
+                <h4 className="text-sm font-bold text-white">Studio Retail Catalog &amp; Stock Control</h4>
+                <p className="text-xs text-[#D8D1C5]/75">
+                  Stock automatically decreases when products are rung up in the POS Checkout Terminal.
+                </p>
+              </div>
+              {onSaveProduct && (
+                <button
+                  type="button"
+                  onClick={openCreateProduct}
+                  className="px-4 py-2 rounded-xl gold-gradient-bg text-[#0A0A0B] font-bold text-xs flex items-center gap-1.5 cursor-pointer hover:brightness-105"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Add Retail Product</span>
+                </button>
+              )}
+            </div>
+
+            {products.length === 0 ? (
+              <div className="p-10 rounded-2xl bg-[#0A0A0B] border border-dashed border-white/15 text-center space-y-3">
+                <Package className="w-8 h-8 text-[#C9A86A]/70 mx-auto" />
+                <p className="text-xs text-[#D8D1C5]/80">
+                  No retail products yet. Add skincare, tattoo aftercare balms, lash cleansers, or styling products to sell at checkout.
+                </p>
+                {onSaveProduct && (
+                  <button
+                    type="button"
+                    onClick={openCreateProduct}
+                    className="px-4 py-2 rounded-xl gold-gradient-bg text-[#0A0A0B] font-bold text-xs cursor-pointer"
+                  >
+                    + Add First Retail Product
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {products.map((p) => {
+                  const marginPct = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
+                  return (
+                    <div
+                      key={p.id}
+                      className="p-4 rounded-2xl bg-[#0A0A0B] border border-white/10 flex flex-col justify-between gap-3"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <h5 className="font-bold text-sm text-white">{p.name}</h5>
+                            {p.stock <= 5 && (
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C9A86A]/20 text-[#E7D0A1] border border-[#C9A86A]/40">
+                                {p.stock === 0 ? 'Out of Stock' : 'Low Stock'}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[11px] text-[#D8D1C5]/70 font-mono mt-0.5">
+                            {p.category} • {p.sku} • {marginPct}% margin
+                          </p>
+                        </div>
+                        <div className="text-right font-mono">
+                          <span className="text-base font-bold text-[#C9A86A]">${p.price.toFixed(2)}</span>
+                          <span className="block text-[10px] text-[#D8D1C5]/60">Cost ${p.cost.toFixed(2)}</span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[#D8D1C5]/70">Stock:</span>
+                          <span className="font-mono font-bold text-white px-2">{p.stock}</span>
+                          {onSaveProduct && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => onSaveProduct({ ...p, stock: Math.max(0, p.stock - 1) })}
+                                className="px-2 py-0.5 rounded bg-[#10261E] border border-white/15 text-white hover:border-[#C9A86A] cursor-pointer"
+                              >
+                                -1
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onSaveProduct({ ...p, stock: p.stock + 5 })}
+                                className="px-2 py-0.5 rounded bg-[#10261E] border border-[#C9A86A]/40 text-[#C9A86A] font-bold cursor-pointer"
+                              >
+                                +5
+                              </button>
+                            </>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          {onSaveProduct && (
+                            <button
+                              type="button"
+                              onClick={() => openEditProduct(p)}
+                              className="p-1.5 rounded-lg text-white/60 hover:text-[#C9A86A] cursor-pointer"
+                              title="Edit product"
+                            >
+                              <Edit3 className="w-4 h-4" />
+                            </button>
+                          )}
+                          {onDeleteProduct && (
+                            <button
+                              type="button"
+                              onClick={() => onDeleteProduct(p.id)}
+                              className="p-1.5 rounded-lg text-white/60 hover:text-white cursor-pointer"
+                              title="Delete product"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB A: CHECKOUT TERMINAL */}
+      {posTab === 'checkout' && (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* Left Column: Cart & Retail Upsells */}
@@ -202,21 +442,32 @@ export const CheckoutPOS: React.FC<Props> = ({
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {products.map((prod) => (
-                <div
-                  key={prod.id}
-                  onClick={() => handleAddProduct(prod)}
-                  className="p-3.5 rounded-2xl bg-[#0A0A0B] border border-white/10 hover:border-white/30 cursor-pointer transition-all flex items-center justify-between group shadow-sm"
-                >
-                  <div>
-                    <p className="text-xs font-semibold text-white group-hover:text-[#C9A86A] transition-colors">{prod.name}</p>
-                    <p className="text-[10px] text-[#D8D1C5]/70 font-mono">${prod.price} • Stock: {prod.stock}</p>
+              {products.map((prod) => {
+                const outOfStock = prod.stock <= 0;
+                return (
+                  <div
+                    key={prod.id}
+                    onClick={() => handleAddProduct(prod)}
+                    className={`p-3.5 rounded-2xl bg-[#0A0A0B] border transition-all flex items-center justify-between group shadow-sm ${
+                      outOfStock
+                        ? 'border-white/5 opacity-45 cursor-not-allowed'
+                        : 'border-white/10 hover:border-[#C9A86A]/60 cursor-pointer'
+                    }`}
+                  >
+                    <div>
+                      <p className="text-xs font-semibold text-white group-hover:text-[#C9A86A] transition-colors">
+                        {prod.name}
+                      </p>
+                      <p className="text-[10px] text-[#D8D1C5]/70 font-mono">
+                        ${prod.price.toFixed(2)} • {outOfStock ? 'Out of Stock' : `Stock: ${prod.stock}`}
+                      </p>
+                    </div>
+                    <span className="w-6 h-6 rounded-lg bg-[#0C1B15] group-hover:bg-[#C9A86A] group-hover:text-[#0A0A0B] flex items-center justify-center text-white text-xs transition-colors shrink-0">
+                      <Plus className="w-3.5 h-3.5" />
+                    </span>
                   </div>
-                  <span className="w-6 h-6 rounded-lg bg-[#0C1B15] group-hover:bg-[#C9A86A] group-hover:text-[#0A0A0B] flex items-center justify-center text-white text-xs transition-colors shrink-0">
-                    <Plus className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -434,6 +685,100 @@ export const CheckoutPOS: React.FC<Props> = ({
         </div>
 
       </div>
+      )}
+
+      {/* Add / Edit Retail Product Modal */}
+      {showProductModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+          <div className="relative w-full max-w-md rounded-3xl bg-[#10261E] border border-white/20 p-6 shadow-2xl text-white space-y-4">
+            <button
+              onClick={() => {
+                setShowProductModal(false);
+                setEditingProduct(null);
+              }}
+              className="absolute top-4 right-4 text-white/60 hover:text-white cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <h3 className="text-lg font-bold">
+              {editingProduct ? 'Edit Retail Product' : 'Add Retail Product'}
+            </h3>
+            <form onSubmit={handleSaveProductSubmit} className="space-y-3 text-xs">
+              <div>
+                <label className="block font-medium mb-1">Product Name *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Botanical Tattoo Aftercare Balm"
+                  value={prodName}
+                  onChange={(e) => setProdName(e.target.value)}
+                  className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block font-medium mb-1">Category</label>
+                  <input
+                    type="text"
+                    value={prodCategory}
+                    onChange={(e) => setProdCategory(e.target.value)}
+                    className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block font-medium mb-1">SKU</label>
+                  <input
+                    type="text"
+                    value={prodSku}
+                    onChange={(e) => setProdSku(e.target.value)}
+                    className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <div>
+                  <label className="block font-medium mb-1">Retail ($)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={prodPrice}
+                    onChange={(e) => setProdPrice(Number(e.target.value))}
+                    className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block font-medium mb-1">Cost ($)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={prodCost}
+                    onChange={(e) => setProdCost(Number(e.target.value))}
+                    className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block font-medium mb-1">Stock Qty</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={prodStock}
+                    onChange={(e) => setProdStock(Number(e.target.value))}
+                    className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white"
+                  />
+                </div>
+              </div>
+              <button
+                type="submit"
+                className="w-full py-3 rounded-xl gold-gradient-bg text-[#0A0A0B] font-extrabold cursor-pointer"
+              >
+                {editingProduct ? 'Save Product Changes' : 'Add to Retail Inventory'}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* 4. Digital Receipt Modal */}
       {completedTx && (

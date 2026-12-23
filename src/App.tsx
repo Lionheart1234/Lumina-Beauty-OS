@@ -213,6 +213,7 @@ export function App() {
 
   const currentProviders = providers.filter((p) => p.businessId === currentBusiness.id);
   const currentServices = services.filter((s) => s.businessId === currentBusiness.id);
+  const currentProducts = products.filter((p) => p.businessId === currentBusiness.id);
   const rawBusinessAppointments = appointments.filter((a) => a.businessId === currentBusiness.id);
   const rawBusinessClients = clients.filter((c) => c.businessId === currentBusiness.id);
   const rawBusinessTransactions = transactions.filter((t) => t.businessId === currentBusiness.id);
@@ -304,15 +305,48 @@ export function App() {
     void refreshData();
   };
 
-  // Complete POS Transaction (tags booth renter providerId for private earnings isolation)
+  // Save / Delete Retail Inventory Product
+  const handleSaveProduct = (product: RetailProduct) => {
+    if (dataMode === 'cloud') {
+      void runMutation(() => supabaseStorageService.saveProduct(product));
+      return;
+    }
+    storageService.saveProduct(product);
+    void refreshData();
+  };
+
+  const handleDeleteProduct = (productId: string) => {
+    if (dataMode === 'cloud') {
+      void runMutation(() => supabaseStorageService.deleteProduct(productId));
+      return;
+    }
+    storageService.deleteProduct(productId);
+    void refreshData();
+  };
+
+  // Complete POS Transaction (tags booth renter providerId & decrements sold retail stock)
   const handleCompleteTransaction = (tx: Transaction) => {
     const taggedTx: Transaction =
       activeRoleMember && !tx.providerId ? { ...tx, providerId: activeRoleMember.id } : tx;
+
+    // Compute stock decrements for any retail items sold in this ticket
+    const retailItems = taggedTx.items.filter((i) => i.type === 'retail');
+    const updatedProducts: RetailProduct[] = [];
+    retailItems.forEach((item) => {
+      const prod = currentProducts.find((p) => p.name === item.name);
+      if (prod) {
+        updatedProducts.push({ ...prod, stock: Math.max(0, prod.stock - item.quantity) });
+      }
+    });
+
     if (dataMode === 'cloud') {
       void runMutation(async () => {
         await supabaseStorageService.recordTransaction(taggedTx);
         if (taggedTx.appointmentId) {
           await supabaseStorageService.updateAppointmentStatus(taggedTx.appointmentId, 'completed');
+        }
+        for (const p of updatedProducts) {
+          await supabaseStorageService.saveProduct(p);
         }
       });
       return;
@@ -321,6 +355,7 @@ export function App() {
     if (taggedTx.appointmentId) {
       storageService.updateAppointmentStatus(taggedTx.appointmentId, 'completed');
     }
+    updatedProducts.forEach((p) => storageService.saveProduct(p));
     void refreshData();
   };
 
@@ -681,10 +716,12 @@ export function App() {
           {dashboardTab === 'pos' && (
             <CheckoutPOS
               business={currentBusiness}
-              products={products}
+              products={currentProducts}
               services={currentServices}
               initialAppointment={posAppointment}
               onUpdateBusiness={handleUpdateBusinessProfile}
+              onSaveProduct={handleSaveProduct}
+              onDeleteProduct={handleDeleteProduct}
               onCompleteCheckout={handleCompleteTransaction}
             />
           )}

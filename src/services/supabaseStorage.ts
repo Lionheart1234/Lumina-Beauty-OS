@@ -346,6 +346,19 @@ function mapProductFromDb(row: any): RetailProduct {
   };
 }
 
+function mapProductToDb(p: RetailProduct) {
+  return {
+    id: p.id,
+    business_id: p.businessId,
+    name: p.name,
+    category: p.category,
+    price: p.price,
+    cost: p.cost,
+    stock: p.stock,
+    sku: p.sku,
+  };
+}
+
 function mapTransactionFromDb(row: any): Transaction {
   return {
     id: row.id,
@@ -598,11 +611,23 @@ class SupabaseStorageService {
 
   async getProducts(businessId?: string): Promise<RetailProduct[]> {
     const client = requireClient();
-    let query = client.from('products').select('*');
+    let query = client.from('products').select('*').order('created_at', { ascending: false });
     if (businessId) query = query.eq('business_id', businessId);
     const { data, error } = await query;
     if (error) throw error;
     return (data ?? []).map(mapProductFromDb);
+  }
+
+  async saveProduct(product: RetailProduct): Promise<void> {
+    const client = requireClient();
+    const { error } = await client.from('products').upsert(mapProductToDb(product));
+    if (error) throw error;
+  }
+
+  async deleteProduct(productId: string): Promise<void> {
+    const client = requireClient();
+    const { error } = await client.from('products').delete().eq('id', productId);
+    if (error) throw error;
   }
 
   async getTransactions(businessId?: string): Promise<Transaction[]> {
