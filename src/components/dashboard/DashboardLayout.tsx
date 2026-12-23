@@ -13,7 +13,8 @@ import {
   Menu,
   X,
   ShieldCheck,
-  Plus
+  Plus,
+  Gift
 } from 'lucide-react';
 import { BusinessProfile, Provider } from '../../types';
 import { canAccessTab, ROLE_PERMISSIONS } from '../../lib/permissions';
@@ -22,6 +23,7 @@ export type DashboardTab =
   | 'calendar'
   | 'clients'
   | 'services'
+  | 'packages'
   | 'pos'
   | 'forms'
   | 'team'
@@ -89,6 +91,7 @@ export const DashboardLayout: React.FC<Props> = ({
     { id: 'calendar', label: 'Calendar & Bookings', icon: CalendarIcon, badge: pendingCount > 0 ? pendingCount : null },
     { id: 'clients', label: activeRole === 'booth_renter' ? 'My Private Clients & Docs' : 'Client CRM & Notes', icon: Users, badge: null },
     { id: 'services', label: 'Services & Buffers', icon: Scissors, badge: null },
+    { id: 'packages', label: 'Memberships & Gift Cards', icon: Gift, badge: null },
     { id: 'pos', label: 'POS Checkout & Tips', icon: CreditCard, badge: null },
     { id: 'forms', label: 'Custom Intake & Waivers', icon: FileCheck2, badge: null },
     { id: 'team', label: business.tier === 'salon' ? 'Team & Booth Renters' : 'Staff & Renters', icon: Building, badge: null },

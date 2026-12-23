@@ -34,6 +34,18 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     !Array.isArray(rawIntake) && rawIntake?.licenseVerification
       ? rawIntake.licenseVerification
       : undefined;
+  const memberships =
+    !Array.isArray(rawIntake) && Array.isArray(rawIntake?.memberships)
+      ? rawIntake.memberships
+      : [];
+  const packages =
+    !Array.isArray(rawIntake) && Array.isArray(rawIntake?.packages)
+      ? rawIntake.packages
+      : [];
+  const giftCertificates =
+    !Array.isArray(rawIntake) && Array.isArray(rawIntake?.giftCertificates)
+      ? rawIntake.giftCertificates
+      : [];
 
   const extraSeats =
     !Array.isArray(rawIntake) && typeof rawIntake?.extraSeats === 'number'
@@ -81,6 +93,9 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     serviceConsentForms,
     micrositeTheme,
     licenseVerification,
+    memberships,
+    packages,
+    giftCertificates,
   };
 }
 
@@ -122,13 +137,19 @@ function mapBusinessToDb(b: BusinessProfile, ownerId: string) {
       (b.serviceConsentForms && b.serviceConsentForms.length > 0) ||
       b.micrositeTheme ||
       b.extraSeats ||
-      b.licenseVerification
+      b.licenseVerification ||
+      (b.memberships && b.memberships.length > 0) ||
+      (b.packages && b.packages.length > 0) ||
+      (b.giftCertificates && b.giftCertificates.length > 0)
         ? {
             fields: b.intakeFields,
             serviceConsentForms: b.serviceConsentForms || [],
             micrositeTheme: b.micrositeTheme,
             extraSeats: b.extraSeats || 0,
             licenseVerification: b.licenseVerification,
+            memberships: b.memberships || [],
+            packages: b.packages || [],
+            giftCertificates: b.giftCertificates || [],
           }
         : b.intakeFields,
   };

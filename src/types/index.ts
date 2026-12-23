@@ -55,6 +55,44 @@ export interface ProfessionalLicense {
   submittedAt: string;
 }
 
+export interface MembershipPlan {
+  id: string;
+  name: string;
+  monthlyPrice: number;
+  billingCycle: 'monthly' | 'quarterly' | 'annual';
+  includedCreditsPerCycle: number;
+  discountPercentage: number;
+  perks: string;
+  activeMembers: number;
+  enabled: boolean;
+}
+
+export interface ServicePackage {
+  id: string;
+  name: string;
+  serviceName: string;
+  totalSessions: number;
+  packagePrice: number;
+  regularPrice: number;
+  expirationDays: number;
+  activeHolders: number;
+  enabled: boolean;
+}
+
+export interface GiftCertificate {
+  id: string;
+  code: string;
+  recipientName: string;
+  recipientEmail?: string;
+  purchaserName: string;
+  originalAmount: number;
+  remainingBalance: number;
+  issuedDate: string;
+  expiresDate?: string;
+  status: 'active' | 'redeemed' | 'expired';
+  note?: string;
+}
+
 export interface BusinessProfile {
   id: string;
   name: string;
@@ -100,6 +138,11 @@ export interface BusinessProfile {
 
   // Professional License Verification
   licenseVerification?: ProfessionalLicense;
+
+  // Memberships, Packages & Gift Certificates
+  memberships?: MembershipPlan[];
+  packages?: ServicePackage[];
+  giftCertificates?: GiftCertificate[];
 }
 
 export type ProviderRole = 'owner' | 'manager' | 'staff' | 'booth_renter';

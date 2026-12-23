@@ -687,6 +687,65 @@ END:VCALENDAR`;
 
         {/* STEP 1: SERVICE MENU */}
         {step === 1 && (
+          <div className="space-y-5">
+            {/* Active Studio Memberships & Packages Showcase (if any enabled) */}
+            {((business.memberships && business.memberships.some((m) => m.enabled)) ||
+              (business.packages && business.packages.some((p) => p.enabled))) && (
+              <div
+                className="rounded-3xl border p-5 md:p-6 space-y-3 shadow-lg"
+                style={{ backgroundColor: liveTheme.cardColor, borderColor: subtleBorder }}
+              >
+                <p
+                  className="text-[10px] font-bold uppercase tracking-[0.2em]"
+                  style={{ color: liveTheme.accentColor }}
+                >
+                  Memberships &amp; Multi-Session Packages
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {(business.memberships || [])
+                    .filter((m) => m.enabled)
+                    .map((m) => (
+                      <div
+                        key={m.id}
+                        className="p-4 rounded-2xl border space-y-1.5"
+                        style={{ backgroundColor: recessedBg, borderColor: subtleBorder }}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-sm" style={{ fontFamily: activeFont.headingFamily }}>
+                            {m.name}
+                          </span>
+                          <span className="font-mono font-bold text-xs" style={{ color: liveTheme.accentColor }}>
+                            ${m.monthlyPrice}/{m.billingCycle}
+                          </span>
+                        </div>
+                        <p className="text-[11px] opacity-75">{m.perks}</p>
+                      </div>
+                    ))}
+                  {(business.packages || [])
+                    .filter((p) => p.enabled)
+                    .map((p) => (
+                      <div
+                        key={p.id}
+                        className="p-4 rounded-2xl border space-y-1.5"
+                        style={{ backgroundColor: recessedBg, borderColor: subtleBorder }}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-sm" style={{ fontFamily: activeFont.headingFamily }}>
+                            {p.name}
+                          </span>
+                          <span className="font-mono font-bold text-xs" style={{ color: liveTheme.accentColor }}>
+                            ${p.packagePrice} ({p.totalSessions}x)
+                          </span>
+                        </div>
+                        <p className="text-[11px] opacity-75">
+                          {p.serviceName} • Save ${Math.max(0, p.regularPrice - p.packagePrice)}
+                        </p>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
+
           <div
             className="rounded-3xl border p-6 md:p-8 space-y-5 shadow-xl transition-colors"
             style={{ backgroundColor: liveTheme.cardColor, borderColor: subtleBorder }}
@@ -792,6 +851,7 @@ END:VCALENDAR`;
                 );
               })}
             </div>
+          </div>
           </div>
         )}
 

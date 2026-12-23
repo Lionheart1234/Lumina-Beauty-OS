@@ -36,6 +36,7 @@ import { DashboardLayout, DashboardTab } from './components/dashboard/DashboardL
 import { CalendarView } from './components/dashboard/CalendarView';
 import { ClientManager } from './components/dashboard/ClientManager';
 import { ServiceCatalog } from './components/dashboard/ServiceCatalog';
+import { PackagesGiftsManager } from './components/dashboard/PackagesGiftsManager';
 import { CheckoutPOS } from './components/dashboard/CheckoutPOS';
 import { FormsManager } from './components/dashboard/FormsManager';
 import { TeamManager } from './components/dashboard/TeamManager';
@@ -669,12 +670,21 @@ export function App() {
             />
           )}
 
+          {dashboardTab === 'packages' && (
+            <PackagesGiftsManager
+              business={currentBusiness}
+              services={currentServices}
+              onUpdateBusiness={handleUpdateBusinessProfile}
+            />
+          )}
+
           {dashboardTab === 'pos' && (
             <CheckoutPOS
               business={currentBusiness}
               products={products}
               services={currentServices}
               initialAppointment={posAppointment}
+              onUpdateBusiness={handleUpdateBusinessProfile}
               onCompleteCheckout={handleCompleteTransaction}
             />
           )}

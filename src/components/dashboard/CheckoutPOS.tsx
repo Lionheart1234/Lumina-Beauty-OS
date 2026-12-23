@@ -9,9 +9,10 @@ import {
   Sparkles,
   Smartphone,
   Banknote,
-  DollarSign
+  DollarSign,
+  Gift
 } from 'lucide-react';
-import { Appointment, BusinessProfile, RetailProduct, Service, TipChoice, Transaction } from '../../types';
+import { Appointment, BusinessProfile, GiftCertificate, RetailProduct, Service, TipChoice, Transaction } from '../../types';
 import confetti from 'canvas-confetti';
 
 interface Props {
@@ -19,6 +20,7 @@ interface Props {
   products: RetailProduct[];
   services: Service[];
   initialAppointment?: Appointment | null;
+  onUpdateBusiness?: (updated: BusinessProfile) => void;
   onCompleteCheckout: (transaction: Transaction) => void;
 }
 
@@ -27,6 +29,7 @@ export const CheckoutPOS: React.FC<Props> = ({
   products,
   services,
   initialAppointment,
+  onUpdateBusiness,
   onCompleteCheckout
 }) => {
   const [clientName, setClientName] = useState(initialAppointment?.clientName || 'Walk-in Client');
@@ -39,6 +42,9 @@ export const CheckoutPOS: React.FC<Props> = ({
   const [selectedTip, setSelectedTip] = useState<TipChoice>(20); // 18, 20, 25, or 'custom'
   const [customTipAmount, setCustomTipAmount] = useState<string>('15');
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'cash' | 'apple_pay' | 'card_on_file'>('card');
+  const [giftCodeInput, setGiftCodeInput] = useState('');
+  const [appliedGift, setAppliedGift] = useState<GiftCertificate | null>(null);
+  const [giftError, setGiftError] = useState<string | null>(null);
   const [completedTx, setCompletedTx] = useState<Transaction | null>(null);
 
   // Cart Calculations
@@ -54,7 +60,24 @@ export const CheckoutPOS: React.FC<Props> = ({
   const tax = subtotal * 0.07; // 7% local sales tax
   const grossTotal = subtotal + tipAmount + tax;
   const depositAlreadyPaid = initialAppointment?.depositPaid || 0;
-  const balanceDue = Math.max(0, grossTotal - depositAlreadyPaid);
+  const afterDeposit = Math.max(0, grossTotal - depositAlreadyPaid);
+  const giftCreditApplied = appliedGift ? Math.min(afterDeposit, appliedGift.remainingBalance) : 0;
+  const balanceDue = Math.max(0, afterDeposit - giftCreditApplied);
+
+  const handleApplyGiftCode = () => {
+    setGiftError(null);
+    const code = giftCodeInput.trim().toUpperCase();
+    if (!code) return;
+    const match = (business.giftCertificates || []).find(
+      (g) => g.code.toUpperCase() === code && g.status === 'active' && g.remainingBalance > 0
+    );
+    if (!match) {
+      setGiftError('Invalid, expired, or empty gift certificate code.');
+      setAppliedGift(null);
+      return;
+    }
+    setAppliedGift(match);
+  };
 
   const handleAddProduct = (product: RetailProduct) => {
     const existing = cartItems.find((i) => i.name === product.name);
@@ -87,6 +110,20 @@ export const CheckoutPOS: React.FC<Props> = ({
     };
 
     onCompleteCheckout(tx);
+
+    // Deduct redeemed gift certificate balance automatically
+    if (appliedGift && giftCreditApplied > 0 && onUpdateBusiness) {
+      const nextRemaining = Math.round((appliedGift.remainingBalance - giftCreditApplied) * 100) / 100;
+      const updatedGifts = (business.giftCertificates || []).map((g) =>
+        g.id === appliedGift.id
+          ? { ...g, remainingBalance: nextRemaining, status: (nextRemaining <= 0 ? 'redeemed' : 'active') as GiftCertificate['status'] }
+          : g
+      );
+      onUpdateBusiness({ ...business, giftCertificates: updatedGifts });
+      setAppliedGift(null);
+      setGiftCodeInput('');
+    }
+
     setCompletedTx(tx);
     confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
   };
@@ -313,6 +350,45 @@ export const CheckoutPOS: React.FC<Props> = ({
               </div>
             </div>
 
+            {/* Gift Certificate Redemption */}
+            <div className="space-y-2 pt-3 border-t border-[#1F3D30]">
+              <label className="text-[11px] font-bold text-[#C9A86A] uppercase tracking-wider flex items-center gap-1.5">
+                <Gift className="w-3.5 h-3.5" />
+                <span>Apply Gift Certificate Code</span>
+              </label>
+              <div className="flex gap-1.5">
+                <input
+                  type="text"
+                  placeholder="e.g. NK-XXXX-XXXX"
+                  value={giftCodeInput}
+                  onChange={(e) => setGiftCodeInput(e.target.value.toUpperCase())}
+                  className="flex-1 bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono uppercase focus:outline-none focus:border-[#C9A86A]"
+                />
+                <button
+                  type="button"
+                  onClick={handleApplyGiftCode}
+                  className="px-3.5 py-2 rounded-xl bg-[#0C1B15] hover:bg-[#163328] border border-[#C9A86A]/40 text-[#C9A86A] font-bold text-xs cursor-pointer"
+                >
+                  Apply
+                </button>
+              </div>
+              {giftError && <p className="text-[11px] text-[#D8D1C5]">{giftError}</p>}
+              {appliedGift && (
+                <div className="flex items-center justify-between text-[11px] bg-[#C9A86A]/15 border border-[#C9A86A]/40 rounded-xl px-3 py-1.5 text-[#E7D0A1]">
+                  <span>
+                    Applied <strong>{appliedGift.code}</strong> (-${giftCreditApplied.toFixed(2)})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setAppliedGift(null)}
+                    className="underline cursor-pointer"
+                  >
+                    Remove
+                  </button>
+                </div>
+              )}
+            </div>
+
             {/* Calculations Breakdown */}
             <div className="space-y-2 pt-4 border-t border-[#1F3D30] text-xs text-[#D8D1C5]">
               <div className="flex justify-between">
@@ -333,8 +409,14 @@ export const CheckoutPOS: React.FC<Props> = ({
                   <span className="font-mono">-${depositAlreadyPaid.toFixed(2)}</span>
                 </div>
               )}
+              {giftCreditApplied > 0 && (
+                <div className="flex justify-between text-[#E7D0A1] font-semibold">
+                  <span>Less Gift Certificate ({appliedGift?.code}):</span>
+                  <span className="font-mono">-${giftCreditApplied.toFixed(2)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-base font-bold text-white pt-2 border-t border-[#1F3D30]">
-                <span>{depositAlreadyPaid > 0 ? 'Balance Due Today:' : 'Total Due:'}</span>
+                <span>{depositAlreadyPaid > 0 || giftCreditApplied > 0 ? 'Balance Due Today:' : 'Total Due:'}</span>
                 <span className="font-mono text-[#C9A86A] text-xl">${balanceDue.toFixed(2)}</span>
               </div>
             </div>
