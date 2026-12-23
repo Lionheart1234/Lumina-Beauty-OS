@@ -46,6 +46,14 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     !Array.isArray(rawIntake) && Array.isArray(rawIntake?.giftCertificates)
       ? rawIntake.giftCertificates
       : [];
+  const waitlist =
+    !Array.isArray(rawIntake) && Array.isArray(rawIntake?.waitlist)
+      ? rawIntake.waitlist
+      : [];
+  const rebookingIntervalDays =
+    !Array.isArray(rawIntake) && typeof rawIntake?.rebookingIntervalDays === 'number'
+      ? rawIntake.rebookingIntervalDays
+      : 28;
 
   const extraSeats =
     !Array.isArray(rawIntake) && typeof rawIntake?.extraSeats === 'number'
@@ -96,6 +104,8 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     memberships,
     packages,
     giftCertificates,
+    waitlist,
+    rebookingIntervalDays,
   };
 }
 
@@ -140,7 +150,9 @@ function mapBusinessToDb(b: BusinessProfile, ownerId: string) {
       b.licenseVerification ||
       (b.memberships && b.memberships.length > 0) ||
       (b.packages && b.packages.length > 0) ||
-      (b.giftCertificates && b.giftCertificates.length > 0)
+      (b.giftCertificates && b.giftCertificates.length > 0) ||
+      (b.waitlist && b.waitlist.length > 0) ||
+      b.rebookingIntervalDays
         ? {
             fields: b.intakeFields,
             serviceConsentForms: b.serviceConsentForms || [],
@@ -150,6 +162,8 @@ function mapBusinessToDb(b: BusinessProfile, ownerId: string) {
             memberships: b.memberships || [],
             packages: b.packages || [],
             giftCertificates: b.giftCertificates || [],
+            waitlist: b.waitlist || [],
+            rebookingIntervalDays: b.rebookingIntervalDays || 28,
           }
         : b.intakeFields,
   };

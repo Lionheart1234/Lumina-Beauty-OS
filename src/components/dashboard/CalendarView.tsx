@@ -15,9 +15,11 @@ import {
   Flame,
   Sparkles,
   CalendarDays,
-  CalendarRange
+  CalendarRange,
+  Bell,
+  Send
 } from 'lucide-react';
-import { Appointment, BusinessProfile, Provider, Service, AppointmentStatus } from '../../types';
+import { Appointment, BusinessProfile, Provider, Service, AppointmentStatus, WaitlistEntry } from '../../types';
 import { computeEndTime, findConflictingSlot } from '../../lib/scheduling';
 
 interface Props {
@@ -26,6 +28,7 @@ interface Props {
   providers: Provider[];
   services: Service[];
   onUpdateStatus: (appointmentId: string, status: AppointmentStatus, reason?: string) => void;
+  onUpdateBusiness?: (updated: BusinessProfile) => void;
   onOpenPOSForAppointment: (apt: Appointment) => void;
   onCreateAppointment: (apt: Appointment) => void;
 }
@@ -36,6 +39,7 @@ export const CalendarView: React.FC<Props> = ({
   providers,
   services,
   onUpdateStatus,
+  onUpdateBusiness,
   onOpenPOSForAppointment,
   onCreateAppointment
 }) => {
@@ -310,8 +314,117 @@ export const CalendarView: React.FC<Props> = ({
     setNewClientPhone('');
   };
 
+  const waitlistEntries = (business.waitlist || []).filter((w) => w.status !== 'booked');
+  const [waitlistToast, setWaitlistToast] = useState<string | null>(null);
+
+  const handleOfferWaitlistSlot = (entry: WaitlistEntry) => {
+    const bookingUrl = `${window.location.origin}${window.location.pathname}?book=${business.handle}`;
+    const msg = `Hi ${entry.clientName}! A spot just opened at ${business.name} on ${entry.preferredDate} for ${entry.serviceName}. Claim it here before it fills: ${bookingUrl}`;
+    void navigator.clipboard?.writeText(msg);
+    if (onUpdateBusiness) {
+      onUpdateBusiness({
+        ...business,
+        waitlist: (business.waitlist || []).map((w) =>
+          w.id === entry.id ? { ...w, status: 'notified' } : w
+        )
+      });
+    }
+    setWaitlistToast(`Slot offer copied to clipboard & marked Notified for ${entry.clientName}.`);
+    setTimeout(() => setWaitlistToast(null), 4000);
+  };
+
+  const handleBookFromWaitlist = (entry: WaitlistEntry) => {
+    const srv = services.find((s) => s.name === entry.serviceName) || services[0];
+    const prov = providers[0];
+    if (!srv || !prov) return;
+    const newApt: Appointment = {
+      id: `apt_${Date.now()}`,
+      businessId: business.id,
+      providerId: prov.id,
+      providerName: prov.name,
+      clientId: `cl_${Date.now()}`,
+      clientName: entry.clientName,
+      clientEmail: entry.clientEmail,
+      clientPhone: entry.clientPhone,
+      serviceIds: [srv.id],
+      serviceNames: [srv.name],
+      date: entry.preferredDate,
+      startTime: '11:00 AM',
+      endTime: computeEndTime('11:00 AM', srv.durationMinutes),
+      durationMinutes: srv.durationMinutes,
+      totalPrice: srv.price,
+      depositPaid: 0,
+      status: 'confirmed',
+      notes: 'Converted from Priority Waitlist',
+      createdAt: new Date().toISOString()
+    };
+    onCreateAppointment(newApt);
+    if (onUpdateBusiness) {
+      onUpdateBusiness({
+        ...business,
+        waitlist: (business.waitlist || []).map((w) =>
+          w.id === entry.id ? { ...w, status: 'booked' } : w
+        )
+      });
+    }
+  };
+
   return (
     <div className="space-y-6">
+      {/* Automated Priority Waitlist Queue Banner */}
+      {waitlistEntries.length > 0 && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#10261E] border border-[#C9A86A]/40 space-y-3 shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Bell className="w-4 h-4 text-[#C9A86A]" />
+              <h4 className="text-sm font-bold text-white">
+                Automated Priority Waitlist ({waitlistEntries.length} Waiting)
+              </h4>
+            </div>
+            {waitlistToast && (
+              <span className="text-[11px] font-semibold text-[#E7D0A1] bg-[#C9A86A]/15 px-3 py-1 rounded-full">
+                {waitlistToast}
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {waitlistEntries.map((entry) => (
+              <div
+                key={entry.id}
+                className="p-3 rounded-xl bg-[#0A0A0B] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+              >
+                <div>
+                  <p className="font-bold text-white">
+                    {entry.clientName}{' '}
+                    <span className="font-normal text-[#D8D1C5]/70 font-mono">• {entry.clientPhone}</span>
+                  </p>
+                  <p className="text-[11px] text-[#D8D1C5]/80">
+                    {entry.serviceName} • Wants <strong className="text-[#C9A86A]">{entry.preferredDate}</strong> ({entry.preferredWindow})
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleOfferWaitlistSlot(entry)}
+                    className="px-2.5 py-1.5 rounded-lg bg-[#C9A86A]/15 hover:bg-[#C9A86A]/25 border border-[#C9A86A]/40 text-[#E7D0A1] font-bold text-[11px] flex items-center gap-1 cursor-pointer"
+                  >
+                    <Send className="w-3 h-3" />
+                    <span>{entry.status === 'notified' ? 'Re-Notify' : 'Offer Slot'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleBookFromWaitlist(entry)}
+                    className="px-2.5 py-1.5 rounded-lg gold-gradient-bg text-[#0A0A0B] font-bold text-[11px] cursor-pointer"
+                  >
+                    Book
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       
       {/* 1. Pending Approvals Queue Banner (Accept / Decline) */}
       {pendingRequests.length > 0 && (

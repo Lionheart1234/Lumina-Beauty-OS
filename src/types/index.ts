@@ -93,6 +93,18 @@ export interface GiftCertificate {
   note?: string;
 }
 
+export interface WaitlistEntry {
+  id: string;
+  clientName: string;
+  clientEmail: string;
+  clientPhone: string;
+  serviceName: string;
+  preferredDate: string; // YYYY-MM-DD
+  preferredWindow: 'any' | 'morning' | 'afternoon' | 'evening';
+  status: 'waiting' | 'notified' | 'booked';
+  createdAt: string;
+}
+
 export interface BusinessProfile {
   id: string;
   name: string;
@@ -143,6 +155,10 @@ export interface BusinessProfile {
   memberships?: MembershipPlan[];
   packages?: ServicePackage[];
   giftCertificates?: GiftCertificate[];
+
+  // Automated Waitlist & Rebooking Reminders
+  waitlist?: WaitlistEntry[];
+  rebookingIntervalDays?: number; // default 28 days (4 weeks)
 }
 
 export type ProviderRole = 'owner' | 'manager' | 'staff' | 'booth_renter';
@@ -245,6 +261,7 @@ export interface Client {
   totalSpend: number;
   totalVisits: number;
   lastVisitDate: string;
+  lastRebookingReminderAt?: string;
   intakeFormCompleted: boolean;
   treatmentRecords?: TreatmentRecord[];
 }

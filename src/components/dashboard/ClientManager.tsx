@@ -16,12 +16,18 @@ import {
   Image as ImageIcon,
   Trash2,
   Upload,
-  Sparkles
+  Sparkles,
+  Bell,
+  Send
 } from 'lucide-react';
 import { Client, TreatmentPhoto, TreatmentRecord } from '../../types';
 
 interface Props {
   businessId: string;
+  businessName?: string;
+  businessHandle?: string;
+  rebookingIntervalDays?: number;
+  onChangeRebookingDays?: (days: number) => void;
   clients: Client[];
   onSaveClient: (client: Client) => void;
 }
@@ -61,7 +67,39 @@ async function compressImageFile(file: File, maxDim = 1000, quality = 0.78): Pro
   });
 }
 
-export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClient }) => {
+export const ClientManager: React.FC<Props> = ({
+  businessId,
+  businessName = 'our studio',
+  businessHandle = '',
+  rebookingIntervalDays = 28,
+  onChangeRebookingDays,
+  clients,
+  onSaveClient
+}) => {
+  const [reminderToast, setReminderToast] = useState<string | null>(null);
+
+  const daysSince = (dateStr?: string): number => {
+    if (!dateStr) return 0;
+    const ms = Date.now() - new Date(dateStr).getTime();
+    return Number.isNaN(ms) ? 0 : Math.floor(ms / (1000 * 60 * 60 * 24));
+  };
+
+  const clientsDueForRebooking = clients.filter(
+    (c) => daysSince(c.lastVisitDate) >= rebookingIntervalDays
+  );
+
+  const handleSendRebookingReminder = (client: Client) => {
+    const days = daysSince(client.lastVisitDate);
+    const bookUrl = `${window.location.origin}${window.location.pathname}${businessHandle ? `?book=${businessHandle}` : ''}`;
+    const message = `Hi ${client.name}! It's been ${days} days since your last visit to ${businessName}. Ready to reserve your next session? Book anytime here: ${bookUrl}`;
+    void navigator.clipboard?.writeText(message);
+    onSaveClient({
+      ...client,
+      lastRebookingReminderAt: new Date().toISOString().split('T')[0]
+    });
+    setReminderToast(`Rebooking reminder copied for ${client.name} & logged!`);
+    setTimeout(() => setReminderToast(null), 4000);
+  };
   const [search, setSearch] = useState('');
   const [selectedClient, setSelectedClient] = useState<Client | null>(clients[0] || null);
   const [dossierTab, setDossierTab] = useState<'overview' | 'treatments' | 'photos'>('overview');
@@ -311,6 +349,76 @@ export const ClientManager: React.FC<Props> = ({ businessId, clients, onSaveClie
           <Plus className="w-4 h-4" />
           <span>Add New Client</span>
         </button>
+      </div>
+
+      {/* Automated Rebooking Reminders Engine */}
+      <div className="bg-[#10261E] p-4 sm:p-5 rounded-2xl border border-[#C9A86A]/35 space-y-3 shadow-lg">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h4 className="text-sm font-bold text-white flex items-center gap-2">
+              <Bell className="w-4 h-4 text-[#C9A86A]" />
+              <span>Automated Rebooking Reminders ({clientsDueForRebooking.length} Due)</span>
+            </h4>
+            <p className="text-xs text-[#D8D1C5]/75">
+              Flags clients who haven&apos;t visited within your studio&apos;s rebooking cycle so you can fill upcoming weeks effortlessly.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs">
+            <span className="text-[#D8D1C5]/70">Cycle:</span>
+            <select
+              value={rebookingIntervalDays}
+              onChange={(e) => onChangeRebookingDays?.(Number(e.target.value))}
+              className="bg-[#0A0A0B] border border-white/15 rounded-xl px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-[#C9A86A]"
+            >
+              <option value={14}>Every 2 Weeks (Lashes / Brows)</option>
+              <option value={28}>Every 4 Weeks (Facials / Nails)</option>
+              <option value={42}>Every 6 Weeks (Hair Color / Cuts)</option>
+              <option value={56}>Every 8 Weeks (Tattoo / PMU Touch-Up)</option>
+            </select>
+          </div>
+        </div>
+
+        {reminderToast && (
+          <p className="text-xs font-semibold text-[#E7D0A1] bg-[#C9A86A]/15 border border-[#C9A86A]/40 rounded-xl px-3 py-2">
+            ✓ {reminderToast}
+          </p>
+        )}
+
+        {clientsDueForRebooking.length === 0 ? (
+          <p className="text-xs text-[#D8D1C5]/60 italic">
+            All clients are within your {rebookingIntervalDays}-day rebooking window.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {clientsDueForRebooking.slice(0, 6).map((cl) => (
+              <div
+                key={cl.id}
+                className="p-3 rounded-xl bg-[#0A0A0B] border border-white/10 flex items-center justify-between gap-2 text-xs"
+              >
+                <div className="min-w-0">
+                  <p className="font-bold text-white truncate">{cl.name}</p>
+                  <p className="text-[11px] text-[#C9A86A] font-mono">
+                    {daysSince(cl.lastVisitDate)} days since last visit
+                  </p>
+                  {cl.lastRebookingReminderAt && (
+                    <p className="text-[10px] text-[#D8D1C5]/50">
+                      Reminded {cl.lastRebookingReminderAt}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleSendRebookingReminder(cl)}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#C9A86A]/15 hover:bg-[#C9A86A]/25 border border-[#C9A86A]/40 text-[#E7D0A1] font-bold text-[11px] flex items-center gap-1 shrink-0 cursor-pointer"
+                >
+                  <Send className="w-3 h-3" />
+                  <span>Remind</span>
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

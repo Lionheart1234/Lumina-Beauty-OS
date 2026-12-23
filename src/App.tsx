@@ -646,6 +646,7 @@ export function App() {
               providers={activeRoleMember ? [activeRoleMember] : currentProviders}
               services={currentServices}
               onUpdateStatus={handleUpdateAppointmentStatus}
+              onUpdateBusiness={handleUpdateBusinessProfile}
               onOpenPOSForAppointment={(apt) => {
                 setPosAppointment(apt);
                 setDashboardTab('pos');
@@ -657,6 +658,12 @@ export function App() {
           {dashboardTab === 'clients' && (
             <ClientManager
               businessId={currentBusiness.id}
+              businessName={currentBusiness.name}
+              businessHandle={currentBusiness.handle}
+              rebookingIntervalDays={currentBusiness.rebookingIntervalDays || 28}
+              onChangeRebookingDays={(days) =>
+                handleUpdateBusinessProfile({ ...currentBusiness, rebookingIntervalDays: days })
+              }
               clients={currentClients}
               onSaveClient={(cl) => {
                 const taggedClient: Client =

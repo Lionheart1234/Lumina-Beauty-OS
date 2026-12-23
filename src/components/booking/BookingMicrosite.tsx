@@ -19,7 +19,7 @@ import {
   Type,
   X
 } from 'lucide-react';
-import { BusinessProfile, Service, Provider, Appointment, MicrositeFont, MicrositeTheme } from '../../types';
+import { BusinessProfile, Service, Provider, Appointment, MicrositeFont, MicrositeTheme, WaitlistEntry } from '../../types';
 import { computeEndTime, findConflictingSlot, BookedSlotWindow } from '../../lib/scheduling';
 import { MICROSITE_FONTS, MICROSITE_PRESETS, resolveMicrositeTheme, isLightHex } from '../../lib/micrositeThemes';
 import { supabaseStorageService } from '../../services/supabaseStorage';
@@ -103,7 +103,38 @@ export const BookingMicrosite: React.FC<Props> = ({
   const [agreePolicy, setAgreePolicy] = useState(false);
   const [dynamicAnswers, setDynamicAnswers] = useState<Record<string, any>>({});
   const [submittedApt, setSubmittedApt] = useState<Appointment | null>(null);
+  const [showWaitlistForm, setShowWaitlistForm] = useState(false);
+  const [wlName, setWlName] = useState('');
+  const [wlEmail, setWlEmail] = useState('');
+  const [wlPhone, setWlPhone] = useState('');
+  const [wlJoined, setWlJoined] = useState(false);
   const [cloudBookedSlots, setCloudBookedSlots] = useState<BookedSlotWindow[]>([]);
+
+  const handleJoinWaitlist = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!wlName.trim() || !wlPhone.trim()) return;
+    const entry: WaitlistEntry = {
+      id: `wl_${Date.now()}`,
+      clientName: wlName.trim(),
+      clientEmail: wlEmail.trim() || 'waitlist@client.com',
+      clientPhone: wlPhone.trim(),
+      serviceName: selectedService?.name || 'Studio Service',
+      preferredDate: selectedDate,
+      preferredWindow: hoursFilter,
+      status: 'waiting',
+      createdAt: new Date().toISOString()
+    };
+    if (onUpdateBusiness) {
+      onUpdateBusiness({
+        ...business,
+        waitlist: [entry, ...(business.waitlist || [])]
+      });
+    }
+    setWlJoined(true);
+    setWlName('');
+    setWlEmail('');
+    setWlPhone('');
+  };
 
   // Fetch live booked slots from Supabase RPC (returns timestamps only, zero PII)
   useEffect(() => {
@@ -1079,9 +1110,73 @@ END:VCALENDAR`;
               </div>
               {openBookableSlots.length === 0 && (
                 <p className="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">
-                  All slots on {selectedDate} are booked for this provider. Please select another date or provider.
+                  All slots on {selectedDate} are booked for this provider. Join the Priority Waitlist below to be notified first if an opening pops up!
                 </p>
               )}
+
+              {/* Priority Waitlist Sign-Up Box */}
+              <div className="mt-3 p-4 rounded-2xl bg-[#0C1B15] border border-[#C9A86A]/30 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-bold text-white">
+                      Don&apos;t see your ideal time on {selectedDate}?
+                    </p>
+                    <p className="text-[11px] text-[#D8D1C5]/70">
+                      Join the automated Priority Waitlist to get first dibs if a cancellation opens up.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowWaitlistForm((v) => !v);
+                      setWlJoined(false);
+                    }}
+                    className="px-3.5 py-1.5 rounded-xl bg-[#C9A86A]/15 hover:bg-[#C9A86A]/25 border border-[#C9A86A]/50 text-[#E7D0A1] font-bold text-xs cursor-pointer"
+                  >
+                    {showWaitlistForm ? 'Hide Waitlist' : 'Join Priority Waitlist'}
+                  </button>
+                </div>
+
+                {wlJoined && (
+                  <p className="text-xs text-[#C9A86A] font-semibold bg-[#C9A86A]/10 border border-[#C9A86A]/30 rounded-xl p-2.5">
+                    ✓ You&apos;re on the Priority Waitlist for {selectedService?.name} on {selectedDate}! We&apos;ll reach out immediately if a slot opens.
+                  </p>
+                )}
+
+                {showWaitlistForm && !wlJoined && (
+                  <form onSubmit={handleJoinWaitlist} className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Your Full Name *"
+                      value={wlName}
+                      onChange={(e) => setWlName(e.target.value)}
+                      className="bg-[#0A0A0B] border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                    />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Mobile Phone *"
+                      value={wlPhone}
+                      onChange={(e) => setWlPhone(e.target.value)}
+                      className="bg-[#0A0A0B] border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                    />
+                    <input
+                      type="email"
+                      placeholder="Email (optional)"
+                      value={wlEmail}
+                      onChange={(e) => setWlEmail(e.target.value)}
+                      className="bg-[#0A0A0B] border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+                    />
+                    <button
+                      type="submit"
+                      className="sm:col-span-3 py-2.5 rounded-xl gold-gradient-bg text-[#0A0A0B] font-extrabold cursor-pointer hover:brightness-105"
+                    >
+                      Save Me on Priority Waitlist
+                    </button>
+                  </form>
+                )}
+              </div>
             </div>
 
             <div className="pt-4 flex justify-end">
