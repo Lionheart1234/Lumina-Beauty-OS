@@ -17,10 +17,13 @@ import {
   CalendarDays,
   CalendarRange,
   Bell,
-  Send
+  Send,
+  Mail,
+  MessageSquare
 } from 'lucide-react';
 import { Appointment, BusinessProfile, Provider, Service, AppointmentStatus, WaitlistEntry } from '../../types';
 import { computeEndTime, findConflictingSlot } from '../../lib/scheduling';
+import { dispatchAppointmentReminder } from '../../services/notifications';
 
 interface Props {
   business: BusinessProfile;
@@ -316,6 +319,19 @@ export const CalendarView: React.FC<Props> = ({
 
   const waitlistEntries = (business.waitlist || []).filter((w) => w.status !== 'booked');
   const [waitlistToast, setWaitlistToast] = useState<string | null>(null);
+  const [reminderStatus, setReminderStatus] = useState<string | null>(null);
+  const [sendingReminder, setSendingReminder] = useState(false);
+
+  const handleSendAppointmentReminder = async (channel: 'email' | 'sms', apt: Appointment) => {
+    setSendingReminder(true);
+    setReminderStatus(null);
+    try {
+      const res = await dispatchAppointmentReminder(channel, apt, business);
+      setReminderStatus(res.message);
+    } finally {
+      setSendingReminder(false);
+    }
+  };
 
   const handleOfferWaitlistSlot = (entry: WaitlistEntry) => {
     const bookingUrl = `${window.location.origin}${window.location.pathname}?book=${business.handle}`;
@@ -1094,14 +1110,43 @@ export const CalendarView: React.FC<Props> = ({
                 </div>
 
                 {selectedApt.status !== 'completed' && selectedApt.status !== 'cancelled' && (
-                  <button
-                    type="button"
-                    onClick={() => setShowCancelFlow(true)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#163328] hover:bg-[#1F3D30] border border-[#F5F1E8]/20 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                  >
-                    <AlertCircle className="w-3.5 h-3.5" />
-                    <span>Cancel / Mark No-Show & Manage Deposit</span>
-                  </button>
+                  <div className="space-y-2">
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        disabled={sendingReminder}
+                        onClick={() => void handleSendAppointmentReminder('sms', selectedApt)}
+                        className="py-2.5 px-3 rounded-xl bg-[#0C1B15] hover:bg-[#163328] border border-[#C9A86A]/40 text-[#E7D0A1] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5 text-[#C9A86A]" />
+                        <span>Send SMS Reminder</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={sendingReminder}
+                        onClick={() => void handleSendAppointmentReminder('email', selectedApt)}
+                        className="py-2.5 px-3 rounded-xl bg-[#0C1B15] hover:bg-[#163328] border border-white/15 text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-[#C9A86A]" />
+                        <span>Send Email Reminder</span>
+                      </button>
+                    </div>
+
+                    {reminderStatus && (
+                      <p className="text-[11px] text-[#E7D0A1] bg-[#C9A86A]/15 border border-[#C9A86A]/35 rounded-xl px-3 py-2 text-center">
+                        ✓ {reminderStatus}
+                      </p>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setShowCancelFlow(true)}
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#163328] hover:bg-[#1F3D30] border border-[#F5F1E8]/20 text-[#F5F1E8] font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      <span>Cancel / Mark No-Show &amp; Manage Deposit</span>
+                    </button>
+                  </div>
                 )}
               </div>
             )}

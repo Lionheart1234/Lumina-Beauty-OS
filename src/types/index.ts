@@ -116,6 +116,16 @@ export interface LoyaltyProgramConfig {
   referralsCompleted: number;
 }
 
+export interface ReminderSettings {
+  emailConfirmations: boolean;
+  smsConfirmations: boolean;
+  email24hReminder: boolean;
+  sms24hReminder: boolean;
+  sms2hReminder: boolean;
+  smsTemplate: string;
+  emailSubject: string;
+}
+
 export interface BusinessProfile {
   id: string;
   name: string;
@@ -173,6 +183,9 @@ export interface BusinessProfile {
 
   // Client Loyalty & Referral Program
   loyaltyProgram?: LoyaltyProgramConfig;
+
+  // Automated SMS & Email Appointment Reminders
+  reminderSettings?: ReminderSettings;
 }
 
 export type ProviderRole = 'owner' | 'manager' | 'staff' | 'booth_renter';

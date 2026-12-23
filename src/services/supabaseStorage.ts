@@ -58,6 +58,10 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     !Array.isArray(rawIntake) && rawIntake?.loyaltyProgram
       ? rawIntake.loyaltyProgram
       : undefined;
+  const reminderSettings =
+    !Array.isArray(rawIntake) && rawIntake?.reminderSettings
+      ? rawIntake.reminderSettings
+      : undefined;
 
   const extraSeats =
     !Array.isArray(rawIntake) && typeof rawIntake?.extraSeats === 'number'
@@ -111,6 +115,7 @@ function mapBusinessFromDb(row: any): BusinessProfile {
     waitlist,
     rebookingIntervalDays,
     loyaltyProgram,
+    reminderSettings,
   };
 }
 
@@ -158,7 +163,8 @@ function mapBusinessToDb(b: BusinessProfile, ownerId: string) {
       (b.giftCertificates && b.giftCertificates.length > 0) ||
       (b.waitlist && b.waitlist.length > 0) ||
       b.rebookingIntervalDays ||
-      b.loyaltyProgram
+      b.loyaltyProgram ||
+      b.reminderSettings
         ? {
             fields: b.intakeFields,
             serviceConsentForms: b.serviceConsentForms || [],
@@ -171,6 +177,7 @@ function mapBusinessToDb(b: BusinessProfile, ownerId: string) {
             waitlist: b.waitlist || [],
             rebookingIntervalDays: b.rebookingIntervalDays || 28,
             loyaltyProgram: b.loyaltyProgram,
+            reminderSettings: b.reminderSettings,
           }
         : b.intakeFields,
   };

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Settings, ShieldCheck, Check, Flame, DollarSign, Globe, Download, Database, Palette, Type, Award } from 'lucide-react';
-import { BusinessProfile, MicrositeFont, MicrositeTheme } from '../../types';
+import { Settings, ShieldCheck, Check, Flame, DollarSign, Globe, Download, Database, Palette, Type, Award, Bell } from 'lucide-react';
+import { BusinessProfile, MicrositeFont, MicrositeTheme, ReminderSettings } from '../../types';
+import { DEFAULT_REMINDER_SETTINGS } from '../../services/notifications';
 import { MICROSITE_FONTS, MICROSITE_PRESETS, resolveMicrositeTheme, isLightHex } from '../../lib/micrositeThemes';
 
 interface Props {
@@ -26,6 +27,14 @@ export const BusinessSettings: React.FC<Props> = ({
       ...profile,
       accentColor: patch.accentColor || currentTheme.accentColor,
       micrositeTheme: { ...currentTheme, ...patch },
+    });
+  };
+
+  const reminderConfig: ReminderSettings = profile.reminderSettings || DEFAULT_REMINDER_SETTINGS;
+  const updateReminders = (patch: Partial<ReminderSettings>) => {
+    setProfile({
+      ...profile,
+      reminderSettings: { ...reminderConfig, ...patch },
     });
   };
 
@@ -274,7 +283,77 @@ export const BusinessSettings: React.FC<Props> = ({
           </div>
         </div>
 
-        {/* 4. Booking Microsite Design Studio (Colors & Fonts) */}
+        {/* 4. Automated SMS & Email Appointment Reminders */}
+        <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 space-y-4 shadow-xl">
+          <div className="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                <Bell className="w-4 h-4 text-[#C9A86A]" />
+                <span>Automated SMS &amp; Email Appointment Reminders</span>
+              </h4>
+              <p className="text-xs text-[#D8D1C5]/80 mt-1">
+                Reduce no-shows with automated booking confirmations, 24-hour reminders, and customizable message templates.
+              </p>
+            </div>
+            <span className="text-[10px] uppercase font-bold px-2.5 py-1 rounded-full bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#C9A86A]">
+              Resend + Twilio Ready
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+            {(
+              [
+                { key: 'emailConfirmations', label: 'Instant Booking Confirmation Email' },
+                { key: 'smsConfirmations', label: 'Instant Booking Confirmation SMS' },
+                { key: 'email24hReminder', label: '24-Hour Email Reminder' },
+                { key: 'sms24hReminder', label: '24-Hour SMS Text Reminder' },
+                { key: 'sms2hReminder', label: '2-Hour Same-Day SMS Nudge' },
+              ] as const
+            ).map((opt) => (
+              <label
+                key={opt.key}
+                className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#0A0A0B] border border-white/10 cursor-pointer"
+              >
+                <span className="text-white font-medium">{opt.label}</span>
+                <input
+                  type="checkbox"
+                  checked={reminderConfig[opt.key]}
+                  onChange={(e) => updateReminders({ [opt.key]: e.target.checked })}
+                  className="w-4 h-4 accent-[#C9A86A] cursor-pointer shrink-0"
+                />
+              </label>
+            ))}
+          </div>
+
+          <div className="space-y-3 text-xs pt-1">
+            <div>
+              <label className="block text-white/80 font-medium mb-1">Email Subject Template</label>
+              <input
+                type="text"
+                value={reminderConfig.emailSubject}
+                onChange={(e) => updateReminders({ emailSubject: e.target.value })}
+                className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#C9A86A]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-white/80 font-medium mb-1">
+                SMS &amp; Email Body Template{' '}
+                <span className="text-[10px] text-[#C9A86A] font-mono">
+                  ({`{{client_name}} {{service_name}} {{date}} {{time}} {{studio_name}}`})
+                </span>
+              </label>
+              <textarea
+                rows={3}
+                value={reminderConfig.smsTemplate}
+                onChange={(e) => updateReminders({ smsTemplate: e.target.value })}
+                className="w-full bg-[#0A0A0B] border border-white/10 rounded-xl p-3 text-white leading-relaxed focus:outline-none focus:border-[#C9A86A]"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 5. Booking Microsite Design Studio (Colors & Fonts) */}
         <div className="bg-[#10261E] rounded-3xl border border-white/10 p-6 space-y-5 shadow-xl">
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
