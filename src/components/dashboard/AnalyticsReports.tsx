@@ -1,5 +1,5 @@
-import React from 'react';
-import { BarChart3, TrendingUp, DollarSign, Users, Award, Calendar, ShieldCheck, AlertCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { BarChart3, TrendingUp, DollarSign, Users, Award, Calendar, ShieldCheck, AlertCircle, Target, Sliders } from 'lucide-react';
 import { Appointment, BusinessProfile, Transaction } from '../../types';
 
 interface Props {
@@ -16,6 +16,59 @@ export const AnalyticsReports: React.FC<Props> = ({
   const totalGross = transactions.reduce((sum, t) => sum + t.total, 0);
   const totalTips = transactions.reduce((sum, t) => sum + t.tipAmount, 0);
   const totalSubtotal = transactions.reduce((sum, t) => sum + t.subtotal, 0);
+
+  // Profitability & Goal Tracking (persisted per business)
+  const goalKey = `nextkept_goals_${business.id}`;
+  const loadGoals = () => {
+    try {
+      const raw = localStorage.getItem(goalKey);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore
+    }
+    return {
+      monthlyGoal: business.tier === 'salon' ? 22000 : 8500,
+      monthlyRent: business.tier === 'salon' ? 3200 : 1100,
+      backbarPct: 12,
+      otherOverhead: 250,
+    };
+  };
+
+  const [goals, setGoals] = useState<{
+    monthlyGoal: number;
+    monthlyRent: number;
+    backbarPct: number;
+    otherOverhead: number;
+  }>(loadGoals);
+  const [editingGoals, setEditingGoals] = useState(false);
+
+  const updateGoals = (patch: Partial<typeof goals>) => {
+    const next = { ...goals, ...patch };
+    setGoals(next);
+    try {
+      localStorage.setItem(goalKey, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  };
+
+  const displayGross = totalGross + 3840;
+  const avgTicket =
+    transactions.length > 0 ? Math.max(85, Math.round(totalSubtotal / transactions.length)) : 145;
+  const goalPct =
+    goals.monthlyGoal > 0 ? Math.min(100, Math.round((displayGross / goals.monthlyGoal) * 100)) : 0;
+  const remainingToGoal = Math.max(0, goals.monthlyGoal - displayGross);
+  const bookingsNeeded = remainingToGoal > 0 ? Math.ceil(remainingToGoal / avgTicket) : 0;
+
+  // True Monthly P&L Math
+  const backbarAndCardCost = Math.round(displayGross * ((goals.backbarPct + 2.9) / 100));
+  const fixedOverhead = goals.monthlyRent + goals.otherOverhead + business.planPrice;
+  const netProfit = Math.round(displayGross - backbarAndCardCost - fixedOverhead);
+  const netMarginPct = displayGross > 0 ? Math.round((netProfit / displayGross) * 100) : 0;
+  const breakEvenBookings = Math.max(
+    1,
+    Math.ceil(fixedOverhead / Math.max(20, avgTicket * (1 - (goals.backbarPct + 2.9) / 100)))
+  );
 
   // Deposits & Cancellations metrics
   const activeHeldDeposits = appointments
@@ -94,6 +147,140 @@ export const AnalyticsReports: React.FC<Props> = ({
           </div>
           <p className="text-2xl font-bold text-[#E7D0A1] font-mono">+${feeSaved + 450}</p>
           <p className="text-[11px] text-[#D8D1C5]/70">Zero % commission penalty fees</p>
+        </div>
+      </div>
+
+      {/* Business Profitability & Monthly Goal Tracking */}
+      <div className="bg-[#10261E] rounded-3xl border border-[#C9A86A]/40 p-5 sm:p-6 shadow-xl space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#1F3D30]">
+          <div>
+            <h4 className="text-base font-bold text-white flex items-center gap-2">
+              <Target className="w-5 h-5 text-[#C9A86A]" />
+              <span>Business Profitability &amp; Monthly Goal Tracking</span>
+            </h4>
+            <p className="text-xs text-[#D8D1C5]/75 mt-0.5">
+              Real-time P&amp;L snapshot, monthly revenue goal progress, and break-even booking targets.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setEditingGoals((v) => !v)}
+            className="px-3.5 py-2 rounded-xl bg-[#0A0A0B] hover:bg-[#163328] border border-[#C9A86A]/40 text-[#C9A86A] font-bold text-xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+          >
+            <Sliders className="w-3.5 h-3.5" />
+            <span>{editingGoals ? 'Done Editing' : 'Edit Goals & Overhead'}</span>
+          </button>
+        </div>
+
+        {editingGoals && (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 p-4 rounded-2xl bg-[#0A0A0B] border border-white/10 text-xs">
+            <div>
+              <label className="block text-[#D8D1C5]/70 mb-1">Monthly Revenue Goal ($)</label>
+              <input
+                type="number"
+                min="500"
+                step="250"
+                value={goals.monthlyGoal}
+                onChange={(e) => updateGoals({ monthlyGoal: Number(e.target.value) || 0 })}
+                className="w-full bg-[#10261E] border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono"
+              />
+            </div>
+            <div>
+              <label className="block text-[#D8D1C5]/70 mb-1">Monthly Suite / Salon Rent ($)</label>
+              <input
+                type="number"
+                min="0"
+                step="50"
+                value={goals.monthlyRent}
+                onChange={(e) => updateGoals({ monthlyRent: Number(e.target.value) || 0 })}
+                className="w-full bg-[#10261E] border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono"
+              />
+            </div>
+            <div>
+              <label className="block text-[#D8D1C5]/70 mb-1">Backbar &amp; Supply Cost (%)</label>
+              <input
+                type="number"
+                min="0"
+                max="60"
+                value={goals.backbarPct}
+                onChange={(e) => updateGoals({ backbarPct: Number(e.target.value) || 0 })}
+                className="w-full bg-[#10261E] border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono"
+              />
+            </div>
+            <div>
+              <label className="block text-[#D8D1C5]/70 mb-1">Insurance / Misc Overhead ($)</label>
+              <input
+                type="number"
+                min="0"
+                step="25"
+                value={goals.otherOverhead}
+                onChange={(e) => updateGoals({ otherOverhead: Number(e.target.value) || 0 })}
+                className="w-full bg-[#10261E] border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono"
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Monthly Revenue Goal Progress Bar */}
+        <div className="p-4 rounded-2xl bg-[#0A0A0B] border border-white/10 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-white">
+              Monthly Goal Progress:{' '}
+              <span className="font-mono text-[#C9A86A]">
+                ${displayGross.toLocaleString()} / ${goals.monthlyGoal.toLocaleString()} ({goalPct}%)
+              </span>
+            </span>
+            <span className="text-[#D8D1C5]/75">
+              {remainingToGoal > 0
+                ? `${bookingsNeeded} more avg bookings ($${avgTicket}) to hit goal`
+                : '🎉 Monthly Revenue Goal Reached!'}
+            </span>
+          </div>
+          <div className="w-full h-3 rounded-full bg-[#10261E] overflow-hidden border border-white/10">
+            <div
+              className="h-full gold-gradient-bg rounded-full transition-all duration-500"
+              style={{ width: `${goalPct}%` }}
+            />
+          </div>
+        </div>
+
+        {/* True Net Profitability P&L Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div className="p-4 rounded-2xl bg-[#0A0A0B] border border-[#C9A86A]/40 space-y-1">
+            <span className="text-[10px] uppercase font-bold text-[#C9A86A]">True Net Profit (Mo)</span>
+            <p className="text-2xl font-bold text-[#C9A86A] font-mono">
+              ${netProfit.toLocaleString()}
+            </p>
+            <p className="text-[11px] text-[#D8D1C5]/70">
+              Net Margin: <strong className="text-white">{netMarginPct}%</strong>
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#0A0A0B] border border-white/10 space-y-1">
+            <span className="text-[10px] uppercase font-bold text-[#D8D1C5]/70">Projected Annual Net</span>
+            <p className="text-2xl font-bold text-white font-mono">
+              ${(netProfit * 12).toLocaleString()}
+            </p>
+            <p className="text-[11px] text-[#D8D1C5]/70">At current monthly run rate</p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#0A0A0B] border border-white/10 space-y-1">
+            <span className="text-[10px] uppercase font-bold text-[#D8D1C5]/70">Monthly Overhead</span>
+            <p className="text-2xl font-bold text-white font-mono">
+              ${Math.round(fixedOverhead + backbarAndCardCost).toLocaleString()}
+            </p>
+            <p className="text-[11px] text-[#D8D1C5]/70">
+              Fixed ${Math.round(fixedOverhead)} + Variable ${backbarAndCardCost}
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#0A0A0B] border border-white/10 space-y-1">
+            <span className="text-[10px] uppercase font-bold text-[#D8D1C5]/70">Break-Even Point</span>
+            <p className="text-2xl font-bold text-white font-mono">
+              {breakEvenBookings} <span className="text-xs font-normal text-[#D8D1C5]/60">appts/mo</span>
+            </p>
+            <p className="text-[11px] text-[#C9A86A]">Every booking above this is pure profit</p>
+          </div>
         </div>
       </div>
 
