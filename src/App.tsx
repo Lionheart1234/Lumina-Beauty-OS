@@ -708,7 +708,11 @@ export function App() {
           )}
 
           {dashboardTab === 'analytics' && (
-            <AnalyticsReports business={currentBusiness} transactions={currentTransactions} />
+            <AnalyticsReports
+              business={currentBusiness}
+              transactions={currentTransactions}
+              appointments={scopedAppointments}
+            />
           )}
 
           {dashboardTab === 'settings' && (
