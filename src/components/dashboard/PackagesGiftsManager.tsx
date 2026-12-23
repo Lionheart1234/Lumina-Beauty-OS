@@ -9,11 +9,14 @@ import {
   Check,
   X,
   Sparkles,
-  DollarSign
+  DollarSign,
+  Award,
+  Share2
 } from 'lucide-react';
 import {
   BusinessProfile,
   GiftCertificate,
+  LoyaltyProgramConfig,
   MembershipPlan,
   Service,
   ServicePackage
@@ -37,8 +40,26 @@ export const PackagesGiftsManager: React.FC<Props> = ({
   services,
   onUpdateBusiness
 }) => {
-  const [activeTab, setActiveTab] = useState<'memberships' | 'packages' | 'gifts'>('memberships');
+  const [activeTab, setActiveTab] = useState<'memberships' | 'packages' | 'gifts' | 'loyalty'>('memberships');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+
+  const loyalty: LoyaltyProgramConfig = business.loyaltyProgram || {
+    enabled: true,
+    pointsPerDollar: 1,
+    rewardThresholdPoints: 500,
+    rewardValueDollars: 25,
+    referralEnabled: true,
+    referrerRewardDollars: 25,
+    refereeDiscountDollars: 25,
+    referralsCompleted: 3
+  };
+
+  const updateLoyalty = (patch: Partial<LoyaltyProgramConfig>) => {
+    onUpdateBusiness({
+      ...business,
+      loyaltyProgram: { ...loyalty, ...patch }
+    });
+  };
 
   // Modals
   const [showMemModal, setShowMemModal] = useState(false);
@@ -299,6 +320,18 @@ export const PackagesGiftsManager: React.FC<Props> = ({
         >
           <Gift className="w-3.5 h-3.5" />
           <span>Gift Certificates ({giftCertificates.length})</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('loyalty')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-all ${
+            activeTab === 'loyalty'
+              ? 'gold-gradient-bg text-[#0A0A0B] shadow-md'
+              : 'bg-[#10261E] text-[#D8D1C5] border border-white/10 hover:border-white/30'
+          }`}
+        >
+          <Award className="w-3.5 h-3.5" />
+          <span>Loyalty &amp; Referrals</span>
         </button>
       </div>
 
@@ -630,6 +663,171 @@ export const PackagesGiftsManager: React.FC<Props> = ({
               ))}
             </div>
           )}
+        </div>
+      )}
+
+      {/* TAB 4: LOYALTY & REFERRAL PROGRAMS */}
+      {activeTab === 'loyalty' && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Card A: Client Loyalty Points Program */}
+          <div className="bg-[#10261E] rounded-3xl border border-[#C9A86A]/40 p-6 space-y-5 shadow-xl">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h4 className="text-base font-bold text-white flex items-center gap-2">
+                  <Award className="w-5 h-5 text-[#C9A86A]" />
+                  <span>Client Loyalty Points Program</span>
+                </h4>
+                <p className="text-xs text-[#D8D1C5]/75 mt-0.5">
+                  Automatically reward repeat clients based on lifetime spend tracked in Client CRM.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => updateLoyalty({ enabled: !loyalty.enabled })}
+                className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer border ${
+                  loyalty.enabled
+                    ? 'bg-[#C9A86A]/20 border-[#C9A86A] text-[#E7D0A1]'
+                    : 'bg-[#0A0A0B] border-white/15 text-white/50'
+                }`}
+              >
+                {loyalty.enabled ? 'Active' : 'Paused'}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5 text-xs">
+              <div className="p-3 rounded-xl bg-[#0A0A0B] border border-white/10">
+                <label className="block text-[#D8D1C5]/70 mb-1">Pts / $1 Spent</label>
+                <input
+                  type="number"
+                  min="1"
+                  max="10"
+                  value={loyalty.pointsPerDollar}
+                  onChange={(e) => updateLoyalty({ pointsPerDollar: Number(e.target.value) || 1 })}
+                  className="w-full bg-[#10261E] border border-white/15 rounded-lg px-2 py-1.5 text-white font-mono"
+                />
+              </div>
+              <div className="p-3 rounded-xl bg-[#0A0A0B] border border-white/10">
+                <label className="block text-[#D8D1C5]/70 mb-1">Reward Goal (Pts)</label>
+                <input
+                  type="number"
+                  min="50"
+                  step="50"
+                  value={loyalty.rewardThresholdPoints}
+                  onChange={(e) => updateLoyalty({ rewardThresholdPoints: Number(e.target.value) || 100 })}
+                  className="w-full bg-[#10261E] border border-white/15 rounded-lg px-2 py-1.5 text-white font-mono"
+                />
+              </div>
+              <div className="p-3 rounded-xl bg-[#0A0A0B] border border-white/10">
+                <label className="block text-[#D8D1C5]/70 mb-1">Reward Value ($)</label>
+                <input
+                  type="number"
+                  min="5"
+                  step="5"
+                  value={loyalty.rewardValueDollars}
+                  onChange={(e) => updateLoyalty({ rewardValueDollars: Number(e.target.value) || 10 })}
+                  className="w-full bg-[#10261E] border border-white/15 rounded-lg px-2 py-1.5 text-white font-mono"
+                />
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[#0A0A0B] border border-white/10 text-xs space-y-1">
+              <p className="font-bold text-[#C9A86A]">Live Client Rule Preview:</p>
+              <p className="text-[#D8D1C5]">
+                Clients earn <strong className="text-white">{loyalty.pointsPerDollar} pt</strong> per $1 spent. At{' '}
+                <strong className="text-white">{loyalty.rewardThresholdPoints} points</strong>, they unlock{' '}
+                <strong className="text-[#C9A86A]">${loyalty.rewardValueDollars} off</strong> their next visit (~
+                {Math.round(
+                  (loyalty.rewardValueDollars /
+                    Math.max(1, loyalty.rewardThresholdPoints / Math.max(1, loyalty.pointsPerDollar))) *
+                    100
+                )}
+                % VIP return).
+              </p>
+            </div>
+          </div>
+
+          {/* Card B: Give $X, Get $X Referral Program */}
+          <div className="bg-[#10261E] rounded-3xl border border-[#C9A86A]/40 p-6 space-y-5 shadow-xl">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h4 className="text-base font-bold text-white flex items-center gap-2">
+                  <Share2 className="w-5 h-5 text-[#C9A86A]" />
+                  <span>Give ${loyalty.refereeDiscountDollars}, Get ${loyalty.referrerRewardDollars} Referral Program</span>
+                </h4>
+                <p className="text-xs text-[#D8D1C5]/75 mt-0.5">
+                  Turn your best clients into your marketing team with trackable studio referral links.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => updateLoyalty({ referralEnabled: !loyalty.referralEnabled })}
+                className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer border ${
+                  loyalty.referralEnabled
+                    ? 'bg-[#C9A86A]/20 border-[#C9A86A] text-[#E7D0A1]'
+                    : 'bg-[#0A0A0B] border-white/15 text-white/50'
+                }`}
+              >
+                {loyalty.referralEnabled ? 'Active' : 'Paused'}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="p-3 rounded-xl bg-[#0A0A0B] border border-white/10">
+                <label className="block text-[#D8D1C5]/70 mb-1">Referring Client Credit ($)</label>
+                <input
+                  type="number"
+                  min="5"
+                  step="5"
+                  value={loyalty.referrerRewardDollars}
+                  onChange={(e) => updateLoyalty({ referrerRewardDollars: Number(e.target.value) || 0 })}
+                  className="w-full bg-[#10261E] border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono"
+                />
+              </div>
+              <div className="p-3 rounded-xl bg-[#0A0A0B] border border-white/10">
+                <label className="block text-[#D8D1C5]/70 mb-1">New Friend Discount ($)</label>
+                <input
+                  type="number"
+                  min="5"
+                  step="5"
+                  value={loyalty.refereeDiscountDollars}
+                  onChange={(e) => updateLoyalty({ refereeDiscountDollars: Number(e.target.value) || 0 })}
+                  className="w-full bg-[#10261E] border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono"
+                />
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[#0A0A0B] border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div>
+                <span className="text-[10px] uppercase font-bold text-[#C9A86A] block">
+                  Referrals Completed
+                </span>
+                <span className="text-xl font-mono font-bold text-white">
+                  {loyalty.referralsCompleted}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => updateLoyalty({ referralsCompleted: loyalty.referralsCompleted + 1 })}
+                  className="px-3 py-1.5 rounded-xl bg-[#10261E] border border-white/15 text-white font-semibold cursor-pointer hover:border-[#C9A86A]"
+                >
+                  +1 Log Referral
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const url = `${window.location.origin}${window.location.pathname}?book=${business.handle}&ref=vip`;
+                    const msg = `Share ${business.name} with a friend! They get $${loyalty.refereeDiscountDollars} off their first visit, and you get $${loyalty.referrerRewardDollars} credit: ${url}`;
+                    handleCopyCode(msg);
+                  }}
+                  className="px-3.5 py-1.5 rounded-xl gold-gradient-bg text-[#0A0A0B] font-bold flex items-center gap-1 cursor-pointer"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>Copy Share Text</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 

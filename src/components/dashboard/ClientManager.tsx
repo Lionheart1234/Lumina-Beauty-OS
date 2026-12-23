@@ -18,15 +18,18 @@ import {
   Upload,
   Sparkles,
   Bell,
-  Send
+  Send,
+  Award,
+  Share2
 } from 'lucide-react';
-import { Client, TreatmentPhoto, TreatmentRecord } from '../../types';
+import { Client, LoyaltyProgramConfig, TreatmentPhoto, TreatmentRecord } from '../../types';
 
 interface Props {
   businessId: string;
   businessName?: string;
   businessHandle?: string;
   rebookingIntervalDays?: number;
+  loyaltyProgram?: LoyaltyProgramConfig;
   onChangeRebookingDays?: (days: number) => void;
   clients: Client[];
   onSaveClient: (client: Client) => void;
@@ -72,10 +75,16 @@ export const ClientManager: React.FC<Props> = ({
   businessName = 'our studio',
   businessHandle = '',
   rebookingIntervalDays = 28,
+  loyaltyProgram,
   onChangeRebookingDays,
   clients,
   onSaveClient
 }) => {
+  const loyaltyPtsPerDollar = loyaltyProgram?.pointsPerDollar ?? 1;
+  const loyaltyGoalPts = loyaltyProgram?.rewardThresholdPoints ?? 500;
+  const loyaltyRewardAmt = loyaltyProgram?.rewardValueDollars ?? 25;
+  const referralGive = loyaltyProgram?.refereeDiscountDollars ?? 25;
+  const referralGet = loyaltyProgram?.referrerRewardDollars ?? 25;
   const [reminderToast, setReminderToast] = useState<string | null>(null);
 
   const daysSince = (dateStr?: string): number => {
@@ -648,6 +657,51 @@ export const ClientManager: React.FC<Props> = ({
                       </p>
                     </div>
                   </div>
+
+                  {/* Client Loyalty Points & Personal Referral Card */}
+                  {(() => {
+                    const clientPts = Math.round(selectedClient.totalSpend * loyaltyPtsPerDollar);
+                    const pct = Math.min(100, Math.round((clientPts / Math.max(1, loyaltyGoalPts)) * 100));
+                    const rewardReady = clientPts >= loyaltyGoalPts;
+                    const refCode = `${selectedClient.name.split(' ')[0].toUpperCase().replace(/[^A-Z]/g, '')}${selectedClient.id.slice(-3)}`;
+                    return (
+                      <div className="bg-[#0C1B15] p-4 rounded-xl border border-[#C9A86A]/35 space-y-3 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-bold text-white flex items-center gap-1.5">
+                            <Award className="w-4 h-4 text-[#C9A86A]" />
+                            <span>Loyalty Points:</span>
+                            <span className="font-mono text-[#C9A86A]">{clientPts} / {loyaltyGoalPts} pts</span>
+                          </span>
+                          <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#C9A86A]/15 border border-[#C9A86A]/40 text-[#E7D0A1]">
+                            {rewardReady ? `$${loyaltyRewardAmt} Reward Ready!` : `${loyaltyGoalPts - clientPts} pts to $${loyaltyRewardAmt} off`}
+                          </span>
+                        </div>
+                        <div className="w-full h-2 rounded-full bg-[#0A0A0B] overflow-hidden">
+                          <div className="h-full gold-gradient-bg rounded-full" style={{ width: `${pct}%` }} />
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
+                          <span className="text-[11px] text-[#D8D1C5]/75">
+                            Personal Referral Code: <strong className="font-mono text-white">{refCode}</strong> (Give ${referralGive} / Get ${referralGet})
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const url = `${window.location.origin}${window.location.pathname}${businessHandle ? `?book=${businessHandle}&ref=${refCode}` : ''}`;
+                              void navigator.clipboard?.writeText(
+                                `Hi! Book ${businessName} with my referral code ${refCode} for $${referralGive} off your first visit: ${url}`
+                              );
+                              setReminderToast(`Copied ${selectedClient.name}'s referral link (${refCode})!`);
+                              setTimeout(() => setReminderToast(null), 3500);
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-[#10261E] hover:bg-[#163328] border border-[#C9A86A]/40 text-[#C9A86A] font-bold text-[11px] flex items-center gap-1 cursor-pointer"
+                          >
+                            <Share2 className="w-3 h-3" />
+                            <span>Copy Referral Link</span>
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   <div className="p-3 bg-[#0C1B15] rounded-xl border border-white/5 flex items-center justify-between text-xs text-white/60">
                     <span className="flex items-center gap-1.5">

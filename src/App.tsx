@@ -662,6 +662,7 @@ export function App() {
               businessName={currentBusiness.name}
               businessHandle={currentBusiness.handle}
               rebookingIntervalDays={currentBusiness.rebookingIntervalDays || 28}
+              loyaltyProgram={currentBusiness.loyaltyProgram}
               onChangeRebookingDays={(days) =>
                 handleUpdateBusinessProfile({ ...currentBusiness, rebookingIntervalDays: days })
               }

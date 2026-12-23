@@ -105,6 +105,17 @@ export interface WaitlistEntry {
   createdAt: string;
 }
 
+export interface LoyaltyProgramConfig {
+  enabled: boolean;
+  pointsPerDollar: number;
+  rewardThresholdPoints: number;
+  rewardValueDollars: number;
+  referralEnabled: boolean;
+  referrerRewardDollars: number;
+  refereeDiscountDollars: number;
+  referralsCompleted: number;
+}
+
 export interface BusinessProfile {
   id: string;
   name: string;
@@ -159,6 +170,9 @@ export interface BusinessProfile {
   // Automated Waitlist & Rebooking Reminders
   waitlist?: WaitlistEntry[];
   rebookingIntervalDays?: number; // default 28 days (4 weeks)
+
+  // Client Loyalty & Referral Program
+  loyaltyProgram?: LoyaltyProgramConfig;
 }
 
 export type ProviderRole = 'owner' | 'manager' | 'staff' | 'booth_renter';
