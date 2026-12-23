@@ -14,7 +14,8 @@ import {
   X,
   ShieldCheck,
   Plus,
-  Gift
+  Gift,
+  Sparkles
 } from 'lucide-react';
 import { BusinessProfile, Provider } from '../../types';
 import { canAccessTab, ROLE_PERMISSIONS } from '../../lib/permissions';
@@ -24,6 +25,7 @@ export type DashboardTab =
   | 'clients'
   | 'services'
   | 'packages'
+  | 'specialty'
   | 'pos'
   | 'forms'
   | 'team'
@@ -92,6 +94,7 @@ export const DashboardLayout: React.FC<Props> = ({
     { id: 'clients', label: activeRole === 'booth_renter' ? 'My Private Clients & Docs' : 'Client CRM & Notes', icon: Users, badge: null },
     { id: 'services', label: 'Services & Buffers', icon: Scissors, badge: null },
     { id: 'packages', label: 'Memberships & Gift Cards', icon: Gift, badge: null },
+    { id: 'specialty', label: 'Specialty Studio Tools', icon: Sparkles, badge: null },
     { id: 'pos', label: 'POS Checkout & Tips', icon: CreditCard, badge: null },
     { id: 'forms', label: 'Custom Intake & Waivers', icon: FileCheck2, badge: null },
     { id: 'team', label: business.tier === 'salon' ? 'Team & Booth Renters' : 'Staff & Renters', icon: Building, badge: null },

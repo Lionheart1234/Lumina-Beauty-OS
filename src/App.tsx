@@ -37,6 +37,7 @@ import { CalendarView } from './components/dashboard/CalendarView';
 import { ClientManager } from './components/dashboard/ClientManager';
 import { ServiceCatalog } from './components/dashboard/ServiceCatalog';
 import { PackagesGiftsManager } from './components/dashboard/PackagesGiftsManager';
+import { ProfessionModulePanel } from './components/dashboard/ProfessionModulePanel';
 import { CheckoutPOS } from './components/dashboard/CheckoutPOS';
 import { FormsManager } from './components/dashboard/FormsManager';
 import { TeamManager } from './components/dashboard/TeamManager';
@@ -718,6 +719,10 @@ export function App() {
               services={currentServices}
               onUpdateBusiness={handleUpdateBusinessProfile}
             />
+          )}
+
+          {dashboardTab === 'specialty' && (
+            <ProfessionModulePanel business={currentBusiness} />
           )}
 
           {dashboardTab === 'pos' && (
