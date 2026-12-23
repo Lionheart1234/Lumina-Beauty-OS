@@ -101,9 +101,17 @@ export const DashboardLayout: React.FC<Props> = ({
   return (
     <div className="min-h-screen bg-[#0A0A0B] text-[#FFFFFF] flex flex-col md:flex-row">
       
+      {/* Mobile Sidebar Backdrop Overlay */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-20 bg-black/70 backdrop-blur-xs md:hidden"
+        />
+      )}
+
       {/* Sidebar Navigation */}
       <aside
-        className={`fixed md:sticky top-9 md:top-9 z-30 h-[calc(100vh-2.25rem)] w-64 bg-[#0B1A14] border-r border-[#1F3D30] p-4 flex flex-col justify-between transition-transform duration-200 ease-in-out ${
+        className={`fixed md:sticky top-11 z-30 h-[calc(100vh-2.75rem)] w-64 bg-[#0B1A14] border-r border-[#1F3D30] p-4 flex flex-col justify-between overflow-y-auto transition-transform duration-200 ease-in-out ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
@@ -221,7 +229,7 @@ export const DashboardLayout: React.FC<Props> = ({
       <div className="flex-1 flex flex-col min-w-0">
         
         {/* Top Header Bar */}
-        <header className="h-16 bg-[#0B1A14]/90 backdrop-blur-md border-b border-[#1F3D30] px-4 sm:px-6 flex items-center justify-between sticky top-9 z-20">
+        <header className="h-14 sm:h-16 bg-[#0B1A14]/90 backdrop-blur-md border-b border-[#1F3D30] px-3 sm:px-6 flex items-center justify-between sticky top-11 z-20">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -283,10 +291,47 @@ export const DashboardLayout: React.FC<Props> = ({
         )}
 
         {/* Dashboard Tab Body */}
-        <main className="p-4 sm:p-6 lg:p-8 flex-1">
+        <main className="p-3 sm:p-6 lg:p-8 pb-24 md:pb-8 flex-1">
           {children}
         </main>
       </div>
+
+      {/* Native-Style Mobile Bottom Navigation Bar */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0B1A14]/95 backdrop-blur-md border-t border-[#1F3D30] px-2 py-1.5 grid grid-cols-5 gap-1">
+        {navItems.slice(0, 4).map((item) => {
+          const Icon = item.icon;
+          const isActive = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => {
+                onSelectTab(item.id);
+                setMobileMenuOpen(false);
+              }}
+              className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold relative cursor-pointer transition-colors ${
+                isActive ? 'text-[#C9A86A] bg-[#10261E]' : 'text-[#D8D1C5]/70'
+              }`}
+            >
+              <Icon className="w-4 h-4 mb-0.5" />
+              <span className="truncate max-w-full px-1">{item.label.split(' ')[0]}</span>
+              {item.badge && (
+                <span className="absolute top-1 right-2 w-4 h-4 rounded-full bg-amber-400 text-black text-[9px] font-bold flex items-center justify-center">
+                  {item.badge}
+                </span>
+              )}
+            </button>
+          );
+        })}
+        <button
+          onClick={() => setMobileMenuOpen((v) => !v)}
+          className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold cursor-pointer transition-colors ${
+            mobileMenuOpen ? 'text-[#C9A86A] bg-[#10261E]' : 'text-[#D8D1C5]/70'
+          }`}
+        >
+          <Menu className="w-4 h-4 mb-0.5" />
+          <span>More</span>
+        </button>
+      </nav>
 
     </div>
   );

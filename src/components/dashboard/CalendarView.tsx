@@ -487,10 +487,10 @@ export const CalendarView: React.FC<Props> = ({
 
       {/* 3. CALENDAR CONTENT VIEWS */}
 
-      {/* VIEW A: WEEK VIEW (7 COLUMNS) */}
+      {/* VIEW A: WEEK VIEW (STACKED ON MOBILE, 7 COLUMNS ON DESKTOP) */}
       {viewMode === 'week' && (
-        <div className="rounded-2xl bg-[#10261E] border border-white/10 p-4 md:p-5 overflow-x-auto shadow-xl">
-          <div className="min-w-[850px] grid grid-cols-7 gap-3">
+        <div className="rounded-2xl bg-[#10261E] border border-white/10 p-3 sm:p-4 md:p-5 shadow-xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
             {getWeekDays(selectedDate).map((day) => {
               const dayApts = appointments.filter(
                 (a) =>
@@ -505,7 +505,7 @@ export const CalendarView: React.FC<Props> = ({
               return (
                 <div
                   key={day.date}
-                  className={`rounded-xl p-3 border transition-all flex flex-col justify-between min-h-[460px] ${
+                  className={`rounded-xl p-3 border transition-all flex flex-col justify-between min-h-[180px] lg:min-h-[460px] ${
                     isSelectedDay
                       ? 'bg-[#163328] border-white/30 shadow-md ring-1 ring-white/15'
                       : 'bg-[#0C1B15] border-white/5 hover:border-white/15'
@@ -588,20 +588,20 @@ export const CalendarView: React.FC<Props> = ({
         </div>
       )}
 
-      {/* VIEW B: MONTH VIEW (FULL 7x5 or 7x6 GRID) */}
+      {/* VIEW B: MONTH VIEW (FULL 7x5 or 7x6 GRID, RESPONSIVE ON MOBILE) */}
       {viewMode === 'month' && (
-        <div className="rounded-2xl bg-[#10261E] border border-white/10 p-4 md:p-6 shadow-xl space-y-4">
-          <div className="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-white/60 pb-2 border-b border-white/10">
-            <span>Sun</span>
-            <span>Mon</span>
-            <span>Tue</span>
-            <span>Wed</span>
-            <span>Thu</span>
-            <span>Fri</span>
-            <span>Sat</span>
+        <div className="rounded-2xl bg-[#10261E] border border-white/10 p-2.5 sm:p-4 md:p-6 shadow-xl space-y-3 sm:space-y-4">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[11px] sm:text-xs font-semibold text-white/60 pb-2 border-b border-white/10">
+            <span><span className="sm:hidden">S</span><span className="hidden sm:inline">Sun</span></span>
+            <span><span className="sm:hidden">M</span><span className="hidden sm:inline">Mon</span></span>
+            <span><span className="sm:hidden">T</span><span className="hidden sm:inline">Tue</span></span>
+            <span><span className="sm:hidden">W</span><span className="hidden sm:inline">Wed</span></span>
+            <span><span className="sm:hidden">T</span><span className="hidden sm:inline">Thu</span></span>
+            <span><span className="sm:hidden">F</span><span className="hidden sm:inline">Fri</span></span>
+            <span><span className="sm:hidden">S</span><span className="hidden sm:inline">Sat</span></span>
           </div>
 
-          <div className="grid grid-cols-7 gap-2">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2">
             {getMonthGrid(selectedDate).days.map((cell, idx) => {
               const cellApts = appointments.filter(
                 (a) =>
@@ -615,7 +615,7 @@ export const CalendarView: React.FC<Props> = ({
                 <div
                   key={idx}
                   onClick={() => setSelectedDate(cell.date)}
-                  className={`min-h-[105px] p-2 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+                  className={`min-h-[62px] sm:min-h-[105px] p-1 sm:p-2 rounded-lg sm:rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                     cell.isSelected
                       ? 'bg-[#163328] border-white/30 shadow-md ring-1 ring-white/20'
                       : cell.inCurrentMonth

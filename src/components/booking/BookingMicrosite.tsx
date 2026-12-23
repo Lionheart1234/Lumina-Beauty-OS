@@ -435,7 +435,7 @@ END:VCALENDAR`;
       }}
     >
       {/* Editorial Full-Bleed Cover Hero */}
-      <div className="relative h-72 md:h-88 w-full overflow-hidden">
+      <div className="relative h-56 sm:h-72 md:h-88 w-full overflow-hidden">
         <img
           src={business.coverImage}
           alt={business.name}
@@ -449,11 +449,11 @@ END:VCALENDAR`;
         />
 
         {/* Top Floating Controls */}
-        <div className="absolute top-5 left-5 right-5 z-20 flex items-center justify-between gap-2">
+        <div className="absolute top-3 sm:top-5 left-3 sm:left-5 right-3 sm:right-5 z-20 flex items-center justify-between gap-2">
           {onBackToDirectory ? (
             <button
               onClick={onBackToDirectory}
-              className="px-3.5 py-1.5 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md text-xs font-medium text-[#F5F1E8] border border-white/15 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md text-[11px] sm:text-xs font-medium text-[#F5F1E8] border border-white/15 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Directory</span>
@@ -466,10 +466,11 @@ END:VCALENDAR`;
             <button
               type="button"
               onClick={() => setShowThemeDrawer((v) => !v)}
-              className="px-4 py-1.5 rounded-full bg-black/75 hover:bg-black backdrop-blur-md text-xs font-bold text-[#F5F1E8] border border-[#C9A86A]/60 flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
+              className="px-3 sm:px-4 py-1.5 rounded-full bg-black/75 hover:bg-black backdrop-blur-md text-[11px] sm:text-xs font-bold text-[#F5F1E8] border border-[#C9A86A]/60 flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
             >
               <Palette className="w-3.5 h-3.5 text-[#C9A86A]" />
-              <span>Customize Colors &amp; Fonts</span>
+              <span className="hidden sm:inline">Customize Colors &amp; Fonts</span>
+              <span className="sm:hidden">Customize</span>
             </button>
           )}
         </div>
@@ -992,7 +993,7 @@ END:VCALENDAR`;
                 Available Times on {selectedDate}
               </label>
               
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2">
                 {visibleSlots.map((slot) => {
                   const booked = isSlotBooked(slot);
                   const isSelected = !booked && selectedTime === slot;
@@ -1003,7 +1004,7 @@ END:VCALENDAR`;
                       disabled={booked}
                       onClick={() => setSelectedTime(slot)}
                       title={booked ? 'Already booked or overlaps cleanup buffer' : `Book ${slot}`}
-                      className={`py-2.5 rounded-xl text-xs font-mono font-medium transition-all ${
+                      className={`py-3 sm:py-2.5 rounded-xl text-xs font-mono font-medium transition-all ${
                         booked
                           ? 'bg-white/5 text-white/25 border border-white/5 line-through cursor-not-allowed'
                           : isSelected

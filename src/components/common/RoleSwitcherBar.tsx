@@ -33,21 +33,22 @@ export const RoleSwitcherBar: React.FC<Props> = ({
   onToggleMode,
 }) => {
   return (
-    <div className="sticky top-0 z-50 bg-[#0A0A0B]/95 backdrop-blur-md border-b border-[#C9A86A]/30 text-xs text-[#D8D1C5] px-3 py-2">
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+    <div className="sticky top-0 z-50 h-11 bg-[#0A0A0B]/95 backdrop-blur-md border-b border-[#C9A86A]/30 text-xs text-[#D8D1C5] px-2.5 sm:px-3 flex items-center">
+      <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-2 overflow-x-auto scrollbar-none flex-nowrap">
         {/* Left: View Navigation Buttons */}
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-nowrap shrink-0">
 
           <button
             onClick={() => onSelectRole('public_marketing')}
-            className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-2.5 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
               activeRole === 'public_marketing'
                 ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
                 : 'bg-[#10261E] hover:bg-[#0C1B15] text-[#D8D1C5] border border-white/10'
             }`}
           >
-            <Globe className="w-3.5 h-3.5" />
-            <span>Public Site & Pricing</span>
+            <Globe className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline">Public Site &amp; Pricing</span>
+            <span className="sm:hidden">Home</span>
           </button>
 
           <button
@@ -55,14 +56,15 @@ export const RoleSwitcherBar: React.FC<Props> = ({
               onSelectRole('solo_dashboard');
               onSelectHandle('glow-skin');
             }}
-            className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 relative cursor-pointer ${
+            className={`px-2.5 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 relative whitespace-nowrap shrink-0 cursor-pointer ${
               activeRole === 'solo_dashboard'
                 ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
                 : 'bg-[#10261E] hover:bg-[#0C1B15] text-[#D8D1C5] border border-white/10'
             }`}
           >
-            <User className="w-3.5 h-3.5" />
-            <span>Solo Pro ($39.99/mo)</span>
+            <User className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden md:inline">Solo Pro ($39.99/mo)</span>
+            <span className="md:hidden">Solo</span>
             {pendingApprovalsCount > 0 && (
               <span className="ml-0.5 px-1.5 py-0.2 bg-amber-400 text-black text-[10px] font-bold rounded-full animate-bounce">
                 {pendingApprovalsCount}
@@ -75,43 +77,46 @@ export const RoleSwitcherBar: React.FC<Props> = ({
               onSelectRole('salon_dashboard');
               onSelectHandle('the-crown');
             }}
-            className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-2.5 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
               activeRole === 'salon_dashboard'
                 ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
                 : 'bg-[#10261E] hover:bg-[#0C1B15] text-[#D8D1C5] border border-white/10'
             }`}
           >
-            <Users className="w-3.5 h-3.5" />
-            <span>Salon & Teams ($89.99/mo)</span>
+            <Users className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden md:inline">Salon &amp; Teams ($89.99/mo)</span>
+            <span className="md:hidden">Salon</span>
           </button>
 
           <button
             onClick={() => onSelectRole('client_booking')}
-            className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-2.5 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
               activeRole === 'client_booking'
                 ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
                 : 'bg-[#10261E] hover:bg-[#0C1B15] text-[#D8D1C5] border border-white/10'
             }`}
           >
-            <Smartphone className="w-3.5 h-3.5" />
-            <span>Client Booking Microsite</span>
+            <Smartphone className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline">Client Booking Microsite</span>
+            <span className="sm:hidden">Booking</span>
           </button>
 
           <button
             onClick={() => onSelectRole('marketplace')}
-            className={`px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`px-2.5 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
               activeRole === 'marketplace'
                 ? 'gold-gradient-bg text-[#0A0A0B] font-bold shadow-md'
                 : 'bg-[#10261E] hover:bg-[#0C1B15] text-[#D8D1C5] border border-white/10'
             }`}
           >
-            <Compass className="w-3.5 h-3.5" />
-            <span>Directory Marketplace</span>
+            <Compass className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline">Directory Marketplace</span>
+            <span className="sm:hidden">Directory</span>
           </button>
         </div>
 
         {/* Right: Quick Context Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
           {activeRole === 'client_booking' && (
             <div className="flex items-center gap-1">
               <span className="text-[#D8D1C5]/70 text-[11px]">Pro Microsite:</span>

@@ -12,6 +12,12 @@
     --gold-champagne: #C9A86A;
   }
 
+  html,
+  body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #0A0A0B;
@@ -22,6 +28,14 @@
     font-family: var(--font-heading);
     letter-spacing: -0.02em;
   }
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 .font-editorial {
